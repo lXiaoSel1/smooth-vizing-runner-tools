@@ -1,0 +1,1004 @@
+{
+  "7.1": {
+    "id": "L-vizing-trimming-into-limited-sets",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.TrimmingIntoLimitedSets",
+    "statement": "by\n  classical\n  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V) (U : Finset V) (a u : ℕ),\n    let N := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let cov := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let pack := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (N g) (N x)\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ cov S U} a →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ pack S} u →\n    let trim := fun R : Finset V => R ⊆ U ∧\n      ∃ C : Finset V, cov C (U \\ R) ∧ 3*C.card ≤ (U \\ R).card\n    (∃ R : Finset V, trim R ∧ ∀ v : V, (R ∩ N v).card ≤ 2) ∧\n    ∀ R : Finset V, trim R → U.card + 6*a ≤ R.card + 3*(U.card + u)",
+    "statement_sha256": "52962d1535e29d2af241ffd4b6c7693341065a0f17ab024af84717adc2b48179",
+    "plain_statement": {
+      "zh": "【难度：中等】用覆盖缺额保留二受限点。有限简单图 G 的顶点子集 U 需要最少 a 个中心支配，中心可在 U 外。u 为闭邻域两两不交的最大打包大小。称 R⊆U 可保留，若 U∖R 可由至多 |U∖R|/3 个中心支配。证明存在可保留的 R，使每个闭邻域在 R 中至多含两点。并对每个可保留的 R 证明 |R|≥|U|−3(|U|+u−2a)。",
+      "en": "[Difficulty: medium] Trimming by a cover defect. In a finite simple graph let a be the fewest centers anywhere covering U, and u the maximum number of disjoint closed neighborhoods. Call R⊆U admissible if at most |U∖R|/3 centers cover U∖R. Prove some admissible R meets each closed neighborhood in at most two vertices and every admissible R has |R|≥|U|−3(|U|+u−2a)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的删点法把局部覆盖不等式用于任意剩余集。只要某个闭邻域中还有三点，就删这三点并记录一个中心。可重复使用同一中心。按剩余点数严格递减，最终得到所需集合。对任一可保留的 R，给 R 内有共同支配者的点对作极大匹配，未配点构成打包，故覆盖 R 至多用 (|R|+u)/2 个中心。加上覆盖移除部分的费用，整理即得统一下界。全过程允许使用目标以外的顶点，空集也适用。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng trim a residual set by deleting triples covered by one center until none remain. Repeated centers only lower the cost. For any admissible remainder match pairs having a common dominator. Unmatched vertices form a packing, so the remainder costs at most (|R|+u)/2 centers. Add the cost of the removed vertices and rearrange. Centers may lie outside the target."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L180-L198",
+    "depends_on": [
+      "L-vizing-packing-pairing-completion"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-trimming-into-limited-sets"
+  },
+  "7.2": {
+    "id": "L-vizing-redundant-center-row-replacement",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.RedundantCenterRowReplacement",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    ∀ g : V,\n    m g + c g ≤ (I.card : ℝ) ∧ 0 ≤ K g ∧ 0 ≤ L g ∧\n    ∀ C : Finset W, C ⊆ Q \\ T g →\n      (∀ h ∈ C, covH (T g) (NH h)) →\n      max 0 ((C.card : ℝ) - Δ) ≤ K g",
+    "statement_sha256": "0b9d57355f2a6822530a700f84bc15bbdf403bb842eeeecff884ed580faa0386",
+    "plain_statement": {
+      "zh": "【难度：中等】全行替换。设 D 支配非空有限图的笛卡尔积 G□H，T 为固定行 g 中的列集，Q 是 H 的任意中心集。把余区 Z=V(H)∖N[Q] 按最少 s 个中心分块，每块由其中心覆盖。令 m、c 分别计两类块，其 D 行投影避开 N[g] 或含 g。设 K=|T∖Q|−m，L=|T∩Z|−c，Δ=|Q|+s−γ(H)。证 m+c≤s，K,L≥0。若 C⊆Q∖T 中每个中心的闭邻域均被 T 支配，证 K≥|C|−Δ。",
+      "en": "[Difficulty: medium] Row replacement. Let D dominate finite nonempty G□H. Take centers Q in H and partition Z outside their closed neighborhoods into s minimum cover blocks. For row g with columns T let m,c count blocks whose D projections miss N[g] or contain g. Show m+c≤s, |T∩Z|≥c and |T∖Q|−m≥max(0,|C|−|Q|−s+γ(H)) whenever C⊆Q∖T and T covers N[h] for all h∈C."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。沿用 Wu 与 Peng 的任意中心分块。投影避开 N[g] 时，积图中这些点只能靠同一行支配。Q 不能碰到余区，所以整块已由 T∖Q 支配。最少中心分块的替换性质给 m≤|T∖Q|。另两项来自同一块不能兼属两类及各块不交。最后让 T、Q 中没有被 T 或 C 取走的中心、所有未计入 m 的块的原中心一起覆盖 H。估算并集大小并用 γ(H) 最小性。只覆盖 C 中心本身不足以完成最后替换。",
+      "en": "Formulated by lXiaoSel1. Following Wu and Peng, a block missing the closed neighborhood of g must be covered within that row. Centers in Q cannot cover Z. Replace complete blocks in the minimum cover. The two classes are disjoint. To obtain the last bound cover H using T, the centers outside T and C, and the original centers of blocks not counted by m. Full closed neighborhoods must be covered."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L254-L285",
+    "depends_on": [
+      "L-vizing-minimum-domination-block-replacement"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-redundant-center-row-replacement"
+  },
+  "7.12": {
+    "id": "L-vizing-two-residual-rectangle-charges",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.TwoResidualRectangleCharges",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    packH Q → Q.card = v →\n    ∀ P : Finset V, packG P → P.card = u →\n    let B' := P.biUnion NG \\ P\n    let Z' := Finset.univ \\ P.biUnion NG\n    ∀ s : ℕ, IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Z'} s →\n    let η := Δ / (l : ℝ)\n    let η' := ((u : ℝ) + (s : ℝ) - (k : ℝ)) / (k : ℝ)\n    let X₀ := (∑ g ∈ (Finset.univ \\ P), (z g - L g)) / n\n    let F₀ := (∑ g ∈ Z', (b g + z g - K g)) / n\n    ∀ A C : ℝ, ((A = 1 ∧ C = 1-p) ∨ (A = 2 ∧ C = 2-3*p)) →\n      (1-q)*C + C*η + A*(1-q)*η' ≤ A*X₀+F₀",
+    "statement_sha256": "9f8444ef798bb7036fc6efb1b35e0e8e5e39b1fe01f46866439950a6dec3f18d",
+    "plain_statement": {
+      "zh": "【难度：中等】余块矩形的两种覆盖费。设 D 支配非空有限 G□H，k,l 是支配数，p,q 是最大打包比。H、G 余区的最少覆盖数与打包大小之和减支配数，再分别除 l、k，记作 η、η′。按 H 余区的任意最小覆盖分块。令 X 为每块在 G 的 D 投影中非打包中心数的总和除 kl，F 为每块未盖行中属于 G 余区的数目之和除 kl。对 (A,C)=(1,1−p)、(2,2−3p) 证明 AX+F≥(1−q)C+Cη+A(1−q)η′。",
+      "en": "[Difficulty: medium] Residual rectangles. Let D dominate finite nonempty G□H with domination numbers k,l and packing ratios p,q. Use the normalized excesses η,η′ of the H,G covers. Over minimum leftover blocks of H sum noncenter projected rows and missed rows in the G remainder, dividing by kl to get X,F. Show AX+F≥(1−q)C+Cη+A(1−q)η′ for (A,C)=(1,1−p),(2,2−3p)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的余区覆盖只需两种费用。投影删去 G 打包中心后仍覆盖余区中原先投影已盖的点。对未盖的余区逐点补或用共同支配者配对，分别给两组参数。按 H 的分块求和，非中心投影数恰是余区行点数减去重复命中，未盖数由壳点和余点减去行替换余量得到。把余区最少覆盖数展开，最后只去掉 Aηη′ 这一非负项。不需要假设有余块，不要求 C 非负。两个方向应在同一原始支配集上使用。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng remove packing centers from each projection without losing covered vertices in the remainder. Cover the missed remainder either individually or by matching pairs with a common dominator. Sum both costs over the minimum blocks of H. Subtract repeated hits to identify X and use row replacement to identify F. Expand the two excesses and drop only Aηη′≥0. Empty remainders and negative C are allowed."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1151-L1198",
+    "depends_on": [
+      "L-vizing-packing-pairing-completion"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-two-residual-rectangle-charges"
+  },
+  "7.13": {
+    "id": "L-vizing-rational-box-relaxation-and-refinement",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.RationalBoxRelaxationAndRefinement",
+    "statement": "by\n  classical\n  exact ∀ p₀ p p₁ q₀ q q₁ L U V : ℝ,\n    0 ≤ p₀ → p₀ ≤ p → p ≤ p₁ → p₁ ≤ 251/500 →\n    0 ≤ q₀ → q₀ ≤ q → q ≤ q₁ → q₁ ≤ 251/500 →\n    0 ≤ L → 0 ≤ U → U ≤ V →\n    let d : ℝ := 1401/2000\n    let t := 3*d-2\n    let σ := fun (c : ℕ) (p q L : ℝ) =>\n      if c = 1 then 1 - q else if c = 2 then 2 - 3*q/2 - L/2\n      else if c = 3 then 3 - 2*q - 2*L/3 - (d-p)/(1-p)\n      else 4 - 5*q/2 - 5*L/6 - 9*(d-p)/(4*(1-p))\n    let den := fun (c : ℕ) (x s : ℝ) =>\n      let b : ℝ := 7/(72*((c : ℝ)-1))\n      (7/12)*(x-7/12)+(119/144-b)*(1-x)+b*s\n    let upper := fun a b : ℝ => min (4*(t+b)/(2-b)) (2*(d-a)/(1-a))\n    L ≤ upper q q →\n    (∀ c : ℕ, 2 ≤ c → c ≤ 4 → L * den c q (σ c p q U) ≤ t+q) →\n    L ≤ upper q₀ q₁ ∧\n    (∀ c : ℕ, 1 ≤ c → c ≤ 4 →\n      let s := σ c p₀ q₁ V\n      let D := fun y : ℝ => den c y s\n      s ≤ σ c p q U ∧\n      (2 ≤ c → 0 < D q₀ → 0 < D q₁ →\n        L ≤ max ((t+q₀)/D q₀) ((t+q₁)/D q₁)) ∧\n      (∀ a b e j : ℝ, 0 ≤ a → 0 ≤ b → 0 ≤ e →\n        a*(2*σ c p q U-1+q) ≤ j + b*(d+t+q-p*(2-q))*e →\n        a*(2*s-1+q₀) ≤ j + b*(d+t+q₁-p₀*(2-q₁))*e)) ∧\n    q*(t+q-p) ≤ (t+q₀+q₁)*q-p*q-q₀*q₁ ∧\n    (∀ a b m h f : ℝ, 0 ≤ a → 0 ≤ b → 0 ≤ h → 0 ≤ f →\n      (1-q)*(a-b*p) + (a-b*p₁)*h + a*(1-q₁)*f ≤\n        (1-q)*(a-b*p) + (a-b*p)*h + a*(1-q)*f)",
+    "statement_sha256": "714438815f5f4af41162751b1cf61851d2bb89f46e58eaecefbbd6d5ddb5d04b",
+    "plain_statement": {
+      "zh": "【难度：困难】有理盒上的外放与更新。取 0≤p₀≤p≤p₁≤251/500，q 同理，固定 d=1401/2000，t=3d−2。L、U 是Wu 与 Peng两侧点态受限比，0≤U≤V。由 L 非负、初界及三个乘积约束，证明可将 L 的初界外放到 q 盒。对四组局部量 σ，代入 p₀,q₁,V 得下界。c≥2 且仿射分母两端为正时，L 不超过两个端点商的较大值。还证明截断权、q 的平方割线及余块费用的同方向外放。所有量共用同一点。",
+      "en": "[Difficulty: hard] Box relaxation. Let p,q lie in closed intervals in [0,251/500] and set d=1401/2000. For nonnegative L,U with U≤V assume the initial and three product bounds on L. Prove the interval initial bound and four lower costs at p₀,q₁,V. For c≥2 with positive endpoint denominators bound L by the larger endpoint quotient. Prove the truncated, secant and residual relaxations."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的两个方向应先读旧上界，再同时更新。证明 (d−p)/(1−p) 在盒内递减，σ 随 U、q 递减，因此同一组保守端点有效。固定外放后的 σ，分母是 q 的仿射函数。把端点商上界同乘正分母后，左右均仿射，便可在整个区间比较。q² 用割线，乘余量的系数仅在余量非负时外放，其余乘积用同一个 pq 精确保留。这里给出每轮可重用的方向引理，两侧各调用两轮可生成数值证明所需的系数。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng update both directions from the same old bounds. The ratio (d−p)/(1−p) decreases with p, and increasing U or q lowers the costs. Freeze the lower cost and multiply the endpoint quotient comparison by its positive denominator. Both sides are now affine throughout the interval. Use the secant for q² and relax coefficients only against nonnegative slacks. Keep pq unchanged. Apply twice in each direction."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1200-L1436",
+    "depends_on": [],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-rational-box-relaxation-and-refinement"
+  },
+  "7.14": {
+    "id": "L-vizing-closed-box-affine-certificate-soundness",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.ClosedBoxAffineCertificateSoundness",
+    "statement": "by\n  classical\n  exact ∀ (m : ℕ) (A : ℝ → ℝ → ℝ → ℝ → Finset ((Fin m → ℚ) × ℚ)),\n    let d : ℝ := 1401/2000\n    let cap : ℝ := 251/500\n    let cert := fun a b c e : ℝ =>\n      ∃ w : ((Fin m → ℚ) × ℚ) → ℕ,\n        (∀ j, 0 ≤ ∑ r ∈ A a b c e, (w r : ℚ) * r.1 j) ∧\n        0 < ∑ r ∈ A a b c e, (w r : ℚ) * r.2\n    let leaf := fun a b c e : ℝ =>\n      b < c ∨ 3*d-2 < a-e ∨ d < a+c-a*c ∨ cert a b c e\n    let checked := fun a b c e : ℝ =>\n      ∀ B : ℝ → ℝ → ℝ → ℝ → Prop,\n        (∀ x y z t, leaf x y z t → B x y z t) →\n        (∀ x y z t s, x < s → s < y → B x s z t → B s y z t → B x y z t) →\n        (∀ x y z t s, z < s → s < t → B x y z s → B x y s t → B x y z t) →\n        B a b c e\n    ∀ a b c e p q : ℝ,\n    0 ≤ a → a ≤ p → p ≤ b → b ≤ cap →\n    0 ≤ c → c ≤ q → q ≤ e → e ≤ cap →\n    q ≤ p → p-q ≤ 3*d-2 → p+q-p*q ≤ d → checked a b c e →\n    ∃ x y z t : ℝ, a ≤ x ∧ x ≤ p ∧ p ≤ y ∧ y ≤ b ∧\n      c ≤ z ∧ z ≤ q ∧ q ≤ t ∧ t ≤ e ∧ cert x y z t ∧\n      ¬ ∃ f : Fin m → ℝ, (∀ j, 0 ≤ f j) ∧\n        ∀ r ∈ A x y z t, (∑ j, (r.1 j : ℝ) * f j) + (r.2 : ℝ) ≤ 0",
+    "statement_sha256": "4c76270b07468500ede81761c413b2a270126726d3aa3ed8d803e44f48242101",
+    "plain_statement": {
+      "zh": "【难度：困难】闭矩形切分与有理组合的可靠性。母盒在 [0,251/500]² 内，取盒内点 q≤p，满足 p−q≤3d−2、p+q−pq≤d，d=1401/2000。各闭盒有一组有限有理仿射行，变量非负。若非负整数加权后各系数非负且常数正，称有证。允许严格内切，允许三个点约束之一在端点已严格排除整盒，或以有证盒收尾。证明母盒属于这些规则生成的最小闭合类时，存在含该点的有证子盒，其各行同时不大于零无非负实解。",
+      "en": "[Difficulty: hard] A point in a box in [0,251/500]² has q≤p, p−q≤3d−2, p+q−pq≤d, d=1401/2000. Each box has finitely many rational affine rows. Allow strict interior cuts, strict endpoint exclusions and nonnegative integer row combinations with nonnegative coefficients and positive constant. Prove a checked box has a certified subbox containing the point and admitting no nonnegative solution with rows ≤0."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的有限覆盖可以用闭合类表述。选取归纳性质为对盒内每个合法点都能找到所需的不可行子盒。叶盒若被严格剪掉，利用两个变量均小于一时 p+q−pq 分别递增，排除合法点。组合叶把每一行乘指定非负整数再相加，交换行与坐标的有限求和顺序。常数严格正、变量项非负，与所有行至多零矛盾。切分时公共端点可走任一侧。点先属于母盒是必要前提，变量维数可任意，权重可随子盒改变。",
+      "en": "Formulated by lXiaoSel1. The Wu–Peng tree can be encoded by the least class closed under two splits. Induct on membership using a property quantified over legal points of the box. The curved expression increases in each coordinate below one. At a certificate leaf sum the inequalities with integer weights, commute the finite sums and obtain a strictly positive expression bounded above by zero. At a cut choose either side containing the point."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1438-L1478",
+    "depends_on": [],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-closed-box-affine-certificate-soundness"
+  },
+  "7.B": {
+    "id": "L-vizing-sharp-packing-product-correction",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.SharpPackingProductCorrection",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    2*k*l + u*v ≤ 3*D.card",
+    "statement_sha256": "dd6e9393d1344b19f27efa7f2561ef12dd643b58fb5b6f27eba46e19186c6857",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。打包乘积的极限系数。对所有非空有限简单无向图 G、H，令 k、l 分别为两图支配数，即覆盖全图的最少闭邻域数。令 u、v 分别为两图打包数，即两两不交的闭邻域的最大个数。设 D 是笛卡尔积 G□H 的任意支配集。证明 3|D|≥2kl+uv。这里的闭邻域包括中心，且不要求最大打包能放入最小支配集。",
+      "en": "[Difficulty: research-level] Open research target. For finite nonempty simple undirected graphs G,H let k,l be their domination numbers, the fewest closed neighborhoods covering the graphs, and u,v their packing numbers, the most pairwise disjoint closed neighborhoods. Show 3|D|≥2kl+uv for every dominating set D of the Cartesian product. No compatibility of maximum packings with minimum dominating sets is assumed."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。此加强真值未知。Wu 与 Peng 给出的支配数下界中，kl 的系数是 2/3，uv 的系数是 29/200。这里要求把后者提到 1/3，再大就被两个无边图排除。由严格七成以上下界与预留点计数，只需研究 203/2000<uv/(kl)<1/4。两侧打包比均为 2/5 时要求密度至少 0.72，而原有点态约束允许密度 0.71。可以寻找两个方向放弃或保留同一支配点时的额外约束。该不等式只覆盖完整乘积猜想的一部分。",
+      "en": "Formulated by lXiaoSel1. This strengthening is open. Wu and Peng use 29/200 on uv alongside 2/3 on kl. Edgeless factors rule out any coefficient above 1/3. The strict bound and reservation argument reduce the issue to 203/2000<uv/(kl)<1/4. With both packing ratios 2/5 the target requires density 0.72 while the pointwise relaxation permits 0.71. Seek extra constraints on the same points across directions. This would give only a partial product bound."
+    },
+    "role": "target",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L92-L101",
+    "depends_on": [],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-sharp-packing-product-correction"
+  },
+  "7.3": {
+    "id": "L-vizing-arbitrary-center-partition-ledger",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.ArbitraryCenterPartitionLedger",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    ∀ γ : Finset V → ℕ,\n    (∀ R, IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S R} (γ R)) →\n    let δ := fun R : Finset V => (R.card : ℝ) + (u : ℝ) - 2 * (γ R : ℝ)\n    let r := (Q.card : ℝ)\n    let e := ∑ h ∈ Q, E h\n    let j := ∑ h ∈ Q, J h\n    let ω := ∑ h : W, (((Q ∩ NH h).card - 1 : ℕ) : ℝ) * x h\n    let B₀ := (2 * (k : ℝ) - (u : ℝ)) * Δ +\n      (∑ g : V, (K g + 2 * L g)) + ∑ i ∈ I, δ (F i)\n    (∀ h, 0 ≤ E h ∧ 0 ≤ J h) ∧\n    3*M - r*(k : ℝ) - (l : ℝ)*(2*(k : ℝ)-(u : ℝ)) =\n      e + j - 2*ω + B₀ +\n        2 * (∑ i ∈ I, (((X i).card : ℝ) + (γ (F i) : ℝ) - (k : ℝ))) ∧\n    (packH Q →\n      e + j + B₀ ≤ 3*M - r*(k : ℝ) - (l : ℝ)*(2*(k : ℝ)-(u : ℝ)) ∧\n      (∑ h ∈ Q, x h) = r*((k : ℝ)-(u : ℝ)) - e + j ∧\n      (∑ h ∈ B, x h) = r*(u : ℝ) + 2*e - j ∧\n      (∑ h ∈ Z, x h) = M - r*(k : ℝ) - e)",
+    "statement_sha256": "6a9aa882f9023ee82857449a2365eefb621694b20f2312929e885de64a48cbb7",
+    "plain_statement": {
+      "zh": "【难度：困难】任意中心的分区恒等式。D 支配非空有限 G□H，M=|D|，k,l 为两图支配数，u 为 G 打包数。H 中任选 r 个中心 Q，把余区 Z 按最小覆盖分块。按 Wu 与 Peng 的定义，E,J 为中心闭列块两类超额，ω 为按列点数计的重复覆盖，B 为分块、行替换和覆盖缺额的总费，Xᵢ 为块投影，Fᵢ 为其未盖集。证明各列超额非负且 3M−rk−l(2k−u)=E+J−2ω+B+2Σᵢ(|Xᵢ|+γ_G(Fᵢ)−k)。Q 为打包时给出预算及中心、壳、余区三段点数。",
+      "en": "[Difficulty: hard] Partition identity. Let D of size M dominate finite nonempty G□H with domination numbers k,l and packing number u in G. Choose r centers Q in H and minimum cover blocks outside N[Q]. With the specified Wu–Peng slacks and projections prove column nonnegativity and 3M−rk−l(2k−u)=E+J−2ω+B+2Σᵢ(|Xᵢ|+γ_G(Fᵢ)−k). For packings also prove the budget and three margins."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 在抽样时需要中心并不构成打包的精确式。以各列的点数 x 为权，闭列块投影支配 G，留下未盖集 U 后，第二类超额分成壳点冗余、U 的覆盖缺额及补盖 G 的多余费用。三项皆非负。全体中心闭列块求和等于中心区和壳区的点数加 ω。按行、按块各算一次命中与未盖次数，消去重复，便有精确式。打包时 ω 消失，舍去每块非负的补盖费用即可。对转置图重复调用得到另一方向。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng need arbitrary centers for sampling. Project each closed column block to cover G. Split the second slack into redundant shell points, a cover defect and excess cost of completing a cover. Sum closed blocks with multiplicity ω and double count block hits and misses by rows. For a packing ω vanishes. Drop nonnegative completion costs, solve for the three margins and transpose for the other direction."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L287-L333",
+    "depends_on": [
+      "L-vizing-packing-pairing-completion",
+      "L-vizing-redundant-center-row-replacement"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-arbitrary-center-partition-ledger"
+  },
+  "7.15": {
+    "id": "L-vizing-two-orientation-real-system-exclusion",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.TwoOrientationRealSystemExclusion",
+    "statement": "by\n  classical\n  exact ∀ (p q : ℝ) (m : Fin 3 → Fin 3 → ℝ)\n      (e j h η z ξ μ J L : Bool → ℝ) (K C T I : Bool → Fin 3 → ℝ),\n    let d : ℝ := 1401/2000\n    let t := 3*d-2\n    let w := p*q\n    let σ := fun (c : ℕ) (p q L : ℝ) =>\n      if c = 1 then 1 - q else if c = 2 then 2 - 3*q/2 - L/2\n      else if c = 3 then 3 - 2*q - 2*L/3 - (d-p)/(1-p)\n      else 4 - 5*q/2 - 5*L/6 - 9*(d-p)/(4*(1-p))\n    let den := fun (c : ℕ) (x s : ℝ) =>\n      let b : ℝ := 7/(72*((c : ℝ)-1))\n      (7/12)*(x-7/12)+(119/144-b)*(1-x)+b*s\n    0 ≤ q → q ≤ p → p ≤ 251/500 → p-q ≤ t → p+q-w ≤ d →\n    (∀ i k, 0 ≤ m i k) →\n    (∀ b, 0 ≤ e b ∧ 0 ≤ j b ∧ 0 ≤ h b ∧ 0 ≤ η b ∧ 0 ≤ z b ∧\n      0 ≤ ξ b ∧ 0 ≤ μ b ∧ 0 ≤ J b ∧ 0 ≤ L b ∧\n      ∀ i, 0 ≤ K b i ∧ 0 ≤ C b i ∧ 0 ≤ T b i ∧ 0 ≤ I b i) →\n    (∀ b : Bool,\n      let x := if b then q else p\n      let y := if b then p else q\n      let M := fun i j : Fin 3 => if b then m j i else m i j\n      let k := ∑ i, K b i\n      let l := ∑ i, C b i\n      let X := M 1 2 + M 2 2 - C b 1 - C b 2\n      let F := M 2 1 + M 2 2 - K b 2\n      (∑ i, M i 0) = y-w-e b+j b ∧\n      (∑ i, M i 1) = w+2*e b-j b ∧\n      (∑ i, M i 2) = d-y-e b ∧\n      e b+j b+k+2*l+h b+(2-x)*η b ≤ t+x-y ∧\n      z b+ξ b ≤ j b ∧\n      (∑ i, T b i) = w-z b ∧\n      (∀ i, I b i ≤ T b i ∧ I b i ≤ K b i ∧ T b i ≤ M i 1) ∧\n      M 0 0+T b 0+T b 1 ≤ w ∧\n      M 0 0+M 0 1-ξ b+T b 1 ≤ w ∧\n      M 0 1+2*M 0 2-K b 0-C b 0 ≤ x-w+x*η b ∧\n      μ b ≤ e b ∧ μ b ≤ j b ∧\n      M 0 0+M 0 1+M 1 0-w ≤ μ b+ξ (!b) ∧\n      J b ≤ z b+y*(t+y-x) ∧\n      L b ≤ min (4*(t+y)/(2-y)) (2*(d-y)/(1-y)) ∧\n      d-y+w+e b-j b-k-3*h b ≤ (1-y+η b)*L b ∧\n      X+F ≥ (1-y)*(1-x)+(1-x)*η b+(1-y)*η (!b) ∧\n      2*X+F ≥ (1-y)*(2-3*x)+(2-3*x)*η b+2*(1-y)*η (!b) ∧\n      ∀ c : ℕ, 1 ≤ c → c ≤ 4 →\n        let s := σ c x y (L (!b))\n        let a := 2*(c : ℝ)-1\n        let r := 2*s-1+y\n        (2 ≤ c → L b * den c y s ≤ t+y) ∧\n        r * (w-z b-(∑ i, I b i)) ≤ J b+a*d*η b ∧\n        r * (T b 1+T b 2-I b 1-I b 2) ≤\n          J b+a*(d+t+y-x*(2-y))*η b) → False",
+    "statement_sha256": "0a515a4ef3b60a213f71d5fb297efbf90b51563798628e6dff6b0875c936a608",
+    "plain_statement": {
+      "zh": "【难度：研究级】排除双方向实数系统。固定 d=1401/2000，t=3d−2，0≤q≤p≤251/500，p−q≤t，p+q−pq≤d。证明题定的非负实数系统无解。两个方向共用三乘三点数表，反向将表转置并交换 p,q。每向包含分区三边际与预算、选行重复与互斥、交叉口、余区两式、修剪界、二受限初界和四组局部费用的变换。两侧的 L 是点态比值，更新乘积只对 c=2,3,4 使用。只给实数约束，不假定图或证书存在。",
+      "en": "[Difficulty: research-level] Exclude the stated nonnegative real system at d=1401/2000, t=3d−2, 0≤q≤p≤251/500, p−q≤t and p+q−pq≤d. The two directions share a transposed three by three table with p,q exchanged. Impose margins, budgets, selection, crossing, residual and trimming bounds, initial caps and four transformed cost pairs. Only c=2,3,4 require the update products. No graph or certificate is assumed."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。形式化 Wu 与 Peng 数值排除的精简版本。公开矩形树只取切口。先同步更新两轮，使用题定约束生成有理行，取独立变量 w 代表 pq，加四角不等式。可按原表一基行保留 1–31、49–74、77–80、82、83、85–88、90、91、142、143、148–151、154、155，另取 97+6i 及其下一行，0≤i<8。把第二段截断余量置零。逐叶求非负组合并以有理数复核。共 25 个严格排除盒和 97 个组合盒。使用公开切分重新求权即可，无须原文件中的乘数。",
+      "en": "Formulated by lXiaoSel1. Formalize a reduced Wu–Peng exclusion using only public tree cuts. Update both caps twice. Lift w=pq with four corner bounds. Keep one-based rows 1–31,49–74,77–80,82,83,85–88,90,91,142,143,148–151,154,155 and the pairs starting at 97+6i for 0≤i<8. Set the second truncated slack to zero. Seek nonnegative row multipliers anew and verify rationally. There are 25 exclusions and 97 combination leaves. No supplied weights are needed."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1454-L1501",
+    "depends_on": [
+      "L-vizing-rational-box-relaxation-and-refinement",
+      "L-vizing-closed-box-affine-certificate-soundness"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-two-orientation-real-system-exclusion"
+  },
+  "7.4": {
+    "id": "L-vizing-reservation-and-exact-density-slice",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.ReservationAndExactDensitySlice",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    p+q-p*q ≤ d ∧\n    (∀ (i : ℕ) (S : Finset W), (∀ h : W, (S ∩ NH h).card ≤ i) →\n      (S.card : ℝ) * (1-p) ≤ (i : ℝ) * (l : ℝ) * (d-p)) ∧\n    (d ≤ 1401/2000 →\n      max p q < 251/500 ∧\n      ∃ G' : SimpleGraph (Fin 2000 × V),\n        IsLeast {m : ℕ | ∃ S : Finset (Fin 2000 × V), S.card = m ∧\n          ∀ x, ∃ g ∈ S, g = x ∨ G'.Adj g x} (2000*k) ∧\n        IsGreatest {m : ℕ | ∃ S : Finset (Fin 2000 × V), S.card = m ∧\n          ∀ g ∈ S, ∀ x ∈ S, g ≠ x →\n            ¬ ∃ y, (y = g ∨ G'.Adj y g) ∧ (y = x ∨ G'.Adj y x)} (2000*u) ∧\n        ∃ D' : Finset ((Fin 2000 × V) × W), D'.card = 1401*k*l ∧\n          ∀ x, ∃ y ∈ D', y = x ∨ (G'.boxProd H).Adj y x)",
+    "statement_sha256": "29b7d98d3dd54a204bcd92f863040c58698e1b4cdc6d832d128cc7ea920e3085",
+    "plain_statement": {
+      "zh": "【难度：困难】预留点与精确比值。D 支配非空有限 G□H，k,l 为支配数，u,v 为闭邻域打包数，p=u/k，q=v/l，d=|D|/(kl)。证明 d≥p+q−pq。若 S⊆V(H) 与每个闭邻域相交至多 i 点，证 |S|(1−p)≤il(d−p)。若 d≤1401/2000，证 max(p,q)<251/500，且存在定义在 2000 份 G 的顶点上的图，支配数和打包数为 2000k、2000u，与 H 的积有大小恰为 1401kl 的支配集。",
+      "en": "[Difficulty: hard] Reservations. Let D dominate finite nonempty G□H, with domination numbers k,l and packing numbers u,v. Set p=u/k, q=v/l, d=|D|/(kl). Show d≥p+q−pq and |S|(1−p)≤il(d−p) if S in H meets each closed neighborhood at most i times. If d≤1401/2000 show max(p,q)<251/500 and some graph on 2000 copies of V(G) has parameters 2000k,2000u and with H admits a dominating set of size 1401kl."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的预留法给图论约束。对第一侧打包中心，预留该行和未被该行支配的列中极大独立集的壳见证，每块至少 l 点。对任意闭列块，把未预留点投影到 G，每个打包中心再补一个点便覆盖 G，故至少 k−u 个未预留点。分别对打包及受限集求和。由双向分区预算得 |p−q|≤3d−2，代入前式排除大端。取 G 的 2000 份不交并，复制 D 并补点到所需大小。补后的支配集无须最小。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng reserve a center row and shell witnesses for an independent set of missed columns, at least l points per block. Each closed column block still contains at least k−u free points by projection. Sum over packings or limited sets. Use the two partition budgets to bound |p−q|, then the larger ratio. Take 2000 disjoint copies of G and pad the replicated placement to the exact size."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L347-L400",
+    "depends_on": [
+      "L-vizing-arbitrary-center-partition-ledger"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-reservation-and-exact-density-slice"
+  },
+  "7.5": {
+    "id": "L-vizing-clean-row-packing-selection",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.CleanRowPackingSelection",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    let b₀ := fun h : W => ∑ j ∈ (NH h).erase h, x j\n    let ξ := fun h : W => (∑ j ∈ NH h, x j) - (((NH h).biUnion A).card : ℝ)\n    packH Q →\n    ∃ R : W → Finset V,\n      (∀ h ∈ Q, R h ⊆ U h ∧ packG (R h) ∧\n        b₀ h - 2 * E h + ξ h ≤ ((R h).card : ℝ) ∧\n        (u : ℝ) - ((R h).card : ℝ) + ξ h ≤ J h ∧\n        (∀ g ∈ R h, (∀ g' : V, G.Adj g g' → Disjoint (T g') (NH h)) ∧\n          covH (T g) (NH h))) ∧\n      ∀ g : V, let f := ((Q.filter (fun h => g ∈ R h)).card : ℝ)\n               max 0 (f - Δ) ≤ K g ∧ f ≤ b g",
+    "statement_sha256": "dd9b4c93b10fd4755f5acbe6906957dec5df0e58be94ea3a1a441e5424c84f3c",
+    "plain_statement": {
+      "zh": "【难度：困难】互不干扰的行。设 D 支配非空有限 G□H。令 k,u 是 G 的支配、打包数。H 中取打包 Q 和余区最小覆盖分块。对 h∈Q 令 x 为本列点数，b 为开邻列点数，ξ 为闭列块点数减不同行数，E=x+b−k，J=E+x−k+u。证明可同时选取本列未盖行中的打包 Rₕ，大小至少 b−2E+ξ，且 u−|Rₕ|+ξ≤J。入选行没有邻行在闭列块占点，本行覆盖该闭邻域。行 g 的入选次数 f 不超过壳点数，max(0,f−Δ) 不超过其替换余量 K。",
+      "en": "[Difficulty: hard] Clean rows. Let D dominate finite nonempty G□H, with domination and packing numbers k,u of G. Fix a packing Q in H and minimum leftover blocks. For h∈Q select a packing of missed rows of size ≥b−2E+ξ, using the open shell count b, closed excess E and repeated projections ξ. Each covers N[h] with no neighbor there. Prove the equivalent J bound and row caps f≤b_g, (f−Δ)₊≤K_g."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的清洁行引理从闭列块投影删去本列行，剩余行数是 b−ξ。每个非平凡分量以一棵生成树的较小色类支配。剩余的孤立未盖行中，极大匹配有共同支配者的点对。未配行构成打包，和上述支配者一起补盖 G，反解得到大小界。孤立性和本列未盖排除邻行干扰。对每行把选中它的中心代入全行替换，同时每个中心都要占用互异的壳点。余区最小分块和打包在这些估计中保持不变。壳见证必须逐个计数。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng remove the current column from the block projection. In each nontrivial component take the smaller color class of a spanning tree. Match isolated missed rows sharing a dominator. The unmatched rows form a packing and the cover cost gives the size bound. Isolation forces full row coverage. Use row replacement and disjoint shells for the caps."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L415-L458",
+    "depends_on": [
+      "L-vizing-redundant-center-row-replacement",
+      "L-vizing-arbitrary-center-partition-ledger"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-clean-row-packing-selection"
+  },
+  "7.7": {
+    "id": "L-vizing-correlated-sampling-on-limited-sets",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.CorrelatedSamplingOnLimitedSets",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ (S : Finset V) (θ : ℝ), (∀ g : V, (S ∩ NG g).card ≤ 2) →\n    1/2 ≤ θ → θ ≤ 1 →\n    θ * (q - θ) * (S.card : ℝ) * (l : ℝ) +\n      θ * (2 - θ) * (∑ g ∈ S, Est g) +\n      (θ + min (θ ^ 2) (2 * (1 - θ) ^ 2)) * (∑ g ∈ S, y g) ≤\n        (t+q) * n",
+    "statement_sha256": "bf5e4dcf3bdaba9e7e91fe853423a5a93875235ccad161dcec1e777ebd77096a",
+    "plain_statement": {
+      "zh": "【难度：困难】二受限集上的相关抽样界。D 支配非空有限图 G□H，k,l 是支配数，q 是 H 打包数除以 l，t=3|D|/(kl)−2。设 S⊆V(G) 与每个闭邻域相交至多两点，取 1/2≤θ≤1。行 g 的点数记作 y，闭行块的总点数减 l 记作 E。证明 (t+q)kl 至少为 θ(q−θ)|S|l、θ(2−θ)Σₛ E、(θ+min(θ²,2(1−θ)²))Σₛ y 三项之和。",
+      "en": "[Difficulty: hard] Correlated sampling. Let D dominate finite nonempty G□H. Write k,l for domination numbers, q for the packing ratio of H and t=3|D|/(kl)−2. Let S in G meet each closed neighborhood at most twice. For row sizes y and closed row counts l+E, show (t+q)kl≥θ(q−θ)|S|l+θ(2−θ)Σₛ E+(θ+min(θ²,2(1−θ)²))Σₛ y for every 1/2≤θ≤1."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的抽样证明也可写成有限加权和。S 的诱导分量只有单点和单边。孤点以 θ 选入，边上双入、只入左端、只入右端的权为 2θ−1、1−θ、1−θ，分量之间取乘积。将任意中心分区式换向，保留重复覆盖费用。按闭邻域与 S 的交是单点、相邻对或非邻对分三类称重。非邻对同入权是 θ²，消去该类后，另两类系数分别是 θ² 和 2(1−θ)²。对 S 内行总数可用两者的较小值。",
+      "en": "Formulated by lXiaoSel1. The Wu–Peng argument is a finite weighted sum. Each component of the induced graph on S is isolated or an edge. Give the three nonempty edge choices weights 2θ−1,1−θ,1−θ, independently by component. Transpose the arbitrary center partition identity. Classify closed neighborhoods by singletons, adjacent pairs and nonadjacent pairs. The joint weight θ² for nonadjacent pairs cancels that class. Bound the other two by the smaller coefficient."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L576-L621",
+    "depends_on": [
+      "L-vizing-arbitrary-center-partition-ledger"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-correlated-sampling-on-limited-sets"
+  },
+  "7.10": {
+    "id": "L-vizing-empty-crossing-witness-count",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.EmptyCrossingWitnessCount",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    let b₀ := fun h : W => ∑ j ∈ (NH h).erase h, x j\n    let ξ := fun h : W => (∑ j ∈ NH h, x j) - (((NH h).biUnion A).card : ℝ)\n    ∀ (P : Finset V) (Q : Finset W),\n    packG P → P.card = u → packH Q → Q.card = v →\n    let B := Q.biUnion NH \\ Q\n    let B' := P.biUnion NG \\ P\n    let μ := fun h : W => b₀ h - ((U h).card : ℝ)\n    let ξ' := fun g : V => (∑ i ∈ NG g, y i) - (((NG g).biUnion T).card : ℝ)\n    let cnt := fun (S : Finset V) (R : Finset W) =>\n      ((D.filter (fun z => z.1 ∈ S ∧ z.2 ∈ R)).card : ℝ)\n    (∀ h ∈ Q, ξ h ≤ μ h ∧ μ h ≤ min (E h) (J h)) ∧\n      cnt P Q + cnt P B + cnt B' Q - (u : ℝ)*(v : ℝ) ≤\n        (∑ h ∈ Q, μ h) + ∑ g ∈ P, ξ' g",
+    "statement_sha256": "e6f046b3fee42ee4c5cc03f15985980d43903c4024c53b0330d78568436b39b3",
+    "plain_statement": {
+      "zh": "【难度：中等】空交叉口的单见证界。设 D 支配非空有限 G□H。两图最大打包大小为 u,v。Mₚₚ、Mₚᵦ、Mᵦₚ 计中心与开壳两类交叉点。H 中心 h 的闭列块点数减不同行数为 ξₕ，开壳点数减本列未盖行数为 μₕ，本列点数为 x。令 k 为 G 支配数，E 为闭列块总点数减 k，J=E+x−k+u。证 ξₕ≤μₕ≤min(E,J)，且 Mₚₚ+Mₚᵦ+Mᵦₚ−uv≤Σₕ μₕ+Σg ξ′g，其中 ξ′ 为换向后的闭行块重复列数。",
+      "en": "[Difficulty: medium] Empty crossings. Let D dominate finite nonempty G□H and take maximum packings of sizes u,v. Write P,B for centers and shells, M for cell counts. At an H center let ξ count repeated rows, μ be shell points minus missed rows, and E,J the two column slacks. Show ξ≤μ≤min(E,J) and Mₚₚ+Mₚᵦ+Mᵦₚ−uv≤Σ μ+Σ ξ′, with ξ′ counting repeated columns at G centers."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 在每个中心列块中，对每个本列未盖行只保留一个开壳点，删去的点恰是 μₕ 个。投影到行并补盖本列未盖集，得到重复数和两类超额的上下界。保留下来的中心行壳点只有在对应交叉的闭行块上该中心列完全空时才能出现，而且每个交叉至多一个。空交叉数用全部交叉数减去占用总数，再加占用超过一次的费用。最后一项以转置的重复列数控制，不能把两个方向的余量当成两个互不相关的点集。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng keep one shell point per missed row and discard exactly μ. Compare the projection and the two cover slacks. A retained center-row point requires the corresponding center column to miss the entire closed row block. Count such empty crossings by subtracting all occupations from uv and restoring excess multiplicity via the transposed duplicate count."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1017-L1053",
+    "depends_on": [
+      "L-vizing-arbitrary-center-partition-ledger"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-empty-crossing-witness-count"
+  },
+  "7.6": {
+    "id": "L-vizing-limited-set-local-cover-charges",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.LimitedSetLocalCoverCharges",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    let σ := fun (c : ℕ) (p q L : ℝ) =>\n      if c = 1 then 1 - q else if c = 2 then 2 - 3*q/2 - L/2\n      else if c = 3 then 3 - 2*q - 2*L/3 - (d-p)/(1-p)\n      else 4 - 5*q/2 - 5*L/6 - 9*(d-p)/(4*(1-p))\n    ∀ L : ℝ, (∀ S : Finset W, (∀ h : W, (S ∩ NH h).card ≤ 2) →\n      (S.card : ℝ) ≤ L * (l : ℝ)) →\n    ∀ (g : V) (c : ℕ), 1 ≤ c → c ≤ 4 → (c ≤ 2 ∨ p < 1) →\n      σ c p q L * (l : ℝ) ≤ Est g + (c : ℝ) * y g",
+    "statement_sha256": "fd9a34c41c83d9b2222e3a52ee77918d8de1e14c460890e9deceef238a3e194e",
+    "plain_statement": {
+      "zh": "【难度：中等】逐级收费的四组局部界。D 支配非空有限 G□H，k,l 为支配数，p,q 为打包数除以支配数，d=|D|/(kl)。每个二受限 H 子集大小至多 Ll。令 y 为一行的点数，E 为其闭行块总点数减 l。证明 E+cy≥σl。c=1,2 时 σ 分别为 1−q、2−3q/2−L/2。c=3,4 时要求 p<1，令 R=(d−p)/(1−p)，σ 分别为 3−2q−2L/3−R、4−5q/2−5L/6−9R/4。",
+      "en": "[Difficulty: medium] Local costs. Let D dominate finite nonempty G□H with domination numbers k,l, packing ratios p,q and d=|D|/(kl). Every two-limited set in H has size ≤Ll. For row size y and closed row count l+E show E+cy≥σl. For c=1,2 take σ=1−q, 2−3q/2−L/2. For c=3,4 assume p<1, put R=(d−p)/(1−p) and use 3−2q−2L/3−R, 4−5q/2−5L/6−9R/4."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。沿 Wu 与 Peng 的逐级覆盖法。设 U 是未被本行支配的列，至少要 l−y 个中心补盖，而 |U|≤l+E−y。从 r=c+1 点开始，反复在一个闭邻域内取 r 点一起盖，不能再取后逐级下降到二点。记 nⱼ 为处理 j 点前的余数，费用至多 |U|/r+Σ nⱼ/(j(j+1))，和取 j<r。各余集分别用打包、二受限上界、一般受限上界。最后一项取 j=3,4 时用到预留点估计，因此只对后两组要求 p<1。",
+      "en": "Formulated by lXiaoSel1. Use the Wu–Peng descending cover. The missed set U needs at least l−y centers and has size at most l+E−y. Cover r=c+1 at a time in one closed neighborhood until impossible, then descend. If nⱼ remain before stage j the cost is bounded by |U|/r+Σ nⱼ/(j(j+1)) for j<r. Use packing, the two-limited cap, then the reservation inequality. Only the last two cases require p<1."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L526-L564",
+    "depends_on": [
+      "L-vizing-reservation-and-exact-density-slice"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-limited-set-local-cover-charges"
+  },
+  "7.9": {
+    "id": "L-vizing-exclusive-cells-and-center-capacity",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.ExclusiveCellsAndCenterCapacity",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    packH Q → Q.card = v →\n    ∀ P : Finset V, packG P → P.card = u →\n    let B' := P.biUnion NG \\ P\n    let Z' := Finset.univ \\ P.biUnion NG\n    let b₀ := fun h : W => ∑ j ∈ (NH h).erase h, x j\n    let ξ := fun h : W => (∑ j ∈ NH h, x j) - (((NH h).biUnion A).card : ℝ)\n    ∀ R : W → Finset V,\n    (∀ h ∈ Q, R h ⊆ U h ∧ packG (R h) ∧\n      (∀ g ∈ R h, (∀ g' : V, G.Adj g g' → Disjoint (T g') (NH h)) ∧ covH (T g) (NH h))) →\n    let f := fun g : V => ((Q.filter (fun h => g ∈ R h)).card : ℝ)\n    let pp := ∑ g ∈ P, a g\n    let pb := ∑ g ∈ P, b g\n    let cap := (u : ℝ) * (v : ℝ)\n    (∀ g, max 0 (f g - Δ) ≤ min (f g) (K g) ∧ f g ≤ b g) ∧\n    pp + (∑ g ∈ P, f g) + (∑ g ∈ B', f g) ≤ cap ∧\n    pp + pb - (∑ h ∈ Q, ξ h) + (∑ g ∈ B', f g) ≤ cap ∧\n    pb + 2 * (∑ g ∈ P, z g) - (∑ g ∈ P, (K g + L g)) ≤\n      (u : ℝ) * (I.card : ℝ)",
+    "statement_sha256": "e7b0f84c92ef8325c4757e14eb4a751db0eb7a0d3325a6df495b888bca2ead2e",
+    "plain_statement": {
+      "zh": "【难度：中等】中心交叉的互斥与容量。D 支配非空有限 G□H。两侧各取最大打包，大小 u,v，中心、开壳、余区记为 P,B,W。Mᵢⱼ 是相应格点数。H 侧按最小覆盖分余区，每个中心取未盖行的无邻干扰打包，入选行要覆盖闭列块。记行入选次数 f，Tᵢ 为第 i 类行的 f 和，ξ 为闭列块点数减不同行数的总和。证 Mₚₚ+Tₚ+Tᵦ≤uv、Mₚₚ+Mₚᵦ−ξ+Tᵦ≤uv。另证每行截断次数不超替换余量，f 不超壳点数，中心行壳点加两倍余点减 K、L 之和不超过 u 乘余块数。",
+      "en": "[Difficulty: medium] Exclusive cells. For D dominating finite nonempty G□H, split both sides into maximum packing centers P of sizes u,v, shells B and remainders. Let M count cells and T count clean row selections by class. Prove Mₚₚ+Tₚ+Tᵦ≤uv and Mₚₚ+Mₚᵦ−ξ+Tᵦ≤uv with duplicate cost ξ. Bound selections by row slacks and shell occupancy. Bound adjusted center occupancy by u times the number of leftover blocks."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 在两侧中心的每个交叉口计数。选中行的打包与一个闭邻域相交至多一点。若相交点在开邻域中，中心行在整个闭列块中必为空。否则对中心行命中先去掉重复投影，再用 ξ 加回。逐行入选时均未占当前中心且支配整个闭列块，故可应用替换界。不同中心的壳见证互异。最后按中心行累加 b+2w=m+c+K+L，并用 m+c 不超过余块数。所用计数都是原始点数，不除以支配数的乘积。",
+      "en": "Formulated by lXiaoSel1. For each pair of packing centers Wu and Peng count at most one clean selection in the closed row neighborhood. A selected neighbor forbids occupation of the center row over that block. Remove repeated projections and restore their cost ξ. Use row replacement and disjoint shells to bound selection counts. Sum b+2w=m+c+K+L on center rows. All counts here are unnormalized."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L916-L1006",
+    "depends_on": [
+      "L-vizing-redundant-center-row-replacement",
+      "L-vizing-clean-row-packing-selection"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-exclusive-cells-and-center-capacity"
+  },
+  "7.8": {
+    "id": "L-vizing-pointwise-limited-bound-and-trimming",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.PointwiseLimitedBoundAndTrimming",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    ∀ γ : Finset V → ℕ,\n    (∀ R, IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S R} (γ R)) →\n    let δ := fun R : Finset V => (R.card : ℝ) + (u : ℝ) - 2 * (γ R : ℝ)\n    packH Q → Q.card = v → p < 1 → q < 1 →\n    let σ := fun (c : ℕ) (p q L : ℝ) =>\n      if c = 1 then 1 - q else if c = 2 then 2 - 3*q/2 - L/2\n      else if c = 3 then 3 - 2*q - 2*L/3 - (d-p)/(1-p)\n      else 4 - 5*q/2 - 5*L/6 - 9*(d-p)/(4*(1-p))\n    let Lq := fun (L : ℝ) => ∀ S : Finset V, (∀ g : V, (S ∩ NG g).card ≤ 2) →\n      (S.card : ℝ) ≤ L * (k : ℝ)\n    let Lp := fun (L : ℝ) => ∀ S : Finset W, (∀ h : W, (S ∩ NH h).card ≤ 2) →\n      (S.card : ℝ) ≤ L * (l : ℝ)\n    let θ : ℝ := 7/12\n    Lq (min (4*(t+q)/(2-q)) (2*(d-q)/(1-q))) ∧\n    (∀ (L : ℝ) (c : ℕ), Lp L → 2 ≤ c → c ≤ 4 →\n      let b₂ : ℝ := 7/(72*((c : ℝ)-1))\n      let r := θ*(q-θ)+(119/144-b₂)*(1-q)+b₂*σ c p q L\n      ∀ S : Finset V, (∀ g : V, (S ∩ NG g).card ≤ 2) →\n        r * (S.card : ℝ) ≤ (t+q) * (k : ℝ)) ∧\n    (∀ L : ℝ, Lq L →\n      M - (∑ h ∈ Q, x h) - (∑ g : V, K g) - 3*(∑ i ∈ I, δ (F i)) ≤\n        (I.card : ℝ) * L * (k : ℝ))",
+    "statement_sha256": "2c26a3a6fbd3c1abcf98690ec614d425247ad43ed46540e33b650de96e7b6ed0",
+    "plain_statement": {
+      "zh": "【难度：困难】受限上界的更新与余块修剪。D 支配非空有限 G□H，支配数 k,l，打包比 p,q<1，d=|D|/(kl)，t=3d−2。对 G 内每个二受限集证其大小除 k 至多 min(4(t+q)/(2−q),2(d−q)/(1−q))。给定 H 的二受限比上界 L，用 Wu 与 Peng 的局部对 c=2,3,4 证明 θ=7/12 的三个乘积界，分母不必为正。对任一 G 的二受限比上界，把它应用于 H 最大打包以外各余块的未盖行，合计扣除三倍覆盖缺额后仍被界住。",
+      "en": "[Difficulty: hard] Limited sets and trimming. Let D dominate finite nonempty G□H with domination numbers k,l, packing ratios p,q<1, density d and t=3d−2. Bound |S|/k for two-limited S in G by min(4(t+q)/(2−q),2(d−q)/(1−q)). Given an H cap prove the three Wu–Peng product bounds at θ=7/12. Use any G cap on rows missed by leftover blocks after subtracting three times their cover defects."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 在二分盒上使用统一估计。这里先取实际比值。θ=1/2 的抽样界和局部首对给第一个上界，预留点给第二个。θ=7/12 时两系数是 119/144 与 133/144，取第二权 7/(72(c−1))，第一权用 119/144 减去它。两权非负，故局部对相加可逐行使用，保留分母乘积形式。最后把每块未盖行修剪为二受限集，利用各块未盖数之和等于总点数减中心区点数再减行替换余量，得到总界。",
+      "en": "Formulated by lXiaoSel1. Wu and Peng refine both directional bounds. Here use the true ratios first. Sampling at 1/2 and reservation give the initial bounds. At 7/12 the coefficients are 119/144 and 133/144. Split the first into weights using 7/(72(c−1)) as the second. Sum the local pairs without dividing. Trim missed rows in each block and double count all misses by subtracting center counts and row slack."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L623-L674",
+    "depends_on": [
+      "L-vizing-trimming-into-limited-sets",
+      "L-vizing-arbitrary-center-partition-ledger",
+      "L-vizing-reservation-and-exact-density-slice",
+      "L-vizing-limited-set-local-cover-charges",
+      "L-vizing-correlated-sampling-on-limited-sets"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-pointwise-limited-bound-and-trimming"
+  },
+  "7.11": {
+    "id": "L-vizing-truncated-incidence-charge-inequalities",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.TruncatedIncidenceChargeInequalities",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n    let NG := fun g : V => Finset.univ.filter (fun x : V => x = g ∨ G.Adj x g)\n    let NH := fun h : W => Finset.univ.filter (fun y : W => y = h ∨ H.Adj y h)\n    let covG := fun (S T : Finset V) => ∀ x ∈ T, ∃ g ∈ S, g = x ∨ G.Adj g x\n    let covH := fun (S T : Finset W) => ∀ y ∈ T, ∃ h ∈ S, h = y ∨ H.Adj h y\n    let packG := fun P : Finset V => ∀ g ∈ P, ∀ x ∈ P, g ≠ x → Disjoint (NG g) (NG x)\n    let packH := fun Q : Finset W => ∀ h ∈ Q, ∀ y ∈ Q, h ≠ y → Disjoint (NH h) (NH y)\n    ∀ (k l u v : ℕ),\n    IsLeast {m : ℕ | ∃ S : Finset V, S.card = m ∧ covG S Finset.univ} k →\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Finset.univ} l →\n    IsGreatest {m : ℕ | ∃ S : Finset V, S.card = m ∧ packG S} u →\n    IsGreatest {m : ℕ | ∃ S : Finset W, S.card = m ∧ packH S} v →\n    let n := (k : ℝ) * (l : ℝ)\n    let M := (D.card : ℝ)\n    let d := M / n\n    let p := (u : ℝ) / (k : ℝ)\n    let q := (v : ℝ) / (l : ℝ)\n    let t := 3 * d - 2\n    let A := fun h : W => Finset.univ.filter (fun g : V => (g,h) ∈ D)\n    let T := fun g : V => Finset.univ.filter (fun h : W => (g,h) ∈ D)\n    let x := fun h : W => ((A h).card : ℝ)\n    let y := fun g : V => ((T g).card : ℝ)\n    let U := fun h : W => Finset.univ \\ (A h).biUnion NG\n    let E := fun h : W => (∑ j ∈ NH h, x j) - (k : ℝ)\n    let J := fun h : W => E h + x h - (k : ℝ) + (u : ℝ)\n    let Est := fun g : V => (∑ i ∈ NG g, y i) - (l : ℝ)\n    let Sst := fun g : V => 2 * Est g + y g - (l : ℝ) + (v : ℝ)\n    ∀ Q : Finset W,\n    let B := Q.biUnion NH \\ Q\n    let Z := Finset.univ \\ Q.biUnion NH\n    ∀ (I : Finset W) (π : W → Finset W),\n    IsLeast {m : ℕ | ∃ S : Finset W, S.card = m ∧ covH S Z} I.card →\n    I.biUnion π = Z → (∀ i ∈ I, π i ⊆ NH i) →\n    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (π i) (π j)) →\n    let Δ := (Q.card : ℝ) + (I.card : ℝ) - (l : ℝ)\n    let X := fun i : W => (π i).biUnion A\n    let F := fun i : W => Finset.univ \\ (X i).biUnion NG\n    let m := fun g : V => ((I.filter (fun i => g ∈ F i)).card : ℝ)\n    let c := fun g : V => ((I.filter (fun i => g ∈ X i)).card : ℝ)\n    let a := fun g : V => ((T g ∩ Q).card : ℝ)\n    let b := fun g : V => ((T g ∩ B).card : ℝ)\n    let z := fun g : V => ((T g ∩ Z).card : ℝ)\n    let K := fun g : V => y g - a g - m g\n    let L := fun g : V => z g - c g\n    packH Q → Q.card = v →\n    ∀ P : Finset V, packG P → P.card = u →\n    let B' := P.biUnion NG \\ P\n    let Z' := Finset.univ \\ P.biUnion NG\n    ∀ R : W → Finset V,\n    (∀ h ∈ Q, R h ⊆ U h ∧ packG (R h) ∧\n      (∀ g ∈ R h, (∀ g' : V, G.Adj g g' → Disjoint (T g') (NH h)) ∧ covH (T g) (NH h))) →\n    let f := fun g : V => ((Q.filter (fun h => g ∈ R h)).card : ℝ)\n    let f₀ := fun g : V => min (f g) Δ\n    let z₀ := ∑ h ∈ Q, ((u : ℝ) - ((R h).card : ℝ))\n    let j₀ := ∑ g : V, f₀ g * Sst g\n    (∑ g : V, f g * Sst g) ≤ (l : ℝ) * z₀ + (v : ℝ)*n*(t+q-p) ∧\n    ∀ c s : ℝ, 0 ≤ c → 0 ≤ s →\n      (∀ g, s*(l : ℝ) ≤ Sst g + c*y g) →\n      s*(l : ℝ)*(∑ g : V, f₀ g) ≤ j₀ + c*M*Δ ∧\n      s*(l : ℝ)*(∑ g ∈ (Finset.univ \\ P), f₀ g) ≤\n        j₀ + c*n*(d+t+q-p*(2-q))*Δ",
+    "statement_sha256": "91dbf674d505bc80283666f4b350901a69d33f2499deb45ba169215e678cffbf",
+    "plain_statement": {
+      "zh": "【难度：困难】中心外的截断权。D 支配非空有限 G□H，支配数 k,l，打包比 p,q，n=kl，d=|D|/n，t=3d−2。两侧取最大打包和同一批清洁行打包 Rₕ。令 f 为入选次数，f₀=min(f,Δ)，y 是行数，S 是两类行超额之和，J₀=Σf₀S，z=Σₕ(u−|Rₕ|)，u 为 G 打包数。证 ΣfS≤lz+qn l(t+q−p)。若 c,s≥0 且 S+cy≥sl，证明 slΣf₀≤J₀+c|D|Δ。求和仅限非中心行时可将 |D| 换成 n(d+t+q−p(2−q))。",
+      "en": "[Difficulty: hard] Truncated incidence. For D dominating finite nonempty G□H use maximum packings and clean rows. Let n=kl, f count selections, f₀=min(f,Δ), S sum row slacks, y be row size, J₀=Σf₀S and z total clean packing deficits. Show ΣfS≤lz+qnl(t+q−p). If c,s≥0 and S+cy≥sl then slΣf₀≤J₀+c|D|Δ. Off center rows replace |D| by n(d+t+q−p(2−q)). Use the indicated Wu–Peng ratios."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。Wu 与 Peng 的截断费用来自同一行不止一次入选。把每个 Rₕ 当成行方向的任意打包用于分区预算，再按中心列求和，得到第一式。由于 f₀≤Δ 且行超额非负，可在全部行与中心以外各作一次加权。中心外总点数由转置后的三段点数和预算共同控制，代入即得第二种费用。所有方向必须沿用同一张支配集点数表。这里只假定一组有效的局部行下界，后续可将各个分级覆盖给出的局部对分别代入。",
+      "en": "Formulated by lXiaoSel1. Apply the transposed Wu–Peng partition budget to each packing Rₕ and sum over h. Multiply the local inequality by f₀≤Δ, once on all rows and once off the packing centers. Nonnegative slack lets both use J₀. For noncenter rows insert the bound from the transposed margins and budget. Every local pair must be tested on the same placement."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L1098-L1149",
+    "depends_on": [
+      "L-vizing-arbitrary-center-partition-ledger",
+      "L-vizing-clean-row-packing-selection",
+      "L-vizing-pointwise-limited-bound-and-trimming",
+      "L-vizing-exclusive-cells-and-center-capacity"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-truncated-incidence-charge-inequalities"
+  },
+  "7.A": {
+    "id": "L-vizing-strict-product-domination-bound",
+    "desk": "vizing",
+    "route_id": "vz-bounds",
+    "module": "Conjectures.Vizing.StrictProductDominationBound",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (D : Finset (V × W)),\n    (∀ x : V × W, ∃ y ∈ D, y = x ∨ (G.boxProd H).Adj y x) →\n∀ k l : ℕ,\n    IsLeast {s : ℕ | ∃ A : Finset V, A.card = s ∧ ∀ v, ∃ u ∈ A, u = v ∨ G.Adj u v} k →\n    IsLeast {s : ℕ | ∃ A : Finset W, A.card = s ∧ ∀ v, ∃ u ∈ A, u = v ∨ H.Adj u v} l →\n    1401*k*l < 2000*D.card",
+    "statement_sha256": "893b4e53b0d9dcde7ad27c820332c4b84e0d912237be0629011c5381f2e4202f",
+    "plain_statement": {
+      "zh": "【难度：研究级】严格的七成以上支配数下界。对任意两个非空有限简单无向图 G、H，令 k、l 分别为它们的支配数，即覆盖全体顶点的最少闭邻域个数。在笛卡尔积中，两个顶点相邻当且仅当有一个坐标相同而另一坐标在相应图中相邻。设 D 是这个积图的任意支配集。证明 2000|D|>1401kl，等价于积图支配数严格大于两因子支配数乘积的 70.05%。",
+      "en": "[Difficulty: research-level] Strict domination bound. Let G,H be finite nonempty simple undirected graphs with domination numbers k,l, the minimum numbers of closed neighborhoods covering their vertices. In the Cartesian product two vertices are adjacent when one coordinate agrees and the other is adjacent. For every dominating set D of this product prove 2000|D|>1401kl."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。形式化 Wu 与 Peng 的公开定理。若存在不超过目标比值的支配集，复制并补点到恰好 1401/2000，交换两因子使第二打包比不大于第一。对同一支配集固定两侧最大打包及余区最小覆盖分块，选定清洁行并保留同一张点数表。两侧的二受限比取各自实际最大值。用分区、截断、互斥、矩形和抽样界逐项构造双方向实系统中的非负解，与数值排除矛盾。必须保持非空和严格号。这个结论只给统一系数，完整乘积猜想仍有缺口。",
+      "en": "Formulated by lXiaoSel1. Formalize the published Wu–Peng theorem. Replicate and pad a putative violation to density 1401/2000 and order the packing ratios. Fix maximum packings and leftover covers for the same placement. Choose clean rows and one common table. Use the actual largest normalized two-limited set sizes. Assemble the budgets, exclusive counts, sampling and residual inequalities into a nonnegative solution of the excluded system. This gives a uniform factor below one."
+    },
+    "role": "lemma",
+    "source": "https://github.com/zxcipo753/vizing-domination-above-seven-tenths/blob/32524ac582efe7eb0e283eda6c6941b9abae6295/vizing_domination_above_seven_tenths.tex#L86-L91",
+    "depends_on": [
+      "L-vizing-redundant-center-row-replacement",
+      "L-vizing-arbitrary-center-partition-ledger",
+      "L-vizing-reservation-and-exact-density-slice",
+      "L-vizing-clean-row-packing-selection",
+      "L-vizing-limited-set-local-cover-charges",
+      "L-vizing-correlated-sampling-on-limited-sets",
+      "L-vizing-pointwise-limited-bound-and-trimming",
+      "L-vizing-exclusive-cells-and-center-capacity",
+      "L-vizing-empty-crossing-witness-count",
+      "L-vizing-truncated-incidence-charge-inequalities",
+      "L-vizing-two-residual-rectangle-charges",
+      "L-vizing-two-orientation-real-system-exclusion"
+    ],
+    "tool": "V06",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-strict-product-domination-bound"
+  },
+  "6.6": {
+    "id": "L-vizing-one-edge-drop-and-packing-pair-completion",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.OneEdgeDropAndPackingPairCompletion",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let rem (P : Finset V) := Finset.univ.filter fun x => ¬ covered P x\n    let rest (a b : V) := (rem {a}).erase b\n    ∀ g : ℕ, 2 ≤ g → minD G Finset.univ g →\n    (∀ P : Finset V, P.card ≤ g →\n      (minD G (rem P) (g - P.card) ↔\n        ∃ Q : Finset V, P ⊆ Q ∧ Q.card = g ∧ covers Q Finset.univ)) ∧\n    ∀ u v : V, u ≠ v → ¬ G.Adj u v →\n    let dropOne := minD (G ⊔ SimpleGraph.edge u v) Finset.univ (g-1)\n    let viable (a b : V) := minD G (rest a b) (g-2)\n    (dropOne ↔ viable u v ∨ viable v u) ∧\n    (∀ a b : V, ((a = u ∧ b = v) ∨ (a = v ∧ b = u)) →\n      ∀ X : Finset V, X.card = g-2 → covers X (rest a b) →\n        a ∉ X ∧ (∀ x ∈ X, x ≠ b ∧ ¬ G.Adj x b) ∧\n        rem (insert a X) = {b} ∧ (insert b (insert a X)).card = g ∧\n        covers (insert b (insert a X)) Finset.univ) ∧\n    (dropOne → minD G (rem {u,v}) (g-2) ∧\n      ∃ Q : Finset V, {u,v} ⊆ Q ∧ Q.card = g ∧ covers Q Finset.univ ∧\n        (rem (Q.erase u) = {u} ∨ rem (Q.erase v) = {v}))",
+    "statement_sha256": "2fc443699e58516067d5dab5cf85a430619fce2dda76e276bf7a887267147b24",
+    "plain_statement": {
+      "zh": "【难度：中等】补一条边与打包中心的补全。设有限图的支配数为 g≥2，覆盖任一目标时允许在全图选中心。大小不超过 g 的点集 P 能扩为最小支配集，当且仅当其闭邻域外余区的最小覆盖数为 g−|P|。再取缺边 uv。证明补边使支配数降一，当且仅当存在端点排序 a,b，使 N[a] 外去掉 b 后恰需 g−2 个中心。证明每个这样的最小覆盖加入 a 恰漏 b，再加 b 即为最小支配集。推出两端点闭邻域外的余区恰需 g−2 个中心。",
+      "en": "[Difficulty: medium] Let γ(G)=g≥2. Centers may lie anywhere. A set P of size at most g extends to a minimum dominating set exactly when the complement of N[P] costs g−|P|. A missing edge lowers γ exactly when, in some endpoint order a,b, covering outside N[a] except b costs g−2. Every such minimum cover plus a misses only b. Add b to complete. Deduce cost g−2 outside both neighborhoods."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文讨论极大图与最小支配集内的打包。先补入所有指定中心，得到余区费用下界。反向在含指定中心的最小支配集中删掉它们。补一边至多使支配数少一，因为删边后至多补一个端点。一个在补边后才支配全图的集合必恰含一端，且原图恰漏另一端。去掉已选端得定向余区的覆盖。反向把两端先后补回，利用最小性排除中心重复和提前盖住漏点。排序不必双向成立。在支配数四的加边极大图中，任意两个打包中心因此能补成最小四元组。",
+      "en": "Formulated by lXiaoSel1. The source treats edge maximality and packings inside minimum dominating sets. Add the prescribed centers for a lower bound, then delete them from a minimum extension. Removing one edge requires at most one extra center. A newly dominating set takes exactly one endpoint and previously missed only the other. Use minimality to exclude repetition. Either orientation may be needed. At rank four this extends every packed pair in an edge-maximal graph."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-one-edge-drop-and-packing-pair-completion"
+  },
+  "6.3": {
+    "id": "L-vizing-scaled-certificates-at-packing-deficit-two-or-three",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.ScaledCertificatesAtPackingDeficitTwoOrThree",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let pack (P : Finset V) := ∀ u ∈ P, ∀ v ∈ P, u ≠ v → ∀ x : V,\n      (u = x ∨ G.Adj u x) → ¬ (v = x ∨ G.Adj v x)\n    minD G Finset.univ 4 →\n    (∀ u v, u ≠ v → ¬ G.Adj u v → minD (G ⊔ SimpleGraph.edge u v) Finset.univ 3) →\n    (∀ P, pack P → P.card ≤ 2) →\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    ∃ M : ℕ, 0 < M ∧\n      let Λ := Fin (4*M)\n      let agrees (R O R' O' : Finset Λ) :=\n        (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n        (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n        (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n      let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n        S.card + ∑ b ∈ B, (b.1.card - 1)\n      let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n          (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n        ∀ X : Finset V,\n          (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n            (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n          (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n          fee (S X) (B X) ≤ M * X.card ∧\n          (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n          (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n          (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n            (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n          (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n            e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n          (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n            ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n      ∃ (T : Λ → Finset V) (S : Finset V → Finset Λ)\n          (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)),\n        (∀ i, (T i).Nonempty) ∧ valid T M S B E",
+    "statement_sha256": "9ec1f8b9386f6ea525b5a90e73529f0651b61512d27798567e404817eff8d9fb",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标，支配数四且打包数至多二的动态凭据。设有限图 G 的支配数为四，补任一缺边降至三，且最多选出两个闭邻域互不相交的中心。证明存在正整数 M、4M 个带非空测试集的标签，以及覆盖 G 所有子集的统一规则表。每行 X 依题内五条规则安排固定标签、待省组和邻层请求，容量至多 M|X|。M 和测试集可随图选定，全表须在选择配图之前成立。",
+      "en": "[Difficulty: research-level] Open research target. Let G have domination number four and closed neighborhood packing number at most two. Adding any missing edge lowers domination to three. Prove that some positive M allows 4M labels with nonempty tests and one uniform table of fixed labels, omission groups and requests satisfying the stated rules on every row X at capacity M|X|."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。参考 Han 的四标问题，允许按图放大容量。打包数为二时，给两个打包中心补边。新的支配三元组恰含一个端点，另两点已覆盖原图两闭邻域外的余区。若余区只需一点就与支配数四矛盾。可从两中心与余区试选测试集。打包数为一时，可试最小支配四元组的单点标，用请求保护弧头。两种试法均可更换测试集。每个漏点须同时适用于所有含它的行。排除受限规则不足以否定本题，否定本题也不反驳乘积猜想。",
+      "en": "Formulated by lXiaoSel1. Han asks about four labels. With packing two, join the two centers. A new dominating triple contains exactly one endpoint. Its other two vertices cover the remainder outside both closed neighborhoods, which cannot cost less than two. Try tests there and at the centers. With packing one, try a minimum quadruple and requests protecting heads. Allow new tests and larger capacity. This route is sufficient. Failure would not refute the product conjecture."
+    },
+    "role": "target",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-scaled-certificates-at-packing-deficit-two-or-three"
+  },
+  "6.4": {
+    "id": "L-vizing-twelve-vertex-rank-four-all-partners",
+    "desk": "vizing",
+    "route_id": "vz-finite",
+    "module": "Conjectures.Vizing.TwelveVertexRankFourAllPartners",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), Fintype.card V = 12 →\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    minD G Finset.univ 4 →\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    ∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n    4 * h ≤ D.card",
+    "statement_sha256": "44dda84708a99e8760375cf86ca1eef10153b49fca5faf94121d809701545504",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标，十二阶左因子与任意右因子。设 G 是恰有十二个顶点、支配数恰为四的有限简单图。对任意有限简单图 H 以及支配笛卡尔积 G□H 的任意顶点集 D，证明 D 的大小至少为 H 的支配数的四倍。允许图不连通，不要求 G 已经加边极大，也不限制 H 的阶数或支配数。若按图表验证，须覆盖这一阶的全部输入或给未枚举部分另作证明。",
+      "en": "[Difficulty: research-level] Open research target. For every simple graph G on exactly twelve vertices with domination number four, every finite graph H and every dominating set D of G□H, prove |D|≥4γ(H). Allow disconnected factors. G need not be edge maximal. The order and domination number of H are unrestricted. An enumeration argument must account for every eligible G."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供较小阶的证书方法。可先在不降低支配数的前提下尽量给 G 加边，原有 D 仍然支配新的积。逐阶生成时要覆盖每个保留代表的一切合规单点扩展，并把删去的终层代表映到真正保留的图上。对每个保留图可以验证四标角色表，也可直接证明相应的不等式。右因子任意，所以只核验有限多对积图不能得到结论。已核样本只可作为构造提示，须另证其覆盖面或补齐遗漏图类。亦可直接求任意支配集的统一下界。",
+      "en": "Formulated by lXiaoSel1. The source gives certificates at smaller orders. Add edges while preserving domination number four. The original D still dominates the enlarged product. Check all admissible extensions and map omitted final entries to retained representatives. Supply a labeling certificate or a direct argument for every retained case. Samples and tests on bounded partner orders leave a gap."
+    },
+    "role": "target",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V07",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-twelve-vertex-rank-four-all-partners"
+  },
+  "6.5": {
+    "id": "L-vizing-twelve-vertex-enumeration-and-role-transfer",
+    "desk": "vizing",
+    "route_id": "vz-finite",
+    "module": "Conjectures.Vizing.TwelveVertexEnumerationAndRoleTransfer",
+    "statement": "by\n  classical\n  exact\n    let n := 12\n    let dom {m : ℕ} (G : SimpleGraph (Fin m)) (X : Finset (Fin m)) :=\n      ∀ v, ∃ u ∈ X, u = v ∨ G.Adj u v\n    let iso {m : ℕ} (G H : SimpleGraph (Fin m)) :=\n      ∃ e : Equiv.Perm (Fin m), ∀ u v, (G.Adj u v ↔ H.Adj (e u) (e v))\n    let good {m : ℕ} (G : SimpleGraph (Fin m)) :=\n      (∀ v, (Finset.univ.filter (G.Adj v)).card ≤ n-4) ∧\n      (∀ X, dom G X → 4 ≤ X.card + (n-m))\n    let four (G : SimpleGraph (Fin n)) :=\n      IsLeast {k : ℕ | ∃ X, dom G X ∧ X.card = k} 4\n    let triple (G : SimpleGraph (Fin n)) (u v : Fin n) :=\n      ∃ X : Finset (Fin n), X.card = 3 ∧ dom (G ⊔ SimpleGraph.edge u v) X\n    let target (G : SimpleGraph (Fin n)) :=\n      four G ∧ ∀ u v, u ≠ v → ¬ G.Adj u v → triple G u v\n    let V := Fin n\n    let Λ := Fin 4\n    let Node := Finset Λ × Finset Λ\n    let Row := List V × Finset Λ × List Node × List (Λ × Λ)\n    let passed (G : SimpleGraph V) [DecidableRel G.Adj] (T : Λ → Finset V) (raw : List Row) :=\n      let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n      let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n      let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n      let recv (X T : Finset V) := hit X T ∨ covers X T\n      let agrees (R O R' O' : Finset Λ) :=\n        (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n        (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n        (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n      let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n        S.card + ∑ b ∈ B, (b.1.card - 1)\n      let small := (Finset.univ : Finset (Finset V)).filter fun X => X.card ≤ 3\n      let key (r : Row) := r.1.toFinset\n      let shape :=\n        (∀ i, (T i).Nonempty) ∧ (raw.map key).Nodup ∧ (raw.map key).toFinset = small ∧\n        (∀ r ∈ raw, r.1.Nodup ∧ r.2.2.1.Nodup ∧ r.2.2.2.Nodup)\n      let matchesRow (X : Finset V) := raw.toFinset.filter fun r => key r = X\n      let S (X : Finset V) : Finset Λ :=\n        if X ∈ small then (matchesRow X).biUnion fun r => r.2.1 else Finset.univ\n      let B (X : Finset V) : Finset Node :=\n        if X ∈ small then (matchesRow X).biUnion fun r => r.2.2.1.toFinset else ∅\n      let E (X : Finset V) : Finset (Λ × Λ) :=\n        if X ∈ small then (matchesRow X).biUnion fun r => r.2.2.2.toFinset.image Prod.swap else ∅\n      let mask (X : Finset V) (bad : Finset (Finset V)) :=\n        ((Finset.univ.filter fun v => ¬ covered X v) \\ bad.biUnion id).Nonempty\n      let checkRow (X : Finset V) :=\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.1 ≠ e.2 ∧ e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        fee (S X) (B X) ≤ X.card ∧\n        (∀ b ∈ B X, mask X (small.filter fun Y =>\n          ¬ ((∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2))) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ mask X (small.filter fun Y =>\n          ¬ (e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1))) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin 4, ∀ e ∈ small.biUnion E,\n          e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n      decide (shape ∧ ∀ X ∈ small, checkRow X)\n    ∀ (R : (m : ℕ) → Finset (SimpleGraph (Fin m))) (out : List (SimpleGraph (Fin n))),\n    (⊥ : SimpleGraph (Fin 0)) ∈ R 0 →\n    (∀ m, m < n → ∀ G ∈ R m, ∀ H : SimpleGraph (Fin (m+1)),\n      (∀ i j : Fin m, H.Adj i.castSucc j.castSucc ↔ G.Adj i j) →\n      good H → ∃ K ∈ R (m+1), iso H K) →\n    (∀ i, out.get i ∈ R n ∧ target (out.get i)) →\n    (∀ G ∈ R n, target G → ∃ i, iso G (out.get i)) →\n    (∀ i, ∃ T raw, passed (out.get i) T raw = true) →\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V), Fintype.card V = 12 →\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    minD G Finset.univ 4 →\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    ∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n    4 * h ≤ D.card",
+    "statement_sha256": "aec8a12214fa2a16e934754254e6dfb763870ecf2a82990250059e783845c008",
+    "plain_statement": {
+      "zh": "【难度：困难】十二阶图表和四标角色凭据的条件传递。从空图开始，假设逐层代表表对所有通过度数与支配下界筛选的单点扩展给出同构去向。终层保留加边极大且支配数四的代表，允许凭同构删重。再假设每个保留代表都有四个非空测试集，且题内对至多三点各行的有限角色检查通过。证明任意十二阶、支配数四的 G 与任意有限 H 都有 γ(G□H)≥4γ(H)。此题不要求构造代表表。",
+      "en": "[Difficulty: hard] Given representative tables from the empty graph through order twelve covering all admissible extensions up to isomorphism, keep the edge-maximal rank-four entries up to certified deletions. Suppose each retained entry passes the stated four-label small-row check. Prove γ(G□H)≥4γ(H) for all twelve-vertex G with γ(G)=4 and all finite H. Existence of the tables is not asserted."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。参考 Han 的有限验证思路。在原顶点集上把 G 扩为保持支配数四的加边极大图，任意原积支配集在新积上仍可用。给扩图重编号，依靠逐点扩展双射把它送到保留代表。按原代表编号使用同一份角色表。坏行并集检查给出对全部小行同时有效的漏点，大行固定四标。再由统一标号得到任意右因子的下界。验证同构沿第一坐标传送支配集且保持大小。条件涉及单图局部输入，未预设任何积支配数下界。无需终表唯一。",
+      "en": "Formulated by lXiaoSel1. Follow the finite verification strategy in the source. Enlarge G without changing γ and transport D along an isomorphism in the first coordinate. Use the extension witnesses to reach a retained entry. Keep its vertex numbering for the row checks. The union of bad rows gives simultaneous witnesses. Fix all four labels on larger rows and apply the product labeling bound."
+    },
+    "role": "conditional",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-prefix-extension-witnesses-for-critical-graphs",
+      "L-vizing-finite-role-checks-for-four-labels",
+      "L-vizing-uniform-label-tables-on-cartesian-products"
+    ],
+    "tool": "V07",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-twelve-vertex-enumeration-and-role-transfer"
+  },
+  "1.1": {
+    "id": "L-vizing-minimum-domination-block-replacement",
+    "desk": "vizing",
+    "route_id": "vz-cover",
+    "module": "Conjectures.Vizing.MinimumDominationBlockReplacement",
+    "statement": "by\n  classical\n  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    let covers : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minCover : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ covers F S T} g\n    let blocks : SimpleGraph V → Finset V → Finset V →\n        (V → Finset V) → Prop :=\n      fun F T Q π =>\n        Q.biUnion π = T ∧\n        (∀ u ∈ Q, covers F ({u} : Finset V) (π u)) ∧\n        (∀ u ∈ Q, ∀ v ∈ Q, u ≠ v → Disjoint (π u) (π v))\n    ∀ (T Q : Finset V), covers G Q T → minCover G T Q.card →\n      (∃ π : V → Finset V, blocks G T Q π) ∧\n      ∀ π : V → Finset V, blocks G T Q π →\n        (∀ J : Finset V, J ⊆ Q → minCover G (J.biUnion π) J.card) ∧\n        ∀ X : Finset V, (Q.filter (fun u => covers G X (π u))).card ≤ X.card",
+    "statement_sha256": "8acbbae9cedcbcc4ab3cf29a84483f1828800f53b3ccd08c4d7b00a866b8a6e1",
+    "plain_statement": {
+      "zh": "【难度：中等】设有限简单图的目标集为 T，Q 是覆盖 T 的一个最小点集。中心可以在目标集外，覆盖允许中心自身。证明 T 能分给 Q 中各中心，所得互不相交的块分别落在对应闭邻域。对任何这样的分块，任取一组块，覆盖其并所需的最少点数正是所取块数。又证任一点集整盖的块数至多是该点集大小。",
+      "en": "[Difficulty: medium] Let Q be a minimum set covering a target T in a finite simple graph. Centers may lie outside T, and cover themselves. Partition T into blocks indexed by Q within their closed neighborhoods. For every such partition, the minimum number of centers for a union of selected blocks is the number of selected blocks. Any X covers at most |X| whole blocks."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文给出支配分块背景。给每个目标点选择一位覆盖它的中心，按选择取逆像。若一组整块能用更少点盖住，就与其他块的原中心合并，得到更小的 T 覆盖。对任意 X，把所选指标取为 X 整盖的块。目标可以为空，证明要同时保留任意合法分块和相对目标两项量词。",
+      "en": "Formulated by lXiaoSel1. Use the cited domination partition as background. Assign each target to a covering center. Any smaller cover of a selected union could replace its centers while leaving the other centers in place. Apply this to the blocks wholly covered by X. Keep arbitrary valid partitions and the empty target."
+    },
+    "role": "lemma",
+    "source": "https://page.mi.fu-berlin.de/szabo/PDF/vizing.pdf#page=2",
+    "depends_on": [],
+    "tool": "V01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-minimum-domination-block-replacement"
+  },
+  "1.3": {
+    "id": "L-vizing-split-graph-independent-target",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.SplitGraphIndependentTarget",
+    "statement": "by\n  classical\n  exact (∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    let covers : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minCover : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ covers F S T} g\n    ∀ (C I : Finset V) (g : ℕ),\n      Nonempty V → Disjoint C I → C ∪ I = Finset.univ →\n      (∀ u ∈ C, ∀ v ∈ C, u ≠ v → G.Adj u v) →\n      (∀ u ∈ I, ∀ v ∈ I, ¬ G.Adj u v) →\n      minCover G Finset.univ g →\n      ∃ U : Finset V, (∀ u ∈ U, ∀ v ∈ U, ¬ G.Adj u v) ∧ minCover G U g) ∧\n    (∀ (m : ℕ), 1 ≤ m →\n      let A := Fin (2 * m)\n      let B := {s : Finset A // s.card = m + 1}\n      let V := A ⊕ B\n    let covers : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minCover : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ covers F S T} g\n    let pack : SimpleGraph V → Finset V → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let maxPack : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T q => IsGreatest\n        {k : ℕ | ∃ S : Finset V, S ⊆ T ∧ S.card = k ∧ pack F S} q\n    ∀ G : SimpleGraph V,\n      (∀ u v : A, u ≠ v → G.Adj (Sum.inl u) (Sum.inl v)) →\n      (∀ u v : B, ¬ G.Adj (Sum.inr u) (Sum.inr v)) →\n      (∀ (a : A) (s : B), (G.Adj (Sum.inl a) (Sum.inr s) ↔ a ∈ s.val)) →\n      minCover G Finset.univ m ∧ maxPack G Finset.univ 1)",
+    "statement_sha256": "fd836ec4e3300fe1d1a7c4ea5e74b145b18a13b6d00ecd80198c0535aff9aca4",
+    "plain_statement": {
+      "zh": "【难度：中等】设非空有限简单图的顶点能分成一个团和一个独立集，容许一侧为空。证明其中有独立目标集，其最小覆盖大小等于支配全图所需大小，中心都可在全图选。另取任意正整数 m，以 2m 个顶点组成团，每个 m+1 元子集配一个外围点，外围点恰与该子集相邻且彼此无边。证明该图的支配数为 m，且闭邻域打包数为 1。",
+      "en": "[Difficulty: medium] In a nonempty split graph allowing either part to be empty, find an independent target whose relative domination number equals the full domination number. For each positive m, join a single peripheral vertex to each (m+1)-subset of a clique of size 2m, with no edges among peripheral vertices. Prove domination number m and closed neighborhood packing number 1."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文提供独立目标支配数背景。覆盖独立侧时，把可替换的外围中心移入团，孤点保留。若所有外围点都是孤点，可把一个团点补入目标。对于指定族，任何外围中心都能换成团邻点，团中心集命中所有指定子集恰在补集大小至多 m 时成立。两外围点的邻域相交，任一团点的闭邻域又含整个团。",
+      "en": "Formulated by lXiaoSel1. Use independent domination of a target as in the cited background. Replace selected nonisolated peripheral centers by clique neighbors while retaining isolated vertices. If all peripheral vertices are isolated, adjoin one clique vertex to the target when available. In the family count subsets missed by a clique cover and check pairwise closed neighborhood intersections."
+    },
+    "role": "lemma",
+    "source": "https://page.mi.fu-berlin.de/szabo/PDF/vizing.pdf#page=2",
+    "depends_on": [],
+    "tool": "V01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-split-graph-independent-target"
+  },
+  "2.1": {
+    "id": "L-vizing-packing-pairing-completion",
+    "desk": "vizing",
+    "route_id": "vz-cover",
+    "module": "Conjectures.Vizing.PackingPairingCompletion",
+    "statement": "by\n  classical\n  exact ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    let covers : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minCover : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ covers F S T} g\n    let pack : SimpleGraph V → Finset V → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let maxPack : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T q => IsGreatest\n        {k : ℕ | ∃ S : Finset V, S ⊆ T ∧ S.card = k ∧ pack F S} q\n    (∀ (S : Finset V) (g p : ℕ), minCover G S g → maxPack G S p →\n      2 * g ≤ S.card + p) ∧\n    (∀ (Z B : Finset V) (g p : ℕ), minCover G Finset.univ g →\n      maxPack G Finset.univ p →\n      (∀ x, (∃ z ∈ Z, z = x ∨ G.Adj z x) ∨ x ∈ B) →\n      2 * g ≤ 2 * Z.card + B.card + p)",
+    "statement_sha256": "57174478b0443930736497c383e9096bbb8ca59d8a9f22a97f1b331ea1807c31",
+    "plain_statement": {
+      "zh": "【难度：中等】任取有限简单图的目标集 S。令 g 是覆盖 S 的最少中心数，中心可在全图选。令 p 是 S 内最多能选多少点，使各点在全图的闭邻域两两不交。证明 2g≤|S|+p。又给集合 Z、B，若 Z 的闭邻域与 B 的并为全图，证明 2 倍全图支配数不超过 2|Z|、|B| 和全图打包数之和。",
+      "en": "[Difficulty: medium] Let g be the minimum number of centers anywhere in a finite graph that cover a target S, and let p be the largest closed neighborhood packing contained in S. Prove 2g≤|S|+p. If N[Z]∪B is the whole graph, also prove that twice the full domination number is at most 2|Z|+|B| plus the full packing number."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。沿用所引论文的配对论证并保留相对目标。反复从未处理的目标中取两个闭邻域相交的点，用一个公共中心支配二者。未配对的点组成打包，自身即可作为中心。对补覆盖，先使 Z 中的点入选，再对 Z 未盖到而落在 B 中的点使用局部不等式，并用全图打包数控制局部的打包数。",
+      "en": "Formulated by lXiaoSel1. Use the pairing argument in the cited work with a relative target. Repeatedly choose two remaining targets with intersecting closed neighborhoods and cover them at a common center. The unpaired targets form a packing. Apply the same bound to the part missed by Z, which lies in B."
+    },
+    "role": "lemma",
+    "source": "https://arxiv.org/pdf/2607.01109v3#page=3",
+    "depends_on": [],
+    "tool": "V02",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-packing-pairing-completion"
+  },
+  "1.2": {
+    "id": "L-vizing-cluster-rectangle-projection-bound",
+    "desk": "vizing",
+    "route_id": "vz-cover",
+    "module": "Conjectures.Vizing.ClusterRectangleProjectionBound",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    let coversG : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let coversH : SimpleGraph W → Finset W → Finset W → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let coversP : SimpleGraph (V × W) → Finset (V × W) → Finset (V × W) → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minG : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ coversG F S T} g\n    let minH : SimpleGraph W → Finset W → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset W, S.card = k ∧ coversH F S T} g\n    let blocks : SimpleGraph W → Finset W → Finset W →\n        (W → Finset W) → Prop :=\n      fun F T Q π =>\n        Q.biUnion π = T ∧\n        (∀ u ∈ Q, coversH F ({u} : Finset W) (π u)) ∧\n        (∀ u ∈ Q, ∀ v ∈ Q, u ≠ v → Disjoint (π u) (π v))\n    ∀ (c : ℕ) (C : Fin c → Finset V) (U : Finset V) (T Q : Finset W)\n      (π : W → Finset W) (D : Finset (V × W)) (g h : ℕ),\n      Finset.univ.biUnion C = U →\n      (∀ i, (C i).Nonempty ∧ (∀ u ∈ C i, ∀ v ∈ C i, u ≠ v → G.Adj u v)) →\n      (∀ i j, i ≠ j → Disjoint (C i) (C j) ∧\n        ∀ u ∈ C i, ∀ v ∈ C j, ¬ G.Adj u v) →\n      minG G U g → coversH H Q T → minH H T h → Q.card = h → blocks H T Q π →\n      coversP (G.boxProd H) D (U ×ˢ T) →\n      let Y : Fin c → Finset W := fun i => Finset.univ.filter (fun y =>\n        (∃ t ∈ T, y = t ∨ H.Adj y t) ∧ ∃ x ∈ C i, (x, y) ∈ D)\n      let Z : W → Finset V := fun j => Finset.univ.filter (fun x =>\n        (∃ u ∈ U, x = u ∨ G.Adj x u) ∧ x ∉ U ∧ ∃ y ∈ π j, (x, y) ∈ D)\n      let total : ℕ := (∑ i, (Y i).card) + ∑ j ∈ Q, (Z j).card\n      g * h ≤ total ∧ total ≤ D.card",
+    "statement_sha256": "e017f78a9218c760ac31e6be4ada9fedf0cb7ccc9205680cf7baeaf89da029b0",
+    "plain_statement": {
+      "zh": "【难度：困难】有限简单图 G 中的 U 是一族非空团的不交并，团间无边。H 中给目标 T 及它按最小覆盖中心分成的闭邻域块。设 D 支配积中的 U×T，允许中心在外。对每个团，取 D 在该团乘 T 的闭邻域内的第二投影。对每块，取 D 在 U 的闭邻域去掉 U 再乘该块内的第一投影。证明两类投影的大小总和介于 U、T 的相对支配数乘积与 |D| 之间。",
+      "en": "[Difficulty: hard] Let U be a disjoint union of nonempty cliques with no edges between them in G. Partition T in H by minimum covering centers. If D covers U×T in the Cartesian product, sum the second projection sizes on each clique times N[T], and the first projection sizes on (N[U]∖U) times each block. The sum lies between the product of the relative domination numbers and |D|."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。题目扩展所引论文的独立集投影。对每个团先用最小块替换引理计算其列投影整盖的块数。在每个未被整盖的块中选同一个漏点，它迫使从团外来的行投影支配整个团。逐块补足已被整盖的团，求和得到乘积下界。两类支撑按第一坐标是否落在 U 中分开，同类再用团或分块互斥，计去重投影的上界。",
+      "en": "Formulated by lXiaoSel1. Extend the cited independent set projection. Apply minimum block replacement to each clique projection. A single missed vertex in a block forces the external row projection to cover every vertex of that clique. Add one center for each remaining clique and sum over blocks. Disjoint supports give the upper bound."
+    },
+    "role": "lemma",
+    "source": "https://page.mi.fu-berlin.de/szabo/PDF/vizing.pdf#page=2",
+    "depends_on": [
+      "L-vizing-minimum-domination-block-replacement"
+    ],
+    "tool": "V01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-cluster-rectangle-projection-bound"
+  },
+  "2.2": {
+    "id": "L-vizing-packing-column-neighborhood-counts",
+    "desk": "vizing",
+    "route_id": "vz-cover",
+    "module": "Conjectures.Vizing.PackingColumnNeighborhoodCounts",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    let coversH : SimpleGraph W → Finset W → Finset W → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let coversP : SimpleGraph (V × W) → Finset (V × W) → Finset (V × W) → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minH : SimpleGraph W → Finset W → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset W, S.card = k ∧ coversH F S T} g\n    let packG : SimpleGraph V → Finset V → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let packH : SimpleGraph W → Finset W → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let maxH : SimpleGraph W → Finset W → ℕ → Prop :=\n      fun F T q => IsGreatest\n        {k : ℕ | ∃ S : Finset W, S ⊆ T ∧ S.card = k ∧ packH F S} q\n    ∀ (P : Finset V) (D : Finset (V × W)) (h q : ℕ),\n      packG G P → minH H Finset.univ h → maxH H Finset.univ q →\n      coversP (G.boxProd H) D Finset.univ →\n      let a := (D.filter (fun z => z.1 ∈ P)).card\n      let b := (D.filter (fun z => z.1 ∉ P ∧ ∃ u ∈ P, G.Adj u z.1)).card\n      P.card * h ≤ a + b ∧ P.card * (2 * h) ≤ 2 * a + b + P.card * q",
+    "statement_sha256": "68fc2d8cc56309962e0d0f7c1a2ba433789df6afbff721de0982b8070ecff0bb",
+    "plain_statement": {
+      "zh": "【难度：中等】设 D 支配两个有限简单图 G、H 的整个笛卡尔积。取 G 的任意闭邻域打包 P。令 a 数 D 中第一坐标在 P 的点，b 数第一坐标在 P 的闭邻域并去掉 P 的点。令 h、q 分别为 H 的支配数和打包数。证明 a+b≥|P|h，且 2a+b+|P|q≥2|P|h。",
+      "en": "[Difficulty: medium] Let D dominate the Cartesian product of finite simple graphs G and H. For any closed neighborhood packing P in G, let a count points of D with first coordinate in P, and b count those in N[P]∖P. If h and q are the domination and packing numbers of H, prove a+b≥|P|h and 2a+b+|P|q≥2|P|h."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文给出积上的打包计数。固定一个打包中心，把第二因子的列区分为中心行有选点和开邻域有选点两类。若某列没有被中心行沿第二因子盖到，则必在后一类。用普通补覆盖和配对加强分别计数。对不同中心求和，闭邻域互斥使中心项可精确计数，开邻域项则允许投影去重。",
+      "en": "Formulated by lXiaoSel1. Use the product packing count from the cited paper. At each center, the closed neighborhood of its occupied columns and the columns met in its open neighborhood cover H. Apply ordinary completion and the pairing bound. Distinct closed neighborhoods are disjoint, so the sums charge each center point once and each projected neighbor at most once."
+    },
+    "role": "lemma",
+    "source": "https://arxiv.org/pdf/2607.01109v3#page=4",
+    "depends_on": [
+      "L-vizing-packing-pairing-completion"
+    ],
+    "tool": "V02",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-packing-column-neighborhood-counts"
+  },
+  "2.3": {
+    "id": "L-vizing-packing-remainder-block-counts",
+    "desk": "vizing",
+    "route_id": "vz-cover",
+    "module": "Conjectures.Vizing.PackingRemainderBlockCounts",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    let coversG : SimpleGraph V → Finset V → Finset V → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let coversH : SimpleGraph W → Finset W → Finset W → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let coversP : SimpleGraph (V × W) → Finset (V × W) → Finset (V × W) → Prop :=\n      fun F S T => ∀ v ∈ T, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minG : SimpleGraph V → Finset V → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset V, S.card = k ∧ coversG F S T} g\n    let minH : SimpleGraph W → Finset W → ℕ → Prop :=\n      fun F T g => IsLeast {k : ℕ | ∃ S : Finset W, S.card = k ∧ coversH F S T} g\n    let blocks : SimpleGraph V → Finset V → Finset V →\n        (V → Finset V) → Prop :=\n      fun F T Q π =>\n        Q.biUnion π = T ∧\n        (∀ u ∈ Q, coversG F ({u} : Finset V) (π u)) ∧\n        (∀ u ∈ Q, ∀ v ∈ Q, u ≠ v → Disjoint (π u) (π v))\n    let packG : SimpleGraph V → Finset V → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let packH : SimpleGraph W → Finset W → Prop :=\n      fun F P => ∀ u ∈ P, ∀ v ∈ P, u ≠ v →\n        ¬ ∃ x, (x = u ∨ F.Adj x u) ∧ (x = v ∨ F.Adj x v)\n    let maxH : SimpleGraph W → Finset W → ℕ → Prop :=\n      fun F T q => IsGreatest\n        {k : ℕ | ∃ S : Finset W, S ⊆ T ∧ S.card = k ∧ packH F S} q\n    ∀ (P : Finset V) (D : Finset (V × W)) (h q s : ℕ),\n      packG G P → minH H Finset.univ h → maxH H Finset.univ q →\n      coversP (G.boxProd H) D Finset.univ →\n      let rem : Finset V := Finset.univ.filter (fun x =>\n        ¬ ∃ u ∈ P, u = x ∨ G.Adj u x)\n      minG G rem s →\n      ∀ (Q : Finset V) (π : V → Finset V), coversG G Q rem → Q.card = s →\n        blocks G rem Q π →\n        let b := (D.filter (fun z => z.1 ∉ P ∧ ∃ u ∈ P, G.Adj u z.1)).card\n        let w := (D.filter (fun z => z.1 ∈ rem)).card\n        let X : W → Finset V := fun y => Finset.univ.filter (fun x => (x, y) ∈ D)\n        let A : V → Finset W := fun j => Finset.univ.filter (fun y =>\n          ∃ x ∈ π j, x ∈ X y)\n        let B : V → Finset W := fun j => Finset.univ.filter (fun y =>\n          coversG G (X y) (π j))\n        (∀ j ∈ Q, 2 * h ≤ 2 * (A j).card + (B j).card + q) ∧\n        (∑ j ∈ Q, (A j).card) ≤ w ∧\n        (∑ j ∈ Q, (B j).card) ≤ b + w ∧\n        s * (2 * h) ≤ 3 * w + b + s * q",
+    "statement_sha256": "384df837fbcd8d9f6fd9b096163491d495e3867b6fcf9089fb1974e22e205cfd",
+    "plain_statement": {
+      "zh": "【难度：困难】设 D 支配 G、H 的整个笛卡尔积。取 G 的打包 P，将其闭邻域外的余集按最小覆盖分成 s 块。b、w 数 D 在闭邻域去掉 P、余集对应的点。对块 j，Aⱼ 是块内有 D 点的列，Bⱼ 是被该列 D 的第一坐标整盖的列。记 H 的支配数 h、打包数 q。证明每块 2h≤2|Aⱼ|+|Bⱼ|+q，两类列数分别求和至多 w 与 b+w，故 2sh≤3w+b+sq。",
+      "en": "[Difficulty: hard] Let D dominate G□H. Partition the remainder outside N[P] for a packing P into s minimum covering blocks. Let b and w count product points over N[P]∖P and the remainder. For each block, A records columns meeting the block and B columns covering it. For the domination and packing numbers h,q of H, prove 2h≤2|A|+|B|+q per block, sums at most w and b+w, and 2sh≤3w+b+sq."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文提供余块计数背景。对未被某列整盖的块，取一个漏点，邻列必须含该点。配对补覆盖引理给出逐块约束。分别使用分块互斥和最小覆盖分块替换：打包中心盖不到余集，故先从每列删去中心再计整盖的块数。交换求和后保留两笔预算，将其与逐块约束相加。",
+      "en": "Formulated by lXiaoSel1. Use the remainder counting argument in the cited work. A missed vertex in a block forces an occupied neighbor column. Apply pairing completion per block. Count meeting columns by disjointness. To count wholly covered blocks, remove all packing centers from each column before using minimum cover replacement, and then sum over columns."
+    },
+    "role": "lemma",
+    "source": "https://arxiv.org/pdf/2607.01109v3#page=4",
+    "depends_on": [
+      "L-vizing-minimum-domination-block-replacement",
+      "L-vizing-packing-pairing-completion"
+    ],
+    "tool": "V02",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-packing-remainder-block-counts"
+  },
+  "6.1": {
+    "id": "L-vizing-domination-four-against-every-partner",
+    "desk": "vizing",
+    "route_id": "vz-open",
+    "module": "Conjectures.Vizing.DominationFourAgainstEveryPartner",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] [Nonempty V] [Nonempty W] (G : SimpleGraph V) (H : SimpleGraph W),\n    let covers : {A : Type} → SimpleGraph A → Finset A → Prop :=\n      fun {A} F S => ∀ v : A, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minimum : {A : Type} → SimpleGraph A → ℕ → Prop :=\n      fun {A} F a => IsLeast {k : ℕ | ∃ S : Finset A, S.card = k ∧ covers F S} a\n    ∀ h : ℕ, minimum G 4 → minimum H h →\n      ∀ D : Finset (V × W), covers (G.boxProd H) D → 4 * h ≤ D.card",
+    "statement_sha256": "7fc9dd4bc7c95a1eaf93d3a0fcbf459f47a809f5f63aa25da616c2931a4b1252",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。支配数为四的因子。给定两张非空有限简单无向图 G、H。一个点集支配全图，指每个顶点属于该集合或与其中某个点相邻。用 γ 表示最小支配集的大小。设 γ(G)=4，γ(H)=h。笛卡尔积中两点相邻，指一个坐标相同，另一坐标在对应图中相邻。证明积图的每个支配集都至少有 4h 个顶点。图的阶、连通性和右侧支配数均不加额外限制。",
+      "en": "[Difficulty: research-level] Open research target. For nonempty finite simple graphs G and H with domination numbers 4 and h, prove that every dominating set of their Cartesian product has at least 4h vertices. A set dominates if it meets every closed neighborhood. Product edges change one coordinate along an edge. There is no order or connectivity restriction on either factor."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引预印本提供有限阶证书和标号工具，任意阶情形开放。可先加边到再加任意一条边都会降低支配数，再按闭邻域两两不交的最大中心数分类。至少三个中心时已有打包路线。剩下一或两个中心时，尝试为每种层内选点配置建立统一的补标规则，再传到任意右因子。有限阶核验只能覆盖核过的阶数。局部证书搜索失败不能推翻本题。真正的反例需要同时核实两边最小支配数并展示小于 4h 的积图支配集。",
+      "en": "Formulated by lXiaoSel1. The preprint provides finite certificates and labeling tools. Arbitrary order remains open. Extend the left graph until every new edge lowers its domination number. A packing of size at least three has a separate argument. For packing one or two try a uniform repair rule for all layer types. Failure of a rule is not a counterexample. A disproof requires actual factor minima and a product dominating set smaller than 4h."
+    },
+    "role": "target",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-domination-four-against-every-partner"
+  },
+  "6.2": {
+    "id": "L-vizing-cartesian-product-domination-conjecture",
+    "desk": "vizing",
+    "route_id": "vz-open",
+    "module": "Conjectures.Vizing.CartesianProductDominationConjecture",
+    "statement": "by\n  classical\n  exact ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    let covers : {A : Type} → SimpleGraph A → Finset A → Prop :=\n      fun {A} F S => ∀ v : A, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minimum : {A : Type} → SimpleGraph A → ℕ → Prop :=\n      fun {A} F a => IsLeast {k : ℕ | ∃ S : Finset A, S.card = k ∧ covers F S} a\n    ∀ g h : ℕ, minimum G g → minimum H h →\n      ∀ D : Finset (V × W), covers (G.boxProd H) D → g * h ≤ D.card",
+    "statement_sha256": "19d269dc3bd03f6f823dfa9612d2d9e2facfd259d6b5e8411cc2b30cf1f3195f",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。Vizing 图支配数猜想。对任意有限简单无向图 G、H，设一个点集支配全图是指每个顶点属于该集合或与其中某点相邻，γ 为最小支配集的大小。积图的顶点为有序点对，恰有一个坐标相同且另一坐标沿边相邻时连边。证明每个积图支配集的大小都至少是 γ(G)γ(H)。包括顶点集为空的图、无边图和非连通图，空图的支配数为零。",
+      "en": "[Difficulty: research-level] Open research target. For all finite simple undirected graphs G and H, prove that every dominating set of their Cartesian product has at least γ(G)γ(H) vertices. A set dominates if it meets every closed neighborhood, and γ is its minimum size. Product edges change one coordinate along an edge. This includes disconnected, edgeless and empty graphs."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引文献给出部分下界，完整猜想开放。可从两端入手。一条路线在每个因子上建立统一的动态标号规则，把积图支配集分配给另一侧的多个支配集。另一条路线先取总顶点数最少的反例，保持两边支配数加边，再利用同一组支配点在所有合并下的投影损失寻找矛盾。支配数四、特殊图族、有限枚举及系数小于一的估计均只解决部分范围。若寻找反例，须同时给出两因子最小支配数的下界和严格偏小的积图支配集。",
+      "en": "Formulated by lXiaoSel1. The reference gives a partial bound. The full conjecture is open. Try a labeling rule that produces dominating sets on one factor, or study simultaneous projection losses after merging vertices in a smallest counterexample. Verify every graph order in a claimed family. A finite check or a coefficient below one leaves the general case open. A counterexample must certify factor minima together with a strictly smaller product dominating set."
+    },
+    "role": "target",
+    "source": "https://arxiv.org/abs/2607.01109v3",
+    "depends_on": [],
+    "tool": "V12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-cartesian-product-domination-conjecture"
+  },
+  "4.1": {
+    "id": "L-vizing-simultaneous-omissions-with-protected-heads",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.SimultaneousOmissionsWithProtectedHeads",
+    "statement": "by\n  classical\n  exact\n    ∀ (V Λ : Type) [Fintype V] [Fintype Λ] (J : SimpleGraph V)\n        (R O A : V → Finset Λ) (E : V → Finset (Λ × Λ)),\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    (∀ v, (O v).Nonempty ∧ O v ⊆ R v) →\n    (∀ v w, J.Adj v w → agrees (R v) (O v) (R w) (O w)) →\n    (∀ v, (∃ w, J.Adj v w) ∨ ∃ i ∈ O v, i ∈ A v) →\n    (∀ v, ∃ rank : Λ → ℕ, ∀ e ∈ E v,\n      e.1 ∈ O v ∧ e.1 ∈ A v ∧ e.2 ∈ R v ∧ rank e.1 < rank e.2) →\n    ∃ o : V → Λ, ∀ v, o v ∈ O v ∧ (∀ e ∈ E v, o v ≠ e.2) ∧\n      (o v ∈ A v ∨ ∃ w, J.Adj v w ∧ o v ∈ R w ∧ o v ≠ o w)",
+    "statement_sha256": "ed357df01c494c00018ee3167161bc9f8ebd7dd3b118e206551f52d034820311",
+    "plain_statement": {
+      "zh": "【难度：困难】相邻层怎样同时决定省略的标签。有限图每个点有标签集 R、非空可省集 O⊆R 和外援集 A。每条边两端能各省不同的一标并由对方保留，且任一端任选可省标后，另一端总能省去对方仍留的一标。每点有邻点或 O 与 A 相交，另有从 O∩A 到 R 的无环有向图。证明可同时各省一标，避开本点所有弧头，且所省标签有外援或由邻点保留。",
+      "en": "[Difficulty: hard] Each vertex has labels R, nonempty options O⊆R, helpers A, and an acyclic digraph from O∩A to R. Every vertex has a neighbor or a helped option. On each edge distinct omissions can support each other, and either endpoint can respond to any choice at the other. Choose one option per vertex avoiding all local heads, helped by A or retained at a neighbor."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。把每张有向图的无环性写成沿弧严格上升的整数排序。对有弧的点先在所有弧尾中取排序最小者，它不可能又是弧头，且已有外援。余下有外援的点可以直接选。再对未定点数作归纳。若某个未定点有已定的邻点，只需从邻点仍保留的标签中选一标。否则取一条未定边，两端选择可相互支持的不同标签。每一步都保留已定值和所需的供给关系。只有能回应任一已定值，归纳才可继续。有限性保证该过程终止。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. Use an integer rank increasing along arcs. A lowest ranked tail has outside help and cannot be a head. Settle all vertices with arcs and then all helped vertices. An undecided vertex next to a settled one can use the response condition. Otherwise settle two adjacent undecided vertices together by the distinct pair condition. Keep earlier choices fixed."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-simultaneous-omissions-with-protected-heads"
+  },
+  "8.1": {
+    "id": "L-vizing-paired-test-demands-as-transversals",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.PairedTestDemandsAsTransversals",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (Λ : Type) [Fintype Λ] [Nonempty Λ] (T : Λ → Finset V)\n        (L : Finset Λ) (P : Finset (Finset Λ)),\n    (∀ i, (T i).Nonempty) →\n    (∀ p ∈ P, p.card = 2 ∧ Disjoint p L ∧ ∀ q ∈ P, p ≠ q → Disjoint p q) →\n    (∀ i, i ∈ L ∨ ∃ p ∈ P, i ∈ p) →\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    let pool (p : Finset Λ) (v : V) := ∃ i ∈ p, covers {v} (T i)\n    let save (X : Finset V) (p : Finset Λ) :=\n      (∀ i ∈ p, recv X (T i) ∧ ¬ hit X (T i)) ∧ ∃ v, pool p v ∧ ¬ covered X v\n    let fixed (X : Finset V) := Finset.univ.filter fun i =>\n      recv X (T i) ∧ ∀ p ∈ P, i ∈ p → ¬ save X p\n    let groups (X : Finset V) := (P.filter (save X)).image fun p => (p,p)\n    let ok := valid T 1 fixed groups (fun _ => ∅)\n    let level (X : Finset V) (p : Finset Λ) :=\n      (p.filter fun i => recv X (T i)).card - if save X p then 1 else 0\n    let Req := (↥L → Fin 2) × (↥P → Fin 3)\n    let size (d : Req) := (∑ i, (d.1 i).val) + ∑ p, (d.2 p).val\n    let meets (d : Req) (X : Finset V) :=\n      (∀ i : ↥L, (d.1 i).val ≤ if recv X (T i.val) then 1 else 0) ∧\n      (∀ p : ↥P, (d.2 p).val ≤ level X p.val)\n    let nb (v : V) := Finset.univ.filter fun u => u = v ∨ G.Adj u v\n    let atom (Z : Finset V) :=\n      (∃ i, Z = T i) ∨ (∃ v, Z = nb v) ∨ (∃ p ∈ P, Z = p.biUnion T)\n    Fintype.card Req = 2 ^ L.card * 3 ^ P.card ∧\n    (∀ d : Req, ∃ C : Finset (Finset (Finset V)),\n      (∀ B ∈ C, ∀ Z ∈ B, atom Z) ∧\n      (∀ X, meets d X ↔ ∃ B ∈ C, ∀ Z ∈ B, hit X Z) ∧\n      ∃ k, IsLeast {n : ℕ | ∃ X, meets d X ∧ X.card = n} k ∧\n        IsLeast {n : ℕ | ∃ B ∈ C, ∃ X : Finset V, X.card = n ∧ ∀ Z ∈ B, hit X Z} k) ∧\n    (ok ↔ (∀ d X, meets d X → size d ≤ X.card)) ∧\n    (¬ ok → ∃ d X, meets d X ∧ X.card < size d)",
+    "statement_sha256": "e2032f8a068679f31ad16e222ce47ca5b453a6cacac07bf8b4d32d1e87dd2161",
+    "plain_statement": {
+      "zh": "【难度：中等】以最小命中集验证固定配对的容量。把有限个带非空测试集的标签分成 s 个单标和 t 对。收到指相交或整盖。单标按是否收到计费，成对按收到数计费。若两标均收到却未命中，且仍漏掉一个能独自盖住其中一标的点，则该对少计一。证明共有 2^s·3^t 个需求，每个需求的最少用点数可化为有限个命中集问题。证明该配对表合规当且仅当各最小值不低于相应需求和，失败则给出一行见证。",
+      "en": "[Difficulty: medium] Partition nonempty tests into s singles and t pairs. Charge for each test hit or covered. Save one on a pair if both are covered without hits and some point able to cover one alone is missed. Reduce the minima for 2^s·3^t lower demands to finite transversal problems. Prove table validity exactly when all minima meet the demand sums and exhibit a violating row otherwise."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。整盖一个测试集，就是逐点命中其闭邻域。一级配对需求是收到任一标。二级要求两标均收到，而且命中两测试集的并，或整盖所有可独自盖住其中一标的点。把合取和析取展开，每个分支所需命中的集合只能取自测试集、闭邻域或配对的并。全图可达所有需求。反向以每行的实际级别作需求，得到容量。每个可省对取一个漏点，含该点的行必固定一标或带同一对，允许两组互选不同的省标。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. Expand coverage into hits on closed neighborhoods. A pair at level two must receive both tests and either hit their union or cover every point able to cover one alone. Distribute the alternatives to obtain finite families of hitting constraints. All vertices meet every demand. Use the actual levels of a row for the converse. A missed helper forces a fixed label or the same pair."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-paired-test-demands-as-transversals"
+  },
+  "8.3": {
+    "id": "L-vizing-edge-critical-blocks-from-minimal-covers",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.EdgeCriticalBlocksFromMinimalCovers",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (p q c d : V) (A B T : Finset V) (e : V → Finset V),\n    let S := A ∪ {c,d} ∪ T\n    let block := A ∪ {c,d} ∪ B\n    let arc (x y : V) := (x = p ∧ y = q) ∨\n      (x = q ∧ y ∈ B \\ T) ∨ (x ∈ A ∧ (y = c ∨ y = d)) ∨\n      (x ∈ A ∧ y ∈ B ∧ x ∉ e y) ∨ (x ∈ B ∧ y ∈ B ∧ x ≠ y)\n    let meets (F : Finset V) := ∀ i ∈ A, ∃ b ∈ F, i ∈ e b\n    p ≠ q → (∀ x, x = p ∨ x = q ∨ x ∈ block) →\n    3 ≤ A.card → Disjoint A B → T ⊆ B →\n    c ≠ d → c ∉ A ∪ B → d ∉ A ∪ B → p ∉ block → q ∉ block →\n    (∀ b ∈ B, e b ⊆ A ∧ (e b).card = 2) →\n    (∀ Z : Finset V, Z ⊆ A → Z.card = 2 → ∃! b, b ∈ B ∧ e b = Z) →\n    (∀ x y, G.Adj x y ↔ arc x y ∨ arc y x) →\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let pack (P : Finset V) := ∀ u ∈ P, ∀ v ∈ P, u ≠ v → ∀ x : V,\n      (u = x ∨ G.Adj u x) → ¬ (v = x ∨ G.Adj v x)\n    let crit := minD G Finset.univ 4 ∧ ∀ x y, x ≠ y → ¬ G.Adj x y →\n      minD (G ⊔ SimpleGraph.edge x y) Finset.univ 3\n    let minimal := meets T ∧ ∀ b ∈ T, ¬ meets (T.erase b)\n    (minD G Finset.univ 4 ↔ meets T) ∧\n    (meets T → minD G S 3 ∧ (∀ v, v ∈ block ↔ ∃ u ∈ S, u = v ∨ G.Adj u v)) ∧\n    (crit ↔ minimal) ∧\n    (minimal ↔ meets T ∧ ∀ b ∈ T, ∃ i ∈ e b, (∀ b' ∈ T, i ∈ e b' → b' = b)) ∧\n    (minimal → G.Connected ∧ IsGreatest {k : ℕ | ∃ P, pack P ∧ P.card = k} 2)",
+    "statement_sha256": "4db6f0a43123d418b92f6302e563a7189ac4f82c817f75eedb8c46f802bbf0e8",
+    "plain_statement": {
+      "zh": "【难度：困难】用指标边覆盖刻画支配数四的加边极大图。独立集 A 至少三点，团 B 按 A 的二元子集编号，团点只邻接编号外的 A 点。c,d 的开邻域均为 A。另有边 pq，p 只邻接 q，q 在块中恰邻接 B∖T。证明支配数为四当且仅当 T 的编号覆盖 A，此时盖 A、c、d 和 T 要三点，这些目标的闭邻域恰为全块。再证支配数四且任加缺边降至三等价于覆盖极小，并证明此时图连通、打包数为二。",
+      "en": "[Difficulty: hard] Index a clique B by pairs from an independent set A of size at least three. Each clique vertex sees A outside its pair. Twins see A, and leaf p sees q which meets the block in B∖T. Prove γ=4 exactly for covers T, with relative cost three on A, twins and T. Characterize edge maximality by minimal covers, then prove connectivity and packing number two in that case."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。若指标 i 没有被覆盖，用 q、i 和一个端点便够。若有覆盖，分选了几个 A 点证明两点不能盖目标。可删去一个团点的编号而仍为覆盖时，加上 q 到此点的边仍要四点。极小覆盖的每边都有只属于它的端点。按缺边两端的位置分别构造支配三元组，尤其 p 到 T 的新边要配一个不属 T 的团点，再选两编号的公共指标或任意指标。块中任意两点的距离至多二，p 与一个双生点可用于打包。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. If an index is uncovered, choose that index, q and a twin. For a cover, split by the number of chosen indices to exclude two centers on the target. A removable pair allows adding its edge to q without reducing γ. Otherwise each pair has a private endpoint. Build dominating triples by missing edge type. Within a block all distances are at most two."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-edge-critical-blocks-from-minimal-covers"
+  },
+  "10.1": {
+    "id": "L-vizing-prefix-extension-witnesses-for-critical-graphs",
+    "desk": "vizing",
+    "route_id": "vz-finite",
+    "module": "Conjectures.Vizing.PrefixExtensionWitnessesForCriticalGraphs",
+    "statement": "by\n  classical\n  exact\n    ∀ (n : ℕ), 4 ≤ n →\n    let dom {m : ℕ} (G : SimpleGraph (Fin m)) (X : Finset (Fin m)) :=\n      ∀ v, ∃ u ∈ X, u = v ∨ G.Adj u v\n    let iso {m : ℕ} (G H : SimpleGraph (Fin m)) :=\n      ∃ e : Equiv.Perm (Fin m), ∀ u v, (G.Adj u v ↔ H.Adj (e u) (e v))\n    let good {m : ℕ} (G : SimpleGraph (Fin m)) :=\n      (∀ v, (Finset.univ.filter (G.Adj v)).card ≤ n-4) ∧\n      (∀ X, dom G X → 4 ≤ X.card + (n-m))\n    let four (G : SimpleGraph (Fin n)) :=\n      IsLeast {k : ℕ | ∃ X, dom G X ∧ X.card = k} 4\n    let triple (G : SimpleGraph (Fin n)) (u v : Fin n) :=\n      ∃ X : Finset (Fin n), X.card = 3 ∧ dom (G ⊔ SimpleGraph.edge u v) X\n    let witness (G : SimpleGraph (Fin n)) (u v : Fin n) :=\n      ∃ X : Finset (Fin n), X.card = 3 ∧ u ∈ X ∧\n        ∀ x, ((∃ y ∈ X, y = x ∨ G.Adj y x) ↔ x ≠ v)\n    let target (G : SimpleGraph (Fin n)) :=\n      four G ∧ ∀ u v, u ≠ v → ¬ G.Adj u v → triple G u v\n    (∀ G, four G → ∀ u v, u ≠ v → ¬ G.Adj u v →\n      (triple G u v ↔ witness G u v ∨ witness G v u)) ∧\n    ∀ (R : (m : ℕ) → Finset (SimpleGraph (Fin m))) (out : List (SimpleGraph (Fin n))),\n    (⊥ : SimpleGraph (Fin 0)) ∈ R 0 →\n    (∀ m, m < n → ∀ G ∈ R m, ∀ H : SimpleGraph (Fin (m+1)),\n      (∀ i j : Fin m, H.Adj i.castSucc j.castSucc ↔ G.Adj i j) →\n      good H → ∃ K ∈ R (m+1), iso H K) →\n    (∀ i, out.get i ∈ R n ∧ target (out.get i)) →\n    (∀ G ∈ R n, target G → ∃ i, iso G (out.get i)) →\n    (∀ G, target G → ∃ i, iso G (out.get i)) ∧\n    (∀ bucket : SimpleGraph (Fin n) → ℕ, (∀ G H, iso G H → bucket G = bucket H) →\n      ((∀ G, target G → ∃! i, iso G (out.get i)) ↔\n       (∀ i j, i ≠ j → bucket (out.get i) = bucket (out.get j) →\n         ∀ e : Equiv.Perm (Fin n), ∃ u v,\n           ¬ ((out.get i).Adj u v ↔ (out.get j).Adj (e u) (e v)))))",
+    "statement_sha256": "da35ef33439b12712dbfb2f5d8d099e001127ec8700418e1ad4a87f1982f5307",
+    "plain_statement": {
+      "zh": "【难度：困难】用逐点扩展验证支配数四的加边极大图表。固定 n≥4，从空图开始，对代表的每个加一点扩展，只要通过最大度至多 n−4、支配数加剩余点数至少四的前缀筛选，就给下一阶代表和逐边核对的双射。终层允许删代表，但合格者须有到保留代表的同构。证明输出覆盖所有目标图，补一缺边后存在支配三元组等价于原图有选中一端、仅漏另一端的三元组。另证唯一覆盖恰需同一不变量桶内每对不同位置排除全部顶点置换。",
+      "en": "[Difficulty: hard] For n≥4 start at the empty graph. Certify every admissible one-point extension by an isomorphism to a next representative and every omitted qualifying final entry by one to a retained entry. Prove coverage of edge-maximal graphs with γ=4, the one-missed-endpoint criterion for each added edge, and a permutation test for uniqueness within invariant buckets."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。任一顶点连同它漏掉的点能支配全图，故目标图最大度至多 n−4。任一 m 点诱导前缀的支配集加回删去的点，得到全图支配集，故原集合大小加 n−m 至少为四。将新点邻集沿已有同构传到代表，再用扩展证据归纳。补边首次让三点支配时，新覆盖只会发生在未选的端点上。输出按位置计，覆盖与唯一性分开。桶内若有两个位置同构，取其中一个图作目标就能反证唯一性。全程无需假设代表已经无重。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. One vertex and all vertices missed by it form a dominating set. In a prefix on m vertices, the minimum plus n−m is at least four. Transport the new neighborhood using the previous isomorphism. An added edge can only supply the endpoint opposite a selected one. Treat output positions as distinct even when graphs coincide. Test every permutation within invariant buckets."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V07",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-prefix-extension-witnesses-for-critical-graphs"
+  },
+  "10.2": {
+    "id": "L-vizing-finite-role-checks-for-four-labels",
+    "desk": "vizing",
+    "route_id": "vz-finite",
+    "module": "Conjectures.Vizing.FiniteRoleChecksForFourLabels",
+    "statement": "by\n  classical\n  exact\n    ∀ (n : ℕ),\n    let V := Fin n\n    let Λ := Fin 4\n    let Node := Finset Λ × Finset Λ\n    let Row := List V × Finset Λ × List Node × List (Λ × Λ)\n    ∀ (G : SimpleGraph V) [DecidableRel G.Adj] (T : Λ → Finset V) (raw : List Row),\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    let small := (Finset.univ : Finset (Finset V)).filter fun X => X.card ≤ 3\n    let key (r : Row) := r.1.toFinset\n    let shape :=\n      (∀ i, (T i).Nonempty) ∧ (raw.map key).Nodup ∧ (raw.map key).toFinset = small ∧\n      (∀ r ∈ raw, r.1.Nodup ∧ r.2.2.1.Nodup ∧ r.2.2.2.Nodup)\n    let matchesRow (X : Finset V) := raw.toFinset.filter fun r => key r = X\n    let S (X : Finset V) : Finset Λ :=\n      if X ∈ small then (matchesRow X).biUnion fun r => r.2.1 else Finset.univ\n    let B (X : Finset V) : Finset Node :=\n      if X ∈ small then (matchesRow X).biUnion fun r => r.2.2.1.toFinset else ∅\n    let E (X : Finset V) : Finset (Λ × Λ) :=\n      if X ∈ small then (matchesRow X).biUnion fun r => r.2.2.2.toFinset.image Prod.swap else ∅\n    let mask (X : Finset V) (bad : Finset (Finset V)) :=\n      ((Finset.univ.filter fun v => ¬ covered X v) \\ bad.biUnion id).Nonempty\n    let checkRow (X : Finset V) :=\n      (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n        (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n      (∀ e ∈ E X, e.1 ≠ e.2 ∧ e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n      (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n      (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n      fee (S X) (B X) ≤ X.card ∧\n      (∀ b ∈ B X, mask X (small.filter fun Y =>\n        ¬ ((∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2))) ∧\n      (∀ e ∈ E X, e.1 ∈ S X ∧ mask X (small.filter fun Y =>\n        ¬ (e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1))) ∧\n      (∀ b ∈ B X, ∃ rank : Λ → Fin 4, ∀ e ∈ small.biUnion E,\n        e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    let accepted := decide (shape ∧ ∀ X ∈ small, checkRow X)\n    (accepted = true ↔ shape ∧ valid T 1 S B E) ∧\n    (∀ X : Finset V, 4 ≤ X.card → S X = Finset.univ ∧ B X = ∅ ∧ E X = ∅)",
+    "statement_sha256": "791b630b43f91472cb3fc7cc1d5dea7a2d2cdfa45378a3eb754729c491157021",
+    "plain_statement": {
+      "zh": "【难度：困难】验证四标角色表的有限判据。输入是已解码的有序行，顶点和标签有类型界，行键保留顺序和重数。检查大小至多三的全部类型各恰一行，包括空行，并排除键内重复、同一行的重复节点和重复请求。固定四个非空测试集，按先头后尾解码请求。证明用坏行并集、相容条件和有限排序的检查通过，当且仅当输入合规且扩展表满足五项标号规则。大行一律固定四标，无组无请求。这里不处理字节解析。",
+      "en": "[Difficulty: hard] Given typed ordered rows with keys retaining multiplicity, check exactly one row per subset of size at most three including the empty set. Reject repeated key entries, nodes or requests in a row. Decode requests head first. Prove the finite mask and rank check accepts exactly well-shaped inputs satisfying all label rules after fixing all four labels on larger rows."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。标签测试集允许重叠。收到和命中分别检查，不强求每个组中标签都已收到。对每个组或请求固定一个后件，把所有不满足后件的小行并起来。该并集与本行闭邻域之外的任一点才可同时应付所有含它的小行。大行固定四标，任何后件都满足，且不增加请求。对每个组，从全表请求并集取相关弧，核实有严格上升的四级排序。分清同头请求与完全重复的请求。此判据针对已解码的有限数据。同一类型行键按集合比较。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. Receipt and hit impose separate one-way tests. For each group or request, take the union of all small rows failing its response clause. A point outside this union and the closed neighborhood witnesses all rows containing it. Large rows fix all labels and add no arcs. Check one rank per group against the union of relevant requests. Different tails may share a head."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V07",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-finite-role-checks-for-four-labels"
+  },
+  "4.2": {
+    "id": "L-vizing-uniform-label-tables-on-cartesian-products",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.UniformLabelTablesOnCartesianProducts",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (Λ : Type) [Fintype Λ] [Nonempty Λ] (T : Λ → Finset V) (M : ℕ)\n        (S : Finset V → Finset Λ) (B : Finset V → Finset (Finset Λ × Finset Λ))\n        (E : Finset V → Finset (Λ × Λ)),\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    0 < M → (∀ i, (T i).Nonempty) → valid T M S B E →\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let layer (y : W) := Finset.univ.filter fun x : V => (x,y) ∈ D\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    (∃ L : W → Finset Λ, ∀ y,\n      (L y).card ≤ M * (layer y).card ∧\n      (∀ i, hit (layer y) (T i) → i ∈ L y) ∧\n      (∀ i, ∃ z, (z = y ∨ H.Adj z y) ∧ i ∈ L z)) ∧\n    (∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n      Fintype.card Λ * h ≤ M * D.card)",
+    "statement_sha256": "fc70b5c8cdad573ddcce12046c378829752dfb1630f643faf8c62f719fc9ee56",
+    "plain_statement": {
+      "zh": "【难度：困难】把单图的统一规则变成全积的标签。给有限图 G、非空有限标签集 Λ、每标一个非空测试集和正整数 M。各行由 G 中子集 X 索引，固定标签、待省组和邻层请求在选配图前就满足题内的容量、收标、命中、漏点与无环条件。对任意有限图 H 和积支配集 D，证明每层可在该层点数的 M 倍内选标，保留命中的标，闭邻层合得全部标。推出 M|D|≥|Λ|γ(H)。",
+      "en": "[Difficulty: hard] Fix nonempty tests on G and one table of fixed labels, omission groups and requests on all subsets, obeying the stated capacity, receipt, witness and rank rules. For every graph H and dominating D in G□H, label each layer within M times its size in D, preserving test hits and covering every label across the closed neighborhood. Deduce M|D|≥|Λ|γ(H)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。命中指与测试集相交，收到还允许整盖测试集。先把实际层和其中一个组配成一个顶点，邻层的相容组连边，开邻层的固定标签并作外援。漏点迫使某个邻层含它，因此给出外援或相容邻点。把来自邻层的相关请求当作有向弧，用排序保护弧头，再同时选择省标。未收到的标签有测试点漏盖，邻层须命中并保留它。请求、已省标和固定标分别核对后，逐标数出支配 H 的层。相同行在不同层有各自的选择。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. A test is received if hit or covered. Make one vertex per group occurrence, even when rows repeat. Join compatible groups in adjacent layers and use neighboring fixed labels as helpers. Missed points force help or a neighbor. Protect heads of incoming requests by the rank condition. A missed test point forces a hit in a neighbor. Count the layers carrying each label."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-simultaneous-omissions-with-protected-heads"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-uniform-label-tables-on-cartesian-products"
+  },
+  "8.2": {
+    "id": "L-vizing-relative-costs-for-a-clique-and-twins",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.RelativeCostsForACliqueAndTwins",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (A K : Finset V) (c d : V),\n    A.Nonempty → K.Nonempty → Disjoint A K → c ≠ d →\n    c ∉ A ∪ K → d ∉ A ∪ K →\n    (∀ x, G.Adj c x ↔ x ∈ A) → (∀ x, G.Adj d x ↔ x ∈ A) →\n    (∀ x ∈ K, ∀ y ∈ K, x ≠ y → G.Adj x y) →\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let S := A ∪ K ∪ {c,d}\n    let U := Finset.univ.filter fun v => covered S v\n    let Λ := Fin 3\n    let T : Λ → Finset V := ![K,{c},{d}]\n    let a (X : Finset V) : ℕ := if recv X K then 1 else 0\n    let save (X : Finset V) :=\n      recv X {c} ∧ recv X {d} ∧ c ∉ X ∧ d ∉ X ∧\n      ∃ v, (covers {v} {c} ∨ covers {v} {d}) ∧ ¬ covered X v\n    let b (X : Finset V) : ℕ :=\n      (if recv X {c} then 1 else 0) + (if recv X {d} then 1 else 0) -\n        (if save X then 1 else 0)\n    minD G S 3 →\n    (∀ X, a X = a (X ∩ U) ∧ b X = b (X ∩ U) ∧\n      (1 ≤ a X ↔ covers X K) ∧ (1 ≤ b X ↔ covered X c ∨ covered X d) ∧\n      (2 ≤ b X ↔ covers X (A ∪ {c,d})) ∧ a X + b X ≤ (X ∩ U).card) ∧\n    (∀ s t : ℕ, s ≤ 1 → t ≤ 2 →\n      IsLeast {n : ℕ | ∃ X, a X ≥ s ∧ b X ≥ t ∧ X.card = n} (s+t)) ∧\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let layer (y : W) := Finset.univ.filter fun x : V => (x,y) ∈ D\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, z.1 ∈ S → ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    let anchors (A : Λ → Finset (V × W)) :=\n      (∀ i, A i ⊆ D ∧ (∀ j, i ≠ j → Disjoint (A i) (A j)) ∧\n        domH ((A i).image Prod.snd) ∧\n        (∀ y, hit (layer y) (T i) → y ∈ (A i).image Prod.snd))\n    ∃ B, anchors B ∧ ∀ i, ∀ z ∈ B i, z.1 ∈ U",
+    "statement_sha256": "42a59a0baecd7f40ca63f91ea7a9e71e646a3291256021449ed55bf90095f170",
+    "plain_statement": {
+      "zh": "【难度：中等】双生点和团的六个精确代价。设 c,d 有相同非空开邻域 A，非空团 K 与 A、c、d 均不交。支配 S=A∪K∪{c,d} 所需的最少中心为三，中心可选在全图。用 K 作单标，两个端点各自成标并配对。证明级别只看 U=N[S] 内的中心，六种至少需求的代价均为需求和。任取支配 S×V(H) 的 D，从 D 中第一坐标在 U 的点选三个不交子集，各自的第二投影都支配 H 并包含对应标的所有命中层。",
+      "en": "[Difficulty: medium] Twins c,d share a nonempty open neighborhood A disjoint from a nonempty clique K off the twins. Covering S=A∪K∪{c,d} costs three centers. Use K and a paired test on the twins. Prove locality in U=N[S] and exact costs for all six demands. From D dominating S×V(H) select three disjoint parts inside D∩(U×V(H)), each projecting to a dominating set with its test hits."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。团标只要命中便能整盖。双标至少一级等价于盖到一个端点，二级等价于盖 A 和两端点。满足需求 s,t 后再补至多 1−s 个团点和 2−t 个端点便能盖整个目标，因此至少要 s+t 个中心，反向直接选点。把中心限于 U 不改变这些条件。积上只需对目标内的漏点寻找邻层。每个待省对从 A 选漏点，含该点的邻层能帮忙。同步选好省标，再逐层把留下的标签单射分给 D 中位于 U 的点。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. A hit on the clique covers it. Pair level one covers some twin, and level two covers A and both twins. Complete demand s,t using at most 1−s clique points and 2−t twins to get the lower bound. Work inside U. In the product all missed witnesses lie in S. Choose omissions together and inject retained labels into the available points of D in each layer."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-paired-test-demands-as-transversals",
+      "L-vizing-simultaneous-omissions-with-protected-heads"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-relative-costs-for-a-clique-and-twins"
+  },
+  "4.3": {
+    "id": "L-vizing-one-center-packing-deficit-table",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.OneCenterPackingDeficitTable",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    Nonempty V → ∀ (P : Finset V) (g : ℕ),\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let pack (P : Finset V) := ∀ u ∈ P, ∀ v ∈ P, u ≠ v → ∀ x : V,\n      (u = x ∨ G.Adj u x) → ¬ (v = x ∨ G.Adj v x)\n    minD G Finset.univ g → pack P → P.card + 1 = g →\n    let Λ := Option ↥P\n    let U := Finset.univ.filter fun x => ¬ covered P x\n    let T : Λ → Finset V := fun l => match l with\n      | none => U\n      | some u => {u.val}\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    U.Nonempty ∧\n    (∃ (S : Finset V → Finset Λ) (B : Finset V → Finset (Finset Λ × Finset Λ)),\n      valid T 1 S B (fun _ => ∅)) ∧\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    ∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n    g * h ≤ D.card",
+    "statement_sha256": "638741de6864e9baba9cbc5ce4417ffb59daf337d23116b181f84622cc65a087",
+    "plain_statement": {
+      "zh": "【难度：中等】打包少一个中心时构造容量一的规则。非空有限图 G 的支配数为 g，给定 g−1 个中心，其闭邻域两两不交。每个中心各作一个单点测试集，另加一个测试集 W，包含所有不在这些闭邻域中的点。证明 W 非空，且能对全部子集同时建立题内的标签表，容量倍数为一、邻层请求全空。证明对每个有限图 H，任意支配 G□H 的点集至少有 gγ(H) 个点。",
+      "en": "[Difficulty: medium] Let G be nonempty with domination number g and a packing of g−1 disjoint closed neighborhoods. Use each center as a singleton test and the uncovered set W as one extra test. Show W is nonempty, construct a uniform table of capacity one without requests, and prove that every dominating set in G□H has size at least gγ(H)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供图打包与支配的背景。若 W 为空，这些中心已支配 G。每行 X 收到的中心标数至多为 |X|。只有在碰到恰好 |X| 个不同的闭邻域且整盖 W 时才超额，此时 X 与 W 不交。若所有碰到的闭邻域都盖住，补入未碰到的中心便能用至多 g−1 点支配全图。故可取一个漏盖的已碰块，把它的中心标与额外标配为一组。任何含该漏点的行都收到中心标，固定它或使用同一组即可。g=1 时原打包可以为空。",
+      "en": "Formulated by lXiaoSel1. The source discusses packing and domination. Count the center neighborhoods met by X. An excess requires exactly |X| such neighborhoods and coverage of W without hitting it. If every touched block were covered, adding the untouched centers would contradict minimality. Pair a missed block center with the extra label. Any row containing the missed point receives that center and fixes it or uses the same pair."
+    },
+    "role": "lemma",
+    "source": "https://users.fmf.uni-lj.si/klavzar/preprints/VizingJGT.pdf#page=8",
+    "depends_on": [
+      "L-vizing-uniform-label-tables-on-cartesian-products"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-one-center-packing-deficit-table"
+  },
+  "4.4": {
+    "id": "L-vizing-ten-vertex-static-limit-and-dynamic-labels",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.TenVertexStaticLimitAndDynamicLabels",
+    "statement": "by\n  classical\n  exact\n    let V := Fin 10\n    let Λ := Fin 4\n    let arcs : Finset (V × V) := {(0,1),(1,5),(2,5),(3,6),(4,7),(2,8),(3,8),(4,8),\n      (2,9),(3,9),(4,9),(5,6),(5,7),(6,7)}\n    ∀ G : SimpleGraph V, (∀ u v, G.Adj u v ↔ (u,v) ∈ arcs ∨ (v,u) ∈ arcs) →\n    let T : Λ → Finset V := ![{0},{6,7},{8},{9}]\n    let rows : Fin 8 → Finset V := ![{0},{4,5},{3,7},{6,9},{1,2,6},{1,3,8},{1,7,8},{1,4,9}]\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let tests := (Finset.univ : Finset (Finset V)).filter fun T => T.Nonempty\n    let feasible (w : Finset V → ℝ) :=\n      (∀ T ∈ tests, 0 ≤ w T) ∧ ∀ X : Finset V,\n        (∑ T ∈ tests, if recv X T then w T else 0) ≤ (X.card : ℝ)\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    (∀ U ∈ tests, 5 ≤ (Finset.univ.filter fun i => recv (rows i) U).card) ∧\n    IsGreatest {r : ℝ | ∃ w, feasible w ∧ (∑ U ∈ tests, w U) = r} (19 / 5) ∧\n    (19 / 5 : ℝ) < 4 ∧ minD G Finset.univ 4 ∧\n    (∃ (S : Finset V → Finset Λ) (B : Finset V → Finset (Finset Λ × Finset Λ)),\n      valid T 1 S B (fun _ => ∅)) ∧\n    ∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    ∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n    4 * h ≤ D.card",
+    "statement_sha256": "e7c0f638cef783cbb86bb9fcdb72363460ff3340413cab5f956abd062e8eb2a8",
+    "plain_statement": {
+      "zh": "【难度：困难】在十点图上比较静态权重与动态补标。图用题内所列 14 条无向边，编号从零起。遍历全部非空测试集，给非负实权。每行 X 收到与它相交或被它整盖的测试集，所收总权不得超过 |X|。证明八个指定行对每个测试集至少接收五次，静态最大总权为 19/5，小于支配数 4。以 {0}、{6,7}、{8}、{9} 为测试集构造无请求的容量一表，推出任意配图 H 上的积支配数至少为 4γ(H)。",
+      "en": "[Difficulty: hard] On the ten-vertex graph with the fourteen listed edges, each row X may receive total nonnegative test weight at most |X| from nonempty tests hit or covered by X. Prove the eight rows receive each test at least five times and the maximum total weight is 19/5, below γ=4. Use tests {0}, {6,7}, {8}, {9} in a unit table without requests and prove γ(G□H)≥4γ(H)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。权重放大五倍后，可给 {0} 权 5，{2,9} 权 4，给 {5,6,7}、{4,8}、{4,7}、{3,6}、{3,8} 各权 2，逐行核验。反向把八行容量相加，它们的大小总和为 19。支配集收到全部权，且 {0,2,3,4} 支配。动态部分对未超额行固定全部所收标签。检查超额行仅多一标，同时收到两个末端单标却均未命中，且在 2、3、4 中有漏点。开末两标组成的一对，漏点可供所有相关邻层使用。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. Multiply weights by five. Give {0} weight 5 and {2,9} weight 4. Give {5,6,7}, {4,8}, {4,7}, {3,6}, {3,8} weight 2 each. Check all rows, then sum the eight row budgets for the converse. The set {0,2,3,4} dominates. In the dynamic table only excess rows need a pair. Check that such rows receive but miss both last singletons and leave a point of {2,3,4} uncovered."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-uniform-label-tables-on-cartesian-products"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-ten-vertex-static-limit-and-dynamic-labels"
+  },
+  "9.1": {
+    "id": "L-vizing-simultaneous-labels-on-shared-edge-blocks",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.SimultaneousLabelsOnSharedEdgeBlocks",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (r : ℕ), 0 < r →\n    ∀ (p q : V) (A B T : Fin r → Finset V) (c d : Fin r → V)\n        (e : Fin r → V → Finset V),\n    let S (j : Fin r) := A j ∪ {c j,d j} ∪ T j\n    let block (j : Fin r) := A j ∪ {c j,d j} ∪ B j\n    let free (x y : V) :=\n      ∃ j k, j ≠ k ∧ x ∈ B j \\ T j ∧ y ∈ B k \\ T k\n    let arc (x y : V) := (x = p ∧ y = q) ∨ ∃ j : Fin r,\n      (x = q ∧ y ∈ B j \\ T j) ∨ (x ∈ A j ∧ (y = c j ∨ y = d j)) ∨\n      (x ∈ A j ∧ y ∈ B j ∧ x ∉ e j y) ∨ (x ∈ B j ∧ y ∈ B j ∧ x ≠ y)\n    let meets (j : Fin r) (F : Finset V) := ∀ i ∈ A j, ∃ b ∈ F, i ∈ e j b\n    p ≠ q → (∀ x, x = p ∨ x = q ∨ ∃ j, x ∈ block j) →\n    (∀ j, 3 ≤ (A j).card ∧ Disjoint (A j) (B j) ∧ T j ⊆ B j ∧\n      c j ≠ d j ∧ c j ∉ A j ∪ B j ∧ d j ∉ A j ∪ B j ∧\n      p ∉ block j ∧ q ∉ block j ∧ (∀ k, j ≠ k → Disjoint (block j) (block k)) ∧\n      (∀ b ∈ B j, e j b ⊆ A j ∧ (e j b).card = 2) ∧\n      (∀ Z : Finset V, Z ⊆ A j → Z.card = 2 → ∃! b, b ∈ B j ∧ e j b = Z) ∧\n      meets j (T j) ∧ (∀ b ∈ T j, ¬ meets j ((T j).erase b))) →\n    (∀ x y, ¬ free x y → (G.Adj x y ↔ arc x y ∨ arc y x)) →\n    let minD (F : SimpleGraph V) (T : Finset V) (n : ℕ) :=\n      IsLeast {k : ℕ | ∃ X : Finset V, X.card = k ∧ ∀ v ∈ T, ∃ u ∈ X, u = v ∨ F.Adj u v} n\n    let pack (P : Finset V) := ∀ u ∈ P, ∀ v ∈ P, u ≠ v → ∀ x : V,\n      (u = x ∨ G.Adj u x) → ¬ (v = x ∨ G.Adj v x)\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let Λ := Option (Fin r × Fin 3)\n    let test : Λ → Finset V := fun i => match i with\n      | none => {p}\n      | some (j,k) => ![T j,{c j},{d j}] k\n    let pair (j : Fin r) : Finset Λ := {some (j,1),some (j,2)}\n    let save (X : Finset V) (j : Fin r) := covered X (c j) ∧ covered X (d j) ∧\n      c j ∉ X ∧ d j ∉ X ∧ ∃ u ∈ A j, ¬ covered X u\n    let active (X : Finset V) := Finset.univ.filter (save X)\n    let fixed (X : Finset V) := Finset.univ.filter fun i =>\n      recv X (test i) ∧ ∀ j ∈ active X, i ∉ pair j\n    let groups (X : Finset V) := (active X).image fun j => (pair j,pair j)\n    let agrees (R O R' O' : Finset Λ) :=\n      (∃ i ∈ O, i ∈ R' ∧ ∃ j ∈ O', j ∈ R ∧ i ≠ j) ∧\n      (∀ j ∈ O', ∃ i ∈ O, i ∈ R' ∧ i ≠ j) ∧\n      (∀ i ∈ O, ∃ j ∈ O', j ∈ R ∧ i ≠ j)\n    let fee (S : Finset Λ) (B : Finset (Finset Λ × Finset Λ)) :=\n      S.card + ∑ b ∈ B, (b.1.card - 1)\n    let valid (T : Λ → Finset V) (M : ℕ) (S : Finset V → Finset Λ)\n        (B : Finset V → Finset (Finset Λ × Finset Λ)) (E : Finset V → Finset (Λ × Λ)) :=\n      ∀ X : Finset V,\n        (∀ b ∈ B X, b.2.Nonempty ∧ b.2 ⊆ b.1 ∧ 2 ≤ b.1.card ∧ Disjoint b.1 (S X) ∧\n          (∀ a ∈ B X, a ≠ b → Disjoint a.1 b.1)) ∧\n        (∀ e ∈ E X, e.2 ∉ S X ∧ ∀ b ∈ B X, e.2 ∉ b.1) ∧\n        fee (S X) (B X) ≤ M * X.card ∧\n        (∀ i, recv X (T i) → i ∈ S X ∨ (∃ b ∈ B X, i ∈ b.1) ∨ ∃ j, (j,i) ∈ E X) ∧\n        (∀ i, hit X (T i) → i ∈ S X ∨ ∃ b ∈ B X, i ∈ b.1 ∧ i ∉ b.2) ∧\n        (∀ b ∈ B X, ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          (∃ i ∈ b.2, i ∈ S Y) ∨ ∃ a ∈ B Y, agrees b.1 b.2 a.1 a.2) ∧\n        (∀ e ∈ E X, e.1 ∈ S X ∧ ∃ t, ¬ covered X t ∧ ∀ Y : Finset V, t ∈ Y →\n          e.2 ∈ S Y ∨ ∃ a ∈ B Y, e.1 ∈ a.2 ∧ e.2 ∈ a.1) ∧\n        (∀ b ∈ B X, ∃ rank : Λ → Fin (Fintype.card Λ),\n          ∀ Y : Finset V, ∀ e ∈ E Y, e.1 ∈ b.2 → e.2 ∈ b.1 → rank e.1 < rank e.2)\n    G.Connected ∧ minD G Finset.univ (3*r+1) ∧\n    IsGreatest {k : ℕ | ∃ P, pack P ∧ P.card = k} (r+1) ∧\n    (∀ x y, x ≠ y → ¬ G.Adj x y →\n      minD (G ⊔ SimpleGraph.edge x y) Finset.univ (if free x y then 3*r+1 else 3*r)) ∧\n    (∀ j, (Finset.univ.filter fun x => covered (S j) x) = block j) ∧\n    (∀ i, (test i).Nonempty) ∧ valid test 1 fixed groups (fun _ => ∅) ∧\n    (∀ (W : Type) [Fintype W] (H : SimpleGraph W) (D : Finset (V × W)),\n    let layer (y : W) := Finset.univ.filter fun x : V => (x,y) ∈ D\n    let domH (Q : Finset W) := ∀ y : W, ∃ z ∈ Q, z = y ∨ H.Adj z y\n    (∀ z : V × W, ∃ u ∈ D, u = z ∨ (G.boxProd H).Adj u z) →\n    let anchors (A : Λ → Finset (V × W)) :=\n      (∀ i, A i ⊆ D ∧ (∀ j, i ≠ j → Disjoint (A i) (A j)) ∧\n        domH ((A i).image Prod.snd) ∧\n        (∀ y, hit (layer y) (test i) → y ∈ (A i).image Prod.snd))\n    (∃ parts, anchors parts) ∧\n    (∀ h : ℕ, IsLeast {k : ℕ | ∃ Q : Finset W, Q.card = k ∧ domH Q} h →\n      (3*r+1)*h ≤ D.card)) ∧\n    ∃ D : Finset (V × Fin 2),\n      (∀ z : V × Fin 2, ∃ u ∈ D, u = z ∨ (G.boxProd (⊤ : SimpleGraph (Fin 2))).Adj u z) ∧\n      ∀ y : Fin 2,\n        let X := Finset.univ.filter fun x : V => (x,y) ∈ D\n        X.card = 2*r+1 ∧ (∀ i, recv X (test i)) ∧ (groups X).card = r",
+    "statement_sha256": "3c8c0a29fcd4a5054061a453ecbd3069cb5c9c0fbece05f52762cd3a3febb53c",
+    "plain_statement": {
+      "zh": "【难度：困难】多个块共用边 pq。每块有指标独立集 A、按二元编号的团 B、开邻域为 A 的双生点。团点邻接编号外的指标，T 是极小覆盖。q 在块内只连且连遍 B∖T，跨块也只许这些部分之间连边。证明图连通、支配数为 3r+1、打包数为 r+1，并判定每条缺边的影响。用 {p} 和每块的 T、两个端点单标建立容量一表，证明任意积支配集内存在 3r+1 个不交且保留命中层的支配投影，导出乘积下界。举出两层均须启用 r 对的例子。",
+      "en": "[Difficulty: hard] For r pair-indexed blocks with minimal covers T sharing pq, allow cross edges only between the parts B∖T. Prove connectivity, γ=3r+1, packing number r+1 and the effect of every missing edge. Verify the unit table and obtain 3r+1 disjoint parts of any product dominating set whose projections dominate and retain hits. Deduce the product bound and force all r pairs in two layers."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。每块的指标、端点与 T 的闭邻域恰为该块，所以相对费用可以相加，另计 p 所需的一点。跨块补边时若一端在目标中，该块选两点只漏该端，另一块选含另一端的三点，另取 q。两端都在允许的跨块区域时，原下界仍在。每块内把两个端点标配对，收到 T 就固定。使用相对三标结论或逐层保留全部命中标签。双层例在两层都取 p 和每块同一团点，分别再取该团点编号中的两个不同指标。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. The closed target neighborhoods are the disjoint blocks. Handle new cross edges by missing one target endpoint with two centers and including the other endpoint in three centers. Fix each received clique test and pair the twins locally. For two layers take p and the same clique vertex per block, then one of its two indices on one side and the other on the opposite side."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-relative-costs-for-a-clique-and-twins",
+      "L-vizing-edge-critical-blocks-from-minimal-covers",
+      "L-vizing-uniform-label-tables-on-cartesian-products"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-simultaneous-labels-on-shared-edge-blocks"
+  },
+  "9.2": {
+    "id": "L-vizing-eight-rows-for-shared-edge-static-bounds",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.EightRowsForSharedEdgeStaticBounds",
+    "statement": "by\n  classical\n  exact\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    ∀ (r : ℕ), 0 < r →\n    ∀ (p q : V) (A B T : Fin r → Finset V) (c d : Fin r → V)\n        (e : Fin r → V → Finset V),\n    let block (j : Fin r) := A j ∪ {c j,d j} ∪ B j\n    let free (x y : V) :=\n      ∃ j k, j ≠ k ∧ x ∈ B j \\ T j ∧ y ∈ B k \\ T k\n    let arc (x y : V) := (x = p ∧ y = q) ∨ ∃ j : Fin r,\n      (x = q ∧ y ∈ B j \\ T j) ∨ (x ∈ A j ∧ (y = c j ∨ y = d j)) ∨\n      (x ∈ A j ∧ y ∈ B j ∧ x ∉ e j y) ∨ (x ∈ B j ∧ y ∈ B j ∧ x ≠ y)\n    let meets (j : Fin r) (F : Finset V) := ∀ i ∈ A j, ∃ b ∈ F, i ∈ e j b\n    p ≠ q → (∀ x, x = p ∨ x = q ∨ ∃ j, x ∈ block j) →\n    (∀ j, 3 ≤ (A j).card ∧ Disjoint (A j) (B j) ∧ T j ⊆ B j ∧\n      c j ≠ d j ∧ c j ∉ A j ∪ B j ∧ d j ∉ A j ∪ B j ∧\n      p ∉ block j ∧ q ∉ block j ∧ (∀ k, j ≠ k → Disjoint (block j) (block k)) ∧\n      (∀ b ∈ B j, e j b ⊆ A j ∧ (e j b).card = 2) ∧\n      (∀ Z : Finset V, Z ⊆ A j → Z.card = 2 → ∃! b, b ∈ B j ∧ e j b = Z) ∧\n      meets j (T j) ∧ (∀ b ∈ T j, ¬ meets j ((T j).erase b))) →\n    (∀ x y, ¬ free x y → (G.Adj x y ↔ arc x y ∨ arc y x)) →\n    ∀ (u v w a b h : Fin r → V),\n    (∀ j, u j ∈ A j ∧ v j ∈ A j ∧ w j ∈ A j ∧\n      u j ≠ v j ∧ v j ≠ w j ∧ u j ≠ w j ∧\n      a j ∈ B j ∧ e j (a j) = {v j,w j} ∧\n      b j ∈ T j ∧ e j (b j) = {u j,w j} ∧\n      h j ∈ T j ∧ e j (h j) = {u j,v j} ∧\n      (∀ z ∈ T j, v j ∈ e j z → z = h j) ∧\n      (∀ z ∈ T j, w j ∈ e j z → z = b j)) →\n    let take (x y : Fin r → V) := Finset.univ.biUnion fun j => ({x j,y j} : Finset V)\n    let rows : Fin 8 → Finset V :=\n      ![{p},take w a,take v h,take b d,insert q (take u b),insert q (take v c),\n        insert q (take h c),insert q (take w d)]\n    let covered (X : Finset V) (v : V) := ∃ u ∈ X, u = v ∨ G.Adj u v\n    let covers (X T : Finset V) := ∀ v ∈ T, covered X v\n    let hit (X T : Finset V) := ∃ v ∈ T, v ∈ X\n    let recv (X T : Finset V) := hit X T ∨ covers X T\n    let tests := (Finset.univ : Finset (Finset V)).filter fun T => T.Nonempty\n    let feasible (w : Finset V → ℝ) :=\n      (∀ T ∈ tests, 0 ≤ w T) ∧ ∀ X : Finset V,\n        (∑ T ∈ tests, if recv X T then w T else 0) ≤ (X.card : ℝ)\n    (∑ i, (rows i).card) = 5 + 14*r ∧\n    (∀ Z ∈ tests, 5 ≤ (Finset.univ.filter fun i => recv (rows i) Z).card) ∧\n    ∀ f, feasible f → 5 * (∑ Z ∈ tests, f Z) ≤ (5 : ℝ) + 14*r",
+    "statement_sha256": "0ac819e6f17713aa4836a2be0d867f6ba20d1ef4cee4a269acc38e984656c976",
+    "plain_statement": {
+      "zh": "【难度：困难】八个同步行给出多块图的静态权重上界。各块按二元指标构造，极小覆盖各有两片度一叶，且这两叶共享同一中心。块间仅在各块未入覆盖的团点间任意加边。把各块的中心、两叶和对应团点用于题内八个同步行。证明行大小总和是 5+14r，且每个非空测试集至少被五行命中或整盖。若每行 X 所收测试集的非负总权至多 |X|，证明总权的五倍至多 5+14r。无须达到等号。",
+      "en": "[Difficulty: hard] Each minimal cover in the r shared-edge blocks has two degree-one leaves with a common neighbor. Use these indices and their clique vertices in the eight specified rows. Show total size 5+14r and at least five receipts per nonempty test. If every row X receives weight at most |X| from nonnegative tests hit or covered by X, prove five times the total weight is at most 5+14r."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供标签法的背景。把每块的三个指定指标、三个相应团点、双生点和共用的 p,q 投到同一十点图。命中可由一个原像恢复，整盖须在每块内都恢复。八行中后七行盖住所有核心外点，检查使用 q 和叶指标的行时要用叶的度一性。若第一行原本整盖而在加入核心外点后失败，且没有命中 p，非空的核心像只能是单点 q，此时第二行和后四行仍可用。核心像为空时已有七行。按测试集计重后相加八行容量。",
+      "en": "Formulated by lXiaoSel1. The source gives labeling background. Project the three selected indices and the associated clique vertices in each block onto one ten-vertex core. Restore coverage in every block. Rows two to eight cover every extra vertex by the leaf condition. If the first row loses coverage without hitting p, the nonempty core image can only be {q}. Row two and the last four still suffice. Sum the eight weight budgets."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-ten-vertex-static-limit-and-dynamic-labels"
+    ],
+    "tool": "V04",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-eight-rows-for-shared-edge-static-bounds"
+  },
+  "3.1": {
+    "id": "L-vizing-fractional-clique-cover-capacity",
+    "desk": "vizing",
+    "route_id": "vz-labels",
+    "module": "Conjectures.Vizing.FractionalCliqueCoverCapacity",
+    "statement": "by\n  classical\n  exact ∀ (V : Type) [Fintype V] [Nonempty V] (G : SimpleGraph V) (g a n : ℕ)\n    (C : Fin n → Finset V),\n    let covers : {A : Type} → SimpleGraph A → Finset A → Prop :=\n      fun {A} F S => ∀ v : A, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minimum : {A : Type} → SimpleGraph A → ℕ → Prop :=\n      fun {A} F a => IsLeast {k : ℕ | ∃ S : Finset A, S.card = k ∧ covers F S} a\n    let caught : Finset V → Finset V → Prop :=\n      fun X S => (∃ z ∈ X, z ∈ S) ∨ (∀ z ∈ S, ∃ u ∈ X, u = z ∨ G.Adj u z)\n    let w : Finset V → ℕ := fun S => (Finset.univ.filter (fun i => C i = S)).card\n    minimum G g → 0 < a →\n    (∀ i, (C i).Nonempty ∧ (∀ x ∈ C i, ∀ y ∈ C i, x ≠ y → G.Adj x y)) →\n    (∀ x, (Finset.univ.filter (fun i => x ∈ C i)).card = a) →\n    a*g ≤ n ∧ w ∅ = 0 ∧ (∑ S, w S) = n ∧\n    (∀ X : Finset V, (∑ S ∈ Finset.univ.filter (caught X), w S) ≤\n      (n - a*g + a) * X.card) ∧\n    (∀ (W : Type) [Fintype W] (H : SimpleGraph W) (h : ℕ) (D : Finset (V × W)),\n      minimum H h → covers (G.boxProd H) D → n*h ≤ (n - a*g + a)*D.card)",
+    "statement_sha256": "fd99d6ab57e048c5275cab416af75b47ff0871c4445d8e2012458a5e93a0a58e",
+    "plain_statement": {
+      "zh": "【难度：中等】给定支配数 g 的非空有限简单图 G 和按编号计的 n 个非空团，允许重复。每个顶点恰在 a 个团内，a 为正整数。记 w(S) 为集合 S 出现的次数。若 X 交 S 或 X 支配 S 的每个点，称 X 收到 S。证明 n≥ag，空集权零，总权 n，X 收到的总权至多 (n−ag+a)|X|。再对任意支配数 h 的有限简单图 H 与笛卡尔积 G□H 的任意支配集 D，证明 nh≤(n−ag+a)|D|。支配指每点本身被选或与所选点相邻。",
+      "en": "[Difficulty: medium] Let G be a nonempty finite simple graph with domination number g. Its n indexed nonempty cliques may repeat. Every vertex occurs exactly a times, a>0. Write w(S) for multiplicity. X catches S if it meets S or dominates all of S. Prove n≥ag, zero weight on the empty set, total weight n, and caught weight at most (n−ag+a)|X|. For each finite simple H with domination number h and each dominating set D of the Cartesian product prove nh≤(n−ag+a)|D|."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。从所引预印本的分数团划分出发。取未被 X 支配的顶点中的极大独立集 I，X 与 I 合起来支配全图。每个团至多含 I 的一点，碰到 I 的团不能被收到。单独处理空 X。对积中每个团，把收到它的各层投到 H；没有收到的层中选一个未支配点，纵向邻点会落在收到该团的层。按重数求和。n=ag 时这就给出完整系数。",
+      "en": "Formulated by lXiaoSel1. Start with a maximal independent set in the vertices not dominated by X. Each of its points excludes a disjoint list of a clique indices. Handle empty X separately. For each clique, the layers catching it dominate H. Indeed a missed vertex needs a vertical neighbor in a catching layer. Count with multiplicity. Equality n=ag yields the full product bound."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [],
+    "tool": "V03",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-fractional-clique-cover-capacity"
+  },
+  "3.2": {
+    "id": "L-vizing-even-complete-line-graph-product",
+    "desk": "vizing",
+    "route_id": "vz-families",
+    "module": "Conjectures.Vizing.EvenCompleteLineGraphProduct",
+    "statement": "by\n  classical\n  exact ∀ (m : ℕ), 1 ≤ m →\n    let V := {S : Finset (Fin (2*m)) // S.card = 2}\n    let covers : {A : Type} → SimpleGraph A → Finset A → Prop :=\n      fun {A} F S => ∀ v : A, ∃ u ∈ S, u = v ∨ F.Adj u v\n    let minimum : {A : Type} → SimpleGraph A → ℕ → Prop :=\n      fun {A} F a => IsLeast {k : ℕ | ∃ S : Finset A, S.card = k ∧ covers F S} a\n    ∀ G : SimpleGraph V,\n    (∀ x y, (G.Adj x y ↔ (x ≠ y ∧ ¬ Disjoint x.val y.val))) →\n    let clique : Finset V → Prop :=\n      fun S => ∀ x ∈ S, ∀ y ∈ S, x ≠ y → G.Adj x y\n    minimum G m ∧\n    (∃ C : Fin (2*m) → Finset V, (∀ i, (C i).Nonempty ∧ clique (C i)) ∧\n      (∀ x, (Finset.univ.filter (fun i => x ∈ C i)).card = 2)) ∧\n    (∀ (W : Type) [Fintype W] (H : SimpleGraph W) (h : ℕ) (D : Finset (V × W)),\n      minimum H h → covers (G.boxProd H) D → m*h ≤ D.card) ∧\n    (3 ≤ m → ∀ A : Fin m → Finset V, (∀ i, clique (A i)) → ∃ x, ∀ i, x ∉ A i)",
+    "statement_sha256": "edc292ef5873ad6ef4eb64d9176ce504deb08df08e5533c001c426f2a8491372",
+    "plain_statement": {
+      "zh": "【难度：困难】取正整数 m。图 G 的顶点为一个 2m 元集合的所有二元子集，两个不同顶点相交时相邻。证明其支配数是 m，有按编号计的 2m 个非空团使每点恰出现两次。对任意有限简单图 H 和 G□H 的任意支配集 D，证明 |D|≥mγ(H)，其中 γ 是支配数。再证当 m≥3 时，任意 m 个团都漏掉至少一个顶点。",
+      "en": "[Difficulty: hard] For m≥1 let G be the intersection graph of all two-element subsets of a set of size 2m, with no loops. Prove its domination number is m and exhibit 2m indexed nonempty cliques covering each vertex twice. Prove every dominating set D of G Cartesian product H has size at least m times the domination number of any finite simple H. For m≥3 prove no m cliques cover G."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引预印本的分数团方法可直接用于这族图。完美匹配给出上界，少于 m 条边会漏下两个原端点。以每个端点对应的星作团，用前题 a=2 的结论。再将两两相交的边分成共用端点或包含在三角形内两类。当 m≥3，若 m 个团能覆盖全部边，则每个团必须是满星且两两不交，这与两星共边矛盾。最后一步解释了重复计团的实际收益。",
+      "en": "Formulated by lXiaoSel1. Use a perfect matching and count uncovered endpoints. Each edge lies in two endpoint stars, so use the preceding capacity theorem with a=2. Pairwise intersecting edges share an endpoint or lie in a triangle. For m≥3 a cover by m cliques would require disjoint full stars, impossible since two stars share an edge."
+    },
+    "role": "lemma",
+    "source": "https://zenodo.org/records/24539624",
+    "depends_on": [
+      "L-vizing-fractional-clique-cover-capacity"
+    ],
+    "tool": "V03",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-vizing-even-complete-line-graph-product"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "Rows00.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows00.lean",
+    "git_blob": "a1b7c2f3b1e5ce773cb0052b41e186112cfe0897",
+    "terminal_nl": true
+  },
+  "Rows01.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows01.lean",
+    "git_blob": "1497b404950c800aa4cadc54126fd90d0b9135c7",
+    "terminal_nl": true
+  },
+  "Rows02.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows02.lean",
+    "git_blob": "2466642120215fe1a06aee1ce542e299748e2988",
+    "terminal_nl": true
+  },
+  "Rows10.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows10.lean",
+    "git_blob": "f8f7705b5c9096799155997725b89191eeb7fb92",
+    "terminal_nl": true
+  },
+  "Rows11.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows11.lean",
+    "git_blob": "407e0acb6d95ab32d5b614e255f98d4b76bbe03d",
+    "terminal_nl": true
+  },
+  "Rows12.lean": {
+    "url": "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/9dd45a5b124e23f06e0981e2440cece81389d7ab/lean/Conjectures/LonelyRunner/TwelveStripsModuloFourHundredFortyThree/Rows12.lean",
+    "git_blob": "9f5b08a37a4b06b773c51c26f41c03711e3fdc1f",
+    "terminal_nl": true
+  }
+}

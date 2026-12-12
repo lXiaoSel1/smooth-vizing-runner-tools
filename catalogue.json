@@ -1,0 +1,1088 @@
+{
+  "snapshot": "2026-12-12",
+  "categories": {
+    "T": "可复用工具",
+    "R": "条件归约",
+    "M": "模型检验",
+    "P": "研究目标",
+    "E": "输入索引"
+  },
+  "entries": [
+    {
+      "id": "A01",
+      "name": "固定余类与短步长的二点律",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "共同 √X 截止，任意固定正整数 M、k、任意 c mod M，含非单位类，按 X 归一的二点和趋 s²/M。增长版 L=(log X)^(1/A)，ℓ,h≤L，误差 O(L^(−ζ)+hL^(−.004))，h≤L^.003 可统一节省。",
+      "consumer": "P02、P08 的 120 个正步长输入及四层论证。另 12 个零步长用单点律。",
+      "limit": "依赖固定图估计与短和。全长归一不能给出每个增长余类的相对误差。本包没有核验将 M08 接入 P08 后的 Lean 完整链。",
+      "related_tasks": [
+        "M01",
+        "M02",
+        "M03",
+        "M05",
+        "M07",
+        "M04",
+        "M06",
+        "M08"
+      ],
+      "notes": [
+        "smooth/notes/crt.zh.md",
+        "smooth/notes/growing.zh.md"
+      ],
+      "evidence_sha256": [
+        "70f5b11e18020b83dab5ce8acfaf9f820b83338e5c2902351e7d2e13e530933f",
+        "8a333601f58cebde0022cf4ebd3050635106843ce908ba9d597b26e063eadf7a",
+        "976bed0f8f49b9c81007901f7dd51bb25c244c5cded41db281df53a1ac10bd77",
+        "0f805c536e4d6d49216f414a1d572e71bb24e92fd8232072ee35371639da6fa1",
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414"
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "冻结阈值与乘二、乘三的前缀换元",
+      "origin": "内部·社区",
+      "category": "T",
+      "scope": "0≤Y≤X，切换阈值导致至多 ⌊√Y⌋π(⌊√X⌋) 个前缀标签改变。X≥9 时同阈值下乘 2、3 保持标签。",
+      "consumer": "把真实光滑计数搬到分段递推，P02 转移前后矩。",
+      "limit": "转移极限时固定 Y=X/a，原余类极限另给。任意增长 a 不在保证内。",
+      "related_tasks": [
+        "P01",
+        "P02",
+        "P04"
+      ],
+      "notes": [
+        "smooth/notes/bound.zh.md"
+      ],
+      "evidence_sha256": [
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "c8edba23f6dbdfb8bff734e56adc09129b6da2524c91466328fdb2bd8ea81051",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "周期势函数与整数证书的有限递推",
+      "origin": "内部·社区",
+      "category": "T",
+      "scope": "模 12、五段、长度 12 的二值窗，势界 B。对满足伸缩不变的标签按边相消，边界损失至多 10B。P06 见证重核 18 片源码、122880 边、61440 个势、10 个非负权。",
+      "consumer": "P03、P05、P06 为 P08 提供可复验的有限不等式，能替换权表。",
+      "limit": "每张替换表须全边通过。整数核算不复证解析极限，不把旧上界或另一张表多计。",
+      "related_tasks": [
+        "P03",
+        "P05",
+        "P06"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "7110525212577303460dde1850136dd74b7400705db63b1e683543cddd09c285",
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "43ba2d833fb75322bbbc6a9c17f04c44277f36fbbea9d078a0717bc3c880e9f4",
+        "384eab582da4af3c8467017fe94593230fe72bf6e3610c0fe0d055d9e5e069d6",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "多尺度收缩到普通三连上界",
+      "origin": "内部·社区",
+      "category": "R",
+      "scope": "W>0、U≥0，递推收缩因子 ΣU/(W+ΣU)。若模 12 全部 12 类、h=0,…,10 的 132 个前缀极限成立，P08 给 limsup Q<6.90171%。P06 的保守预算约 6.90170748935%。",
+      "consumer": "免假设三连率已有极限。承接 A01–A03。",
+      "limit": "P08 只证明条件式。独审原纸表的约 6.901706413% 与 P06 预算分开，同一工具。仍未到 6% 或 s³。",
+      "related_tasks": [
+        "P07",
+        "P08"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "7110525212577303460dde1850136dd74b7400705db63b1e683543cddd09c285",
+        "1454bc4b3fbb8de1b5d634c4297f64e20a997e5d18db40ee6923391b20e54209",
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "384eab582da4af3c8467017fe94593230fe72bf6e3610c0fe0d055d9e5e069d6",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "四层环面相交与互素步长转回",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "四个均值各≥.3068 的 [0,1] 函数，两项连续三点积分至少一项≥10⁻¹⁶。借 A01 及稀疏四层和中国剩余定理，普通步长一 liminf Q≥1/[2q(1+q·q!)^q]，q 按原文式 (1) 前选定。",
+      "consumer": "把非平凡正密度带回真实三连。",
+      "limit": "显式 q 极大。此界不足 0.1%，更不给 s³。沿用任意固定余类的算术输入。",
+      "related_tasks": [],
+      "notes": [
+        "smooth/notes/crt.zh.md"
+      ],
+      "evidence_sha256": [
+        "f01eba68a53c7357a9b7f3654034a306dd4d7181e94f5660c1e9aeda7fbd821b",
+        "feb4efd6ef9600da3d47659e5f8e8edf7f8d4f3ab76d92ae87523934837873d2",
+        "71e4cfd7b88073439e40951e536944a56174dd00b9bc3e0c6d09bdc521d7795c",
+        "70f5b11e18020b83dab5ce8acfaf9f820b83338e5c2902351e7d2e13e530933f",
+        "8a333601f58cebde0022cf4ebd3050635106843ce908ba9d597b26e063eadf7a"
+      ]
+    },
+    {
+      "id": "A06",
+      "name": "两个位置的大素因子联合分布",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "固定非零整数移位。有限颜色计数给总绝对差，有序大素因子向量给有界 Lipschitz 检验，与真实边际的乘积比较。",
+      "consumer": "处理正乘性权展开中的二次项，给三维测度的两维投影。",
+      "limit": "限两个位置。完整向量没有对任意可测集合的总变差结论。",
+      "related_tasks": [],
+      "notes": [
+        "smooth/notes/lift-vector.zh.md"
+      ],
+      "evidence_sha256": [
+        "a528ab5542e4374798a5e925fc1277a7f2f749feb9a615356acbb89627f774bd",
+        "fdf307f8f0eaabf575c915d17063d527651785967a593f9f7b645f51cece460d",
+        "976bed0f8f49b9c81007901f7dd51bb25c244c5cded41db281df53a1ac10bd77"
+      ]
+    },
+    {
+      "id": "A07",
+      "name": "三处余因子联合上筛与奇异部分定位",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "vᵢ=1−log_Xpᵢ，pᵢ>√X。若有一对 vᵢ+vⱼ<2/3，弱极限在该开区绝对连续。(.334,.335)² 的奇异投影至多为二点极限测度的 .000863，质量<1.95×10⁻⁹。",
+      "consumer": "定位三连精确值的剩余区域，约束逆元盒。",
+      "limit": "只限奇异部分的数值不可抄作整个盒的质量。三对和均大于 2/3 仍缺一般支配。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "29276ad0df0cee4abeda743295e2f7f5e6fa15f96e89f24c7e4a6d183f2595aa",
+        "3bdd7101831f3c760d4dd149d4f7df4bbb0df625109005acbc36cd595e773db8",
+        "f17096e55be17936b5d951db4e44d585844131a787780fd4b20b3b2919085d65",
+        "312cbf975a8632e6d59eee25805e081bf4a77ad7be0fbf3d549ba12be03da59b"
+      ]
+    },
+    {
+      "id": "A08",
+      "name": "可拆模数逆元计数与余行筛除",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "X^.334≤a,b≤X^.335，(a,b)∣2，X^.38≤C≤X^.42，固定 W 及共同筛因子 d₁d₂d₃≤X^.001，遵守平方自由、互素和指定余类。除双大素因子行外，绝对误差和 O(X^.9985)。",
+      "consumer": "逆元盒可只研究 a=Ap、b=Br，p≠r 均为大于 X^.326 的素数，A,B<X^.009。",
+      "limit": "余行上的总估计仍缺。互反稿两种局部剔除分属变换两端，不可连续叠用。",
+      "related_tasks": [],
+      "notes": [
+        "smooth/notes/lift-remainder.zh.md"
+      ],
+      "evidence_sha256": [
+        "f27cbdd0273613b692ebe96ee9a475ca6f77339cb4c8f443d7123023f28624f9",
+        "00a624fe63e034cf8ece8329fe03b54fd4e95732d6927091adff7378b755a4d0",
+        "27cd3089fcebd0cd6ec4ae8cb02bffb105c177ec9f0a6267d274da284b9b1a1c",
+        "e36ee90ec5a57d36daf8cadb8a390426e29324ce2db7a79d1af79bb72e671162",
+        "ea5ed58ec98863864ba2fa4ec2d4dbb96248be0803b6a1a3168a6044bfcd90f9"
+      ]
+    },
+    {
+      "id": "A09",
+      "name": "放大后局部短和的逐段选频",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "固定 0<δ<η<.045，X^δ≤Q≤X^η，Y≈XQ，指数窗⊂(.5,.501]，延拓的大素因子标签在长度约 Q 的段上允许逐起点取加性频率最大值，再平均起点。",
+      "consumer": "低档四位置和、非同心放大的误差处理。",
+      "limit": "仅限原稿的段长和相位。不能把起点平均删去，也未同时控制两端高阶相关。",
+      "related_tasks": [],
+      "notes": [
+        "smooth/notes/lift-local.zh.md"
+      ],
+      "evidence_sha256": [
+        "70c0b88fe4c29c23fcc7796edec3811d6fe31cbc6a716e2950be2da09a757a4b",
+        "0c0b6da9f922e539ba02b4d7b4f1c449b0a45dd7ae5a97276d1154c2f0008470",
+        "884d9248c5d27b1ab3243c4668773ea6c580e4f7d32c2b07d21a912694b69bd3",
+        "b21cd21b1117e18a2d9a1b982ed4e6d5d88b93c5ba25c4cfcc949407ee929cf7"
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "中心大素因子行的联合均方判据",
+      "origin": "内部",
+      "category": "R",
+      "scope": "R=log Y→∞，R≤L₁^(ζ/12)，可取 Y=log X。两个单端偏差已可消去。若非负计数 T_Y≤s²vM_Y+O((R/log R)^.51)，v=s(1−s)，则 Q→s³。",
+      "consumer": "把中心化三点误差压缩为同一行的联合检验。",
+      "limit": "缺反向上界。只估任一单端、删去同一行条件或仅知平均步长均不足。",
+      "related_tasks": [
+        "C301",
+        "C302",
+        "C303",
+        "C305",
+        "C306",
+        "C304"
+      ],
+      "notes": [
+        "smooth/notes/lift-slow.zh.md"
+      ],
+      "evidence_sha256": [
+        "9860cb328b00740dedb4f63613a84544d5fef3048a58824cd7f50b9295a93d70",
+        "578972f902a584530689420633c6413164328af8a85c46bddb204a9aebcad4dd",
+        "4b12d1c3ecd5d3b6b22ede4535a0cac6625aac58914434d86ecf72e5d5e522eb",
+        "7aa6a82ce1196c443ca911f150c0d962f77405ca3b6a7195adff25a6bbd34cfe"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "窄盒内用非负二次积检验四位置",
+      "origin": "内部",
+      "category": "R",
+      "scope": "两端指数 I,J⊂(.5,.501]，中心 K⊂(.999,1]，0<δ<η<.045。低档二次积已有基线下界和两边际。",
+      "consumer": "把带符号四位置问题变成补一个非负计数上界，服务局部三点比例。",
+      "limit": "反向与高档均未补齐。一个小盒的结论也不能替代全域。",
+      "related_tasks": [],
+      "notes": [
+        "smooth/notes/lift-square.zh.md"
+      ],
+      "evidence_sha256": [
+        "2bfbc5e8cdfe1db2bf70fbcf499d7f1c0df42fec687324f673e8922e4ac05622",
+        "785a41bb331c5304edcbd2e82322a6ae2fc0345b3065846c5675ec71ae18de3e",
+        "50abd5758755a7f82490f60844b8bc8d03c93601974bbe23efd0297010a9d560",
+        "ffadae7ba858df9c690a31c56fe292f340f8cdfd321f1868429baaf49f271169"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "用接近一的正乘性权检验三连",
+      "origin": "内部",
+      "category": "R",
+      "scope": "Hₜ(p)=(1−t log_Xp)^(2−t)，p≤X，0<t≤1/4。若沿固定 tᵢ↓0，对每个 D>0，三点偏差或中间权偏差的 limsup 绝对值为 O_D(tᵢ^D)，则 Q→s³。",
+      "consumer": "分离可用 A06 处理的低阶项与尚缺的混合矩。",
+      "limit": "单个系数归零不够。高阶条件与实际三阶偏差未证。",
+      "related_tasks": [
+        "C401",
+        "C403",
+        "C404",
+        "C405",
+        "C406",
+        "C407",
+        "C402"
+      ],
+      "notes": [
+        "smooth/notes/lift-positive.zh.md"
+      ],
+      "evidence_sha256": [
+        "c8e4708e6809aa632171db89f07e406233b1421627e1b37d0659d31e941fefb3",
+        "18bd0b8a0e54575f1fa718c0291a3b01820abe6f03826b6399da944fea66daf3",
+        "29276ad0df0cee4abeda743295e2f7f5e6fa15f96e89f24c7e4a6d183f2595aa"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "局部重叠表和分拆信息的反验",
+      "origin": "内部",
+      "category": "M",
+      "scope": "21 格窗、相邻窗共享变量及所指定的单点、二点、等差三点条件可局部相容。对两类实际整数再加乘二约束会矛盾。",
+      "consumer": "排除仅靠这些边际或有限标记就确定真实三点律的推断。",
+      "limit": "抽象分布未由整数实现，不能作为三连猜想反例。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "9ce7a0c9e2b737c2b8ef610ba7984d3ffe364a41976a981c0b44c4008b8e66a9",
+        "76b543430f92bc6c54ea52484d4b77c6f542eddeb991043850112b2c1fdf8dcf",
+        "98ab971d01b85a8b9f24d0887f80b4329f8266ae8eeb554ff38422ba9604e3d2"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "对数扭转转倒数相位与闭窄弧控制",
+      "origin": "内部·社区",
+      "category": "T",
+      "scope": "N=√x，H≥5 固定，0<c≤1。给定全部截断端点的相位和界，非负权取 M=⌊H/c²⌋，用零频与 1 到 M−1 的界控制宽度 c²/(2H) 的闭窄弧。",
+      "consumer": "G01、G02 把高频界转为移动乘积窗所需的能量界。",
+      "limit": "零频方差须另给。固定一个频率或一个终点不够。",
+      "related_tasks": [
+        "G01",
+        "G02"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "c24889a719ab2e21d7732e18845e896b80f3784dc7138e597ae327cbf820c5fb",
+        "4f2a7300550b9ad65efd94c3b838be1576fa56f9227182d498b73a29fd275dd4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "移动乘积窗的双投影单射配对",
+      "origin": "内部·社区",
+      "category": "T",
+      "scope": "对 G03 指定布尔标签及能量 E，构造至少 |S|−E/(Hd²) 对，乘积在 (x,x+c√x]，两投影分别单射。",
+      "consumer": "把小坐标正主项和薄弧能量转为配对数。",
+      "limit": "两投影单射仍允许相同乘积。需另付去重成本。",
+      "related_tasks": [
+        "G03"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "4f2a7300550b9ad65efd94c3b838be1576fa56f9227182d498b73a29fd275dd4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "窄弧倍数计数与素因子例外筛除",
+      "origin": "内部·社区",
+      "category": "T",
+      "scope": "在任意有限样本上，用 1、素数 p 和异素数积 pq 的整除误差控制不同小素因子数尾部。倒数弧的倍数差异需闭弧差异及二阶指数和两项输入。",
+      "consumer": "G04、G05 剔除 G06 中的异常坐标。",
+      "limit": "重数和大素数另算，移动窗需损失 o(cN)，固定 c 结果不能直接照搬。",
+      "related_tasks": [
+        "G04",
+        "G05"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "4f2a7300550b9ad65efd94c3b838be1576fa56f9227182d498b73a29fd275dd4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "高扭曲相反相位的光滑二点和",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "L=(log N)^(1/A)，固定 h≥1、θ>0，N≤Y≤NL，N^1.1≤|T|≤N³。两端可各自去掉 N^θ 光滑掩码，前缀归一和为 O(L^(−ζ))。",
+      "consumer": "缩窗所需高频输入 H。直接图估计和双副本比较共用短和，计一次。",
+      "limit": "高频纸面输入按指定版本和参数理解。G07 有社区证明记录，本包没有独立重编其依赖。",
+      "related_tasks": [
+        "G07"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "d46a2af9d93de8ffa79f734e7267469e9c9b305005f401e6f624e3c8f9c2816a",
+        "6476f744bac6f2635da87dc0b36f1184411152bed7aeaa3351187fad0ab3fd9a",
+        "d9ce66980ee72d6b4a973dd7931339560379fa46974c54ea42bb01528046f09a",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "Granville 对数缩窗的统一计数化归",
+      "origin": "内部·公开输入",
+      "category": "R",
+      "scope": "若 H、Dickman 固定幂、零频方差及 Δ 均值等输入成立，取固定 0<δ<ζ/(2A)。任意 α,ε>0，对每个充分大实数 x 和 (log x)^(−δ)≤c≤1，窗口内 x^α 光滑数至少 b c√x/(log x)^(log 2+ε)。",
+      "consumer": "G06 逐起点计数。b 和起算处可依赖 α,ε，δ 不依赖二者。",
+      "limit": "本项归类依据本地条件推导，社区已有 G06 的完整声明。缩窗不推出三连。",
+      "related_tasks": [
+        "G06"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "4f2a7300550b9ad65efd94c3b838be1576fa56f9227182d498b73a29fd275dd4",
+        "d9ce66980ee72d6b4a973dd7931339560379fa46974c54ea42bb01528046f09a",
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "86b8b6280d58b213494011545c42f9c9fc91ffc281ec698b10cd138bfd012718"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "短和、图估计及乘积去重的旧输入",
+      "origin": "公开·既有社区",
+      "category": "E",
+      "scope": "固定版本 007、MRT、Ford、Dickman 渐近、Koukoulopoulos–Tao 的 Δ 均值及旧纤维引理，各依原文参数。",
+      "consumer": "A01、A17、A18 引用的来源索引。",
+      "limit": "不重复计为本轮工具。已被反驳的 two-copy-word-pair 不采用。旧例外尾声明仍有 Δ 前提。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "d46a2af9d93de8ffa79f734e7267469e9c9b305005f401e6f624e3c8f9c2816a",
+        "4f2a7300550b9ad65efd94c3b838be1576fa56f9227182d498b73a29fd275dd4",
+        "c5ed74746737e8db9c6ec4516b9ab8fc873b407a942d731e854ff0042dc34414"
+      ]
+    },
+    {
+      "id": "V01",
+      "name": "最小覆盖分块与双侧矩形投影",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "U 是互不相邻的互斥团并，T 任意。D 从整个积图选点支配 U×T，则 |D|≥γ_G(U)γ_H(T)。",
+      "consumer": "从全图选中心仍可给局部目标收费，包含分裂图的独立目标。",
+      "limit": "任意 U 未必满足团条件。",
+      "related_tasks": [
+        "6.6",
+        "1.1",
+        "1.3",
+        "1.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "2ca08471c1fd39e562013637b2eca8c38a0557843e5cb08b9619e0de917644aa",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V02",
+      "name": "打包与余块双重计数",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "任意子集 S 有 2γ_F(S)≤|S|+ρ_F(S)。给定 G 的打包，余区支配数 s，中心外邻区与余区用点 b,w，有 3w+b≥s(2γ(H)−ρ(H))。",
+      "consumer": "给积支配集增加可联立的成本约束。",
+      "limit": "同一分块、同一支配集，不可取不同最优解拼接。",
+      "related_tasks": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "2ca08471c1fd39e562013637b2eca8c38a0557843e5cb08b9619e0de917644aa",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V03",
+      "name": "分数团覆盖容量",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "n 个团覆盖每点恰 a 次，X 所收团权≤(n−ag+a)|X|，g=γ(G)。",
+      "consumer": "配合静态投影，偶阶完全图线图 L(K₂ₘ) 达系数一。",
+      "limit": "依赖覆盖设计。一般图不能保证同一系数。",
+      "related_tasks": [
+        "3.1",
+        "3.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "2ca08471c1fd39e562013637b2eca8c38a0557843e5cb08b9619e0de917644aa",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V04",
+      "name": "同一张动态标签表与配对容量",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "先为 G 的全部 X 指定符合 R1–R5 的规则，再取任意 H、D，有 M|D|≥|Λ|γ(H)。固定配对可用最小命中集验容量。",
+      "consumer": "ρ(G)≥γ(G)−1、十点例与指定多块族 γ=3r+1、ρ=r+1 均可给系数一。",
+      "limit": "需 |Λ|≥Mγ(G)。八行静态缺口≥r/5 仅限规定的双叶子族。",
+      "related_tasks": [
+        "6.3",
+        "4.1",
+        "8.1",
+        "8.3",
+        "4.2",
+        "8.2",
+        "4.3",
+        "4.4",
+        "9.1",
+        "9.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "2ca08471c1fd39e562013637b2eca8c38a0557843e5cb08b9619e0de917644aa",
+        "0ef21de5a9ffe5297182754e3997f82134094828fb6b1217579e1059310a5fb7",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V05",
+      "name": "极小反例的联合商像约束",
+      "origin": "内部·公开输入",
+      "category": "R",
+      "scope": "假设有反例，先最小总阶再最大总边数。固定同一个最小 D，亏损 δ，联合商像损失 c，支配数降 e,f，非平凡合并满足 δ+c≤eh+fg−ef。",
+      "consumer": "同时约束两边的所有合并，排除不相容的候选。",
+      "limit": "未排尽所有候选。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "2ca08471c1fd39e562013637b2eca8c38a0557843e5cb08b9619e0de917644aa",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V06",
+      "name": "有理分箱、非负组合与压缩整数反证",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "沿用 Wu–Peng 的图论不等式，只在经核四列的闭叶箱应用 7.13。69 行、97 个整数权叶及 25 个排除叶的精确重放支持非空有限图比值>1401/2000。",
+      "consumer": "留作通用常数下界的有限证明核对，替换权与图论推导合计一组。",
+      "limit": "70.05% 属上游已有界。未证最少行、最优常数或系数一。",
+      "related_tasks": [
+        "7.1",
+        "7.2",
+        "7.12",
+        "7.13",
+        "7.14",
+        "7.B",
+        "7.3",
+        "7.15",
+        "7.4",
+        "7.5",
+        "7.7",
+        "7.10",
+        "7.6",
+        "7.9",
+        "7.8",
+        "7.11",
+        "7.A"
+      ],
+      "notes": [
+        "vizing/notes/finite.zh.md"
+      ],
+      "evidence_sha256": [
+        "335785eebdaa4a3f5dff7b5c2a060de4c47d484b1c530d989d7475dd42477a9b",
+        "1d4760b14f3fd88b319c1b0ae196887d78fcb46bf6cf196a9c661e606a67c2a1",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V07",
+      "name": "枚举覆盖与角色表的有限验真",
+      "origin": "内部·公开输入",
+      "category": "R",
+      "scope": "若逐层扩展、同构见证和角色表小类型 C1–C7 完备，可合成相应阶的支配数四结论。",
+      "consumer": "检验 Han 既有图表，给定 778 图凭据及 487 个 12 阶样本已复验。",
+      "limit": "10、11 阶逐层锁版覆盖和 12 阶完整性不同于样本通过。",
+      "related_tasks": [
+        "6.4",
+        "6.5",
+        "10.1",
+        "10.2"
+      ],
+      "notes": [
+        "vizing/notes/finite.zh.md"
+      ],
+      "evidence_sha256": [
+        "a8fe680899dac92c70a9b4374fc81ac729cf7de4ed29c60296e7d16c958c0d39",
+        "1d4760b14f3fd88b319c1b0ae196887d78fcb46bf6cf196a9c661e606a67c2a1",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V08",
+      "name": "布尔理想反射与低次平方插值",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "两因子支配数均 1，d=n_G+n_H−1≥2，最优次数 ⌈d/2⌉，d=1 取 0。无边因子且 k_H=n_H−d≥1 时，每行得次数≤d 的单平方。",
+      "consumer": "处理指定代数证书，包括 d=5。",
+      "limit": "有限布尔反射及插值有公开先例。限这两种参数族，尚无一般图证书。",
+      "related_tasks": [],
+      "notes": [
+        "vizing/notes/independent-final.zh.md"
+      ],
+      "evidence_sha256": [
+        "6081b7b4b4b3b97995a5b7ac91f1f29d927bd0c32abc81f1ad794f24606e0034",
+        "7b861a69c6d110eef6252973d9b02389c675e64ff3d8cdb96bc99e62e025ccdc",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V09",
+      "name": "重复独立块的矩形最优与稳定性",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "点侧团、块侧独立，两侧复制数 L,M≥1，矩形最优值为两侧分派命中费用最小值 opt，整图在 opt 和 opt+|X||Y| 之间。",
+      "consumer": "解释四个因子参数固定而平方支配数可无界的构造。",
+      "limit": "最优矩形排除块对块中心须 max(L,M)>1。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "6081b7b4b4b3b97995a5b7ac91f1f29d927bd0c32abc81f1ad794f24606e0034",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V10",
+      "name": "分数闭邻域点权收费",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "任意 U、T，U 上非负权在每个闭邻域内总和≤1。覆盖 U×T 即有 |D|≥γ_H(T)Σ_Uw。",
+      "consumer": "把 V01 的目标形状条件换成权重可行性。",
+      "limit": "分数权总量不必达到 γ_G(U)。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "6081b7b4b4b3b97995a5b7ac91f1f29d927bd0c32abc81f1ad794f24606e0034",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V11",
+      "name": "Roman 多单位需求的 Hall 匹配",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "S 独立，非锚至多邻接 k 个锚，S×T 的零权点开邻域权≥k。权重拆分后至少 |S|γ_H(T)。",
+      "consumer": "无爪图 k≥2 的 Roman 下界。",
+      "limit": "需求和成本不同，不能直接推出普通支配数。",
+      "related_tasks": [],
+      "notes": [],
+      "evidence_sha256": [
+        "6081b7b4b4b3b97995a5b7ac91f1f29d927bd0c32abc81f1ad794f24606e0034",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V12",
+      "name": "任意阶 γ=4 与一般猜想",
+      "origin": "内部",
+      "category": "P",
+      "scope": "分别要求任一 γ(G)=4 的 G 及所有有限 G，伙伴 H 任意。",
+      "consumer": "界定两项开放研究入口。",
+      "limit": "前述特例无完整合并结论。",
+      "related_tasks": [
+        "6.1",
+        "6.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "724f7df8566b265d2a83ad81f04c865c3c535c2f6439d90509258a24a7f24777",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "V13",
+      "name": "双支配集投影与平面关联图容量",
+      "origin": "内部·公开输入",
+      "category": "T",
+      "scope": "有限射影或仿射平面关联图与任意有限伙伴，非负列价给系数一，普通支配下界再加伙伴有边分量数。",
+      "consumer": "包含 Fano 关联图这一 14 点 γ=4 例。",
+      "limit": "修订版已过纸审。带权正余量另限有边分量、每列正价、最高价低于最低价两倍和两项严格图条件。",
+      "related_tasks": [],
+      "notes": [
+        "vizing/notes/planes-final-proofs.zh.md"
+      ],
+      "evidence_sha256": [
+        "1caf44b0366613db3b959dd52350671938c4d130b12e8dcbd0f8570deed3b882",
+        "0f96a7628826a1f28865dc74adc8cf36a7d843ae27dbddd2a50d0380f587d17b",
+        "35fadeb66271152cb18d8bd2997cec38118d626e2795dcc1c2f255782706b187",
+        "0b96193c474564b4749d6b3897bf5c1f0ee113bf03f9d5f0e65af2826902a761"
+      ]
+    },
+    {
+      "id": "D01",
+      "name": "有理秩降维与严格格点见证",
+      "origin": "社区",
+      "category": "T",
+      "scope": "k 个非零实差速写成 Cα，有理秩 r。严格阈值下，共同正时间等价于共同相位。m 个附加行按指定系数选公倍数 L，q≥max(3,2m+2)，在 qL−1 格上保证严格超过 1/q。",
+      "consumer": "为高有理秩族找见证。",
+      "limit": "稠密轨道只传递严格不等式，边界需另判。",
+      "related_tasks": [
+        "1.1",
+        "1.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "988c1bfbccd5e45af6fafda881b146a2d85aead20dc22987b949720a0d6aa4a3",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D02",
+      "name": "带误差的三进制共同平移",
+      "origin": "社区",
+      "category": "T",
+      "scope": "上三角每行对角偏离 ±1/3 与右侧圆距之和≤1/4。可为任意初相选同一三值向量达 ≥1/12。",
+      "consumer": "把具相应三进制近似的模数族传回时间。",
+      "limit": "对所有余数不存在自动近似保证。",
+      "related_tasks": [
+        "2.1",
+        "2.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "988c1bfbccd5e45af6fafda881b146a2d85aead20dc22987b949720a0d6aa4a3",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D03",
+      "name": "同一带符号余数的时长下界",
+      "origin": "社区",
+      "category": "T",
+      "scope": "N≥7，e=⌊N/2⌋+1 项余数均为 ±u，其余是 M 的倍数，D=M/gcd(M,|u|)≥N²，严格好时长≥η/(2N²)，η 分奇偶见题面。",
+      "consumer": "处理单方向余数族。",
+      "limit": "与 9.3 任意余数及人数分组不同。",
+      "related_tasks": [
+        "2.3"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "f95ce932b38a9b7efa8f69374313872521c3e80db340f1b655010c2a8353f668",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D04",
+      "name": "闭窗禁时预算与最小永久门槛",
+      "origin": "社区",
+      "category": "T",
+      "scope": "N≥2，速率 w>0，长 L。最坏禁时为 U(wL)/w，U(y)=2⌊y⌋/N+min({y},2/N)。2≤m<N/2 时总费≤L 允许取等。",
+      "consumer": "为已有共同安全窗加入 m 个速度，可允许重复。",
+      "limit": "须先有原组整窗安全。",
+      "related_tasks": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "988c1bfbccd5e45af6fafda881b146a2d85aead20dc22987b949720a0d6aa4a3",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "短分母见证与同时失败计数",
+      "origin": "社区",
+      "category": "T",
+      "scope": "2≤D≤2N，先排除 D 整除任一差速。D≤N 时即合格，否则须存在单位 b 让所有余数避开 ±b。N=20 的指定 16 个分母可按固定偶位联合计数。",
+      "consumer": "小分母筛选与剩余规模核算。",
+      "limit": "未过筛不意味着没有其他时刻。",
+      "related_tasks": [
+        "4.1",
+        "4.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "7ec29ea897bce6183c251e95898e2eb11c303ee9d847de8b681c43a822403f59",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D06",
+      "name": "核心禁区重叠节省",
+      "origin": "内部",
+      "category": "T",
+      "scope": "3≤n≤11 个互异正整数速度，圆距≤1/20 算坏。好时长≥1−n/10+3/190+(n−3)7/500。",
+      "consumer": "5.1 第一合取覆盖 F06 全部 518 字节前件。138 个例外分类不另计。",
+      "limit": "内部纸审和独立精确复算通过，主站状态另列。",
+      "related_tasks": [
+        "5.1",
+        "K01",
+        "K04",
+        "K09",
+        "K02",
+        "K03",
+        "K05",
+        "K11",
+        "X01",
+        "K06",
+        "K07",
+        "K08",
+        "K10",
+        "X02"
+      ],
+      "notes": [
+        "runner/notes/proof.zh.md"
+      ],
+      "evidence_sha256": [
+        "8b01127daa9e0ac57fb4ebbc9a52f0e027edeb5bc623445f4bb81f0a98b510eb",
+        "55b834c6e24732a3143aace36e660ac8df1efbeb0bb65f9c0076e65955a8d06d",
+        "e5e00d1c31376ef992fc891f9d84f3577eea3b96820b65010bc94716855a820a",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D07",
+      "name": "小系数方向的格点空隙积分",
+      "origin": "社区",
+      "category": "T",
+      "scope": "p>400 素数，11 项 Vᵢ=paᵢ+cᵢu，绝对值互异，cᵢ∈{1,2,3}。双向计空隙，三倍人数分支和 401、409 高权比按题面。",
+      "consumer": "给 20 人特殊余数族的全盖测度上界。",
+      "limit": "有限速度比修正仅在指定模数适用。",
+      "related_tasks": [
+        "5.2",
+        "5.3",
+        "5.4"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "8b10d7582b08f942e6655e3d17dfd1ccc96b931d19874af494debf33a117519b",
+        "fe272b27a6a82b2c2f833f999c1a82b5eb4cbc023e2a2cd4ab68046426a6e8ce",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D08",
+      "name": "闭弧三角夹逼与短模关系低秩检验",
+      "origin": "社区",
+      "category": "T",
+      "scope": "闭弧长 K/n，夹逼次数≤n−1。11 项非零模 p 余数，p≥10¹² 素数，支撑≤3、高度≤19 的关系模秩≤8，则任意实初相的严格好位移比例>1/2000。",
+      "consumer": "F01 双弧交、F02 低秩及 6.2、6.3 较小素数的秩门和关系图合并。",
+      "limit": "高度 19 的门槛不能照搬到所有 p>400。",
+      "related_tasks": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "F01",
+        "F02"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "967ea60b2d5204bbd87d6da1c9cf3ff27688f221f56046d020ee459dfefdb81d",
+        "19225f7585d5a2cff1c5767ff967ad48d727f61579eee4fa4037d65cd9769b6a",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D09",
+      "name": "高秩模关系恢复共同单位",
+      "origin": "社区",
+      "category": "T",
+      "scope": "同 D08 的 p、项数、支撑与高度，若秩≥9，存在同一 U≠0 与非零整数 aᵢ 使 uᵢ=aᵢU mod p，(Σ|aᵢ|)²≤575029477442178p。",
+      "consumer": "F03 把高秩分支转为弧长问题。",
+      "limit": "K=Σ|aᵢ|，还须 p>CK 才能以格距进入好弧。",
+      "related_tasks": [
+        "F03"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "967ea60b2d5204bbd87d6da1c9cf3ff27688f221f56046d020ee459dfefdb81d",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D10",
+      "name": "分斜率扩弧、分量计数及恢复真实时间",
+      "origin": "社区·内部",
+      "category": "T",
+      "scope": "异斜率组补长≥1081/9500，整数 C≥9，全盖测度≤(20/11)(1/10+1/C)。同斜率走 F05 的本原分量界。结合 D06、D08、D09，19 个互异正整数绝对差速中恰 8 个为 p 倍数，同点出发，T₂₃≤p<T₂₆ 给 ≥1/(220p)，p≥T₂₆ 给 ≥79/(9500p)。",
+      "consumer": "F06 对固定参照者的纸面组合，Tⱼ=575029477442178j²+1，p 为素数。",
+      "limit": "F04、F05 已证。F06 与 6.6 主站分别核对，后者还有结构析取。p>400 到 T₂₃ 之间并无统一覆盖。",
+      "related_tasks": [
+        "6.5",
+        "F04",
+        "F05",
+        "F06"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "ab5b0946c00acfac753db23ffdff163b1313f66359d43a1a6b4401a7209c6b4b",
+        "a2e968af1e42822a1634afb768939355c8e01f77fe159c4c26416c07074290bb",
+        "55b834c6e24732a3143aace36e660ac8df1efbeb0bb65f9c0076e65955a8d06d",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D11",
+      "name": "多锚最坏重叠与低分分支重放",
+      "origin": "社区·内部",
+      "category": "T",
+      "scope": "模 401，11 个宽 41 条带。锚分>50 保证有余点。F11 增锚不降分，F12 的 1–9 加 (12,71) 或 (135,150) 两组用 1、7、9 和末项四锚保证≥51。",
+      "consumer": "双锚、三锚、四锚及轨道去重只计一次。",
+      "limit": "两组均不能仅靠某一三锚过线。某个锚组失败不等于全盖。",
+      "related_tasks": [
+        "6.4",
+        "9.1.1",
+        "9.1.2",
+        "F11",
+        "F12"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "d5aa4c8e43845af3817df89d94d9f5c6a33f65ecc19f51f491c5228903eb22d6",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D12",
+      "name": "模 443 十二条带证书与方向类扩展",
+      "origin": "社区·内部",
+      "category": "T",
+      "scope": "12 条宽 43，任意相位。R04 原两组各保底 1 点，内部复算提高到 2、4 点。含原组的扩展共 44212 个按变号、置换、同一单位去重的多重集类，326 类模正负两两互异。",
+      "consumer": "给 21 人族的连续时间转移提供 h 个余点。",
+      "limit": "R04 主站只覆盖两组。扩展四族分别保底 2、3、1、1 点，不能相加。",
+      "related_tasks": [
+        "R04",
+        "T02",
+        "T03"
+      ],
+      "notes": [
+        "runner/notes/paper.zh.md",
+        "runner/notes/transfer443-independent.zh.md"
+      ],
+      "evidence_sha256": [
+        "fabe3400cd24df2ec06c64c0d2b37df38e97644362268fe8cc57b755589287ef",
+        "024ba0ec674e54fd95a46feeaf46a156094606bfb282c285e0f316ffd51db594",
+        "41a8c6d59658a5106871369600452eb1aec31a08d8cf57d95af71e62d332b427",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D13",
+      "name": "从格点转为连续好时长及单格外溢修正",
+      "origin": "内部·社区输入",
+      "category": "T",
+      "scope": "固定参照者，任意相对初相。8 个非零整数差速为 443 倍数，另 12 个整数差速符合 D12。0<886r≤44 时严格好时长≥[h(1−16r)−12(886r−43)₊]/443。",
+      "consumer": "r=1/21 时给 ≥5h/9303，应用于 9.3、9.4 的指定子族。",
+      "limit": "更换参照者要复查。只在右端为正时给存在性。",
+      "related_tasks": [
+        "T01"
+      ],
+      "notes": [
+        "runner/notes/transfer443-independent.zh.md",
+        "runner/notes/paper.zh.md"
+      ],
+      "evidence_sha256": [
+        "a1090be0bdc57d79fc651ffb9758ed5ca74f92533de01a848e13c9c938906565",
+        "024ba0ec674e54fd95a46feeaf46a156094606bfb282c285e0f316ffd51db594",
+        "fabe3400cd24df2ec06c64c0d2b37df38e97644362268fe8cc57b755589287ef"
+      ]
+    },
+    {
+      "id": "D14",
+      "name": "闭阈值面树与整除参数压缩",
+      "origin": "社区·内部",
+      "category": "T",
+      "scope": "固定人数、有理门槛 0<α<1/2。用零式、整除、局部赋值和 CRT 恢复。7.1 要有理线性规划见证，7.4 限 400<p<T 的终端组和指定局部信息。",
+      "consumer": "固定维数的理论判定，可保留整除条件。",
+      "limit": "没有实际遍历全部 19 维，亦未得任意人数的统一结论。",
+      "related_tasks": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "ab3a9312a6d5348e12f859e307958164a86445d33e36b14a8a0e8d3cbcfcd39a",
+        "6718acb3817cb4a8757c43ff7edce4d5b8b0cfa4c712cde36aaa24e153245dcd",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "指定端点面递归与同一时刻定位",
+      "origin": "社区·内部",
+      "category": "T",
+      "scope": "19 个正整数差速，端点固定于 1/20 或 19/20。至少 10 个固定端点有社区递归，9、8 端点由纸面分支扩展，周期门槛分别为 12100、150000。F07 允许任意两正模数和半开目标区间。",
+      "consumer": "二分恢复、确定性分箱和共同参数解决同一指定面是否有解。",
+      "limit": "F08–F10 当前状态另列。不能只依据一个面无解排除其他面或全开区域。",
+      "related_tasks": [
+        "9.2.1",
+        "9.2.2",
+        "9.2.3",
+        "F07",
+        "F08",
+        "F09",
+        "F10"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "3525a97827df2f584ba0029576a09cfb7edd1f3b0a9f2513ba704a18bc2a89b8",
+        "6718acb3817cb4a8757c43ff7edce4d5b8b0cfa4c712cde36aaa24e153245dcd",
+        "ddbb2ac5271336b654d00d1dc66b8f02915dacd6a1a1ec333c2015c43bd76e9d",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D16",
+      "name": "实短关系与好时刻下密度",
+      "origin": "社区",
+      "category": "T",
+      "scope": "19 个非零实差速。实等式的有理秩 R(838)≤8 时任意初相好时刻下密度>93927/10⁸，R(6798)≤9 且零初相时>33460/10⁸。",
+      "consumer": "8.2 反向给无严格好时刻时高度 680、2791 的短关系。",
+      "limit": "实等式与模关系分开，严格好时刻排除压线。",
+      "related_tasks": [
+        "8.1",
+        "8.2"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "40fddaaccbb22600598b060958dcfaf8700757d5d8e6fe4dfdd1563c7bf63583",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D17",
+      "name": "从较少人数结论推出速度和界",
+      "origin": "社区",
+      "category": "R",
+      "scope": "假设每个 m<19 的正整数差速族均有 ≥1/(m+1) 的共同时间。19 项本原正整数反例速度和≤29118232291370609660313。",
+      "consumer": "把反例搜索化为有限高度。",
+      "limit": "所有较小规模的统一输入须先满足。未实际穷举。",
+      "related_tasks": [
+        "8.3"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "40fddaaccbb22600598b060958dcfaf8700757d5d8e6fe4dfdd1563c7bf63583",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D18",
+      "name": "未覆盖的素数整倍和全体实速度",
+      "origin": "内部",
+      "category": "P",
+      "scope": "6.6 要原结构析取。9.3 要 N≥20、p>N²、恰 ⌊2N/5⌋ 个倍数且允许任意非零余数。9.4 要每个 N≥2 的实速度和每位参照者。",
+      "consumer": "标出 D06–D17 的应用边界。",
+      "limit": "这些目标不计工具。",
+      "related_tasks": [
+        "6.6",
+        "9.3",
+        "9.4"
+      ],
+      "notes": [],
+      "evidence_sha256": [
+        "0ea30100c647168e0c8461765326ac85f92dd00206b12e8c069aca07e707eecf",
+        "bc0a120cd763afd6ac67dfcb83ee9f3447d32315a2284d73a282d7b133dbaac4",
+        "283256e6b1f0427dfae6ff58140a7a26ae49446cef656b84a18091caa3ef10ff",
+        "29079599ed75960041f278165da24714a26ab54bf1c503f2a5ba137caeefdf8d"
+      ]
+    },
+    {
+      "id": "D19",
+      "name": "有误差的共同平移与跨模数转移",
+      "origin": "内部·社区输入",
+      "category": "T",
+      "scope": "奇数 q，k 个方向的宽 w 条带任意相位至少空 h 格。若 q 个平移满足逐项逼近，外组逐项 r+eᵢ≤w/(2q)，核心 c 人，则严格好时刻下密度≥(h/q)(1−2cr−2Σ核心eⱼ)₊，整数差速可取一周。",
+      "consumer": "用 D11、D12 的有限证书处理其他模数和近似方向。p≥120666 的指定余数构造覆盖 N=21 至 25 的子族。",
+      "limit": "共同单位、短代表同余与误差预算须逐项满足。N=26 并集界已不保正。独立复算及纸审通过。",
+      "related_tasks": [],
+      "notes": [
+        "runner/notes/offsets.zh.md"
+      ],
+      "evidence_sha256": [
+        "1da79446f5689e723e4832e0fdd5e0ffd8c6ebe955c394f3b42174f09ddf0ab5",
+        "b82fc6f0e728ec461e13e63d8eb5f7400cc8151ba6004bdb09bf936786bea56e",
+        "338e1dbf95f45bbd29c69fb615b4f9c0f166d049c26799515db7afe0c144cb8f"
+      ]
+    }
+  ]
+}

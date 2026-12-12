@@ -1,0 +1,839 @@
+{
+  "P01": {
+    "id": "L-erdos-smooth-triples-closed-threshold-prefix-discrepancy",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesClosedThresholdPrefixDiscrepancy",
+    "statement": "by\n  classical\n  exact\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    ∀ X Y : ℝ, 0 ≤ Y → Y ≤ X →\n      ((Finset.Icc 1 ⌊Y⌋₊).filter (fun n : ℕ => x X n ≠ x Y n)).card ≤\n        ⌊Real.sqrt Y⌋₊ * Nat.primeCounting ⌊Real.sqrt X⌋₊",
+    "statement_sha256": "996b86b47cdbd81cfbc5eceb705701759621fe9bb32d4ca18051925b6acc8b98",
+    "plain_statement": {
+      "zh": "【难度：中等】闭平方根阈值变动的有限计数。给定实数 0≤Y≤X，若 n 是正整数且每个整除 n 的素数 p 均满足 p²≤T，令 x_T(n)=1，其余情形取零。设 π(u) 为不超过 u 的素数个数。证明在从 1 到 ⌊Y⌋ 的整数中，x_X(n) 与 x_Y(n) 不相等的个数至多为 ⌊√Y⌋π(⌊√X⌋)。两个阈值均包含等号，整数 1 按没有素因子处理。",
+      "en": "[Difficulty: medium] Counting changes at a closed square root threshold. Let 0≤Y≤X be real. Put x_T(n)=1 for a positive integer n if every prime p dividing it satisfies p²≤T, and zero otherwise. Prove that at most ⌊√Y⌋π(⌊√X⌋) integers from 1 to ⌊Y⌋ have x_X(n)≠x_Y(n), where π(u) counts primes at most u. Both cutoffs include equality."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引材料给出三连光滑数的实数截止背景。比较一个短前缀上两个固定阈值的标签，先用单调性确定变化方向。每个异常整数都有素因子 p 满足 Y<p²≤X。写 n=pk，由 n≤Y<p² 得 k<p，进而 k²<n≤Y。用素数与正整数余因子的笛卡尔积覆盖异常集，按乘积映射的像计数即可，不需假设表示唯一。取 X=121、Y=121/2，五个异常整数恰为 11 到 55 的五个正倍数。把 X 降到 120.5 后这五项全部消失。",
+      "en": "Formulated by lXiaoSel1. The reference gives the real cutoff for smooth triples. Monotonicity fixes the direction of change. An exceptional n has a prime divisor p with Y<p²≤X. In n=pk we get k<p and k²<n≤Y. Cover the exceptions by the image of the Cartesian product of the prime set and the cofactor interval under multiplication. For Y=121/2 the five multiples of 11 from 11 to 55 change at X=121, and none changes at X=120.5."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A02",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-closed-threshold-prefix-discrepancy"
+  },
+  "P02": {
+    "id": "L-erdos-smooth-triples-residue-prefix-and-triple-transfer",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesResiduePrefixAndTripleTransfer",
+    "statement": "by\n  classical\n  exact\n    let s : ℝ := 1 - Real.log 2\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    let Q := fun X : ℝ =>\n      (((Finset.Icc 2 (⌊X⌋₊ - 1)).filter fun m : ℕ =>\n        S X (m-1) ∧ S X m ∧ S X (m+1)).card : ℝ) / X\n    (∀ r h : ℕ, r < 12 → h ≤ 10 →\n      Filter.Tendsto (fun X : ℝ =>\n        ((∑ n ∈ Finset.Icc 1 ⌊X⌋₊,\n          if n % 12 = r then x X n * x X (n + h) else 0 : ℤ) : ℝ) / X)\n        Filter.atTop (nhds ((if h = 0 then s else s^2) / 12))) →\n    ∀ a : ℕ, 0 < a →\n      let Y := fun X : ℝ => X / (a : ℝ)\n      (∀ r h : ℕ, r < 12 → h ≤ 10 →\n        Filter.Tendsto (fun X : ℝ =>\n          ((∑ n ∈ Finset.Icc 1 ⌊Y X⌋₊,\n            if n % 12 = r then x X n * x X (n - h) else 0 : ℤ) : ℝ) / X)\n          Filter.atTop (nhds ((if h = 0 then s else s^2) / (12 * (a : ℝ))))) ∧\n      Filter.Tendsto (fun X : ℝ =>\n        ((∑ n ∈ Finset.Icc 1 ⌊Y X⌋₊,\n          x X n * x X (n - 1) * x X (n - 2) : ℤ) : ℝ) / Y X - Q (Y X))\n        Filter.atTop (nhds 0)",
+    "statement_sha256": "b6b6b65cf8d326467a94f5a9735a04a84af40abd358ccfff6792edf40a03d72d",
+    "plain_statement": {
+      "zh": "【难度：困难】固定前缀的余类矩和三连传递。令 x_T(n) 指示 n>0 且每个素因子平方≤T，s=1−log 2。对整数 0≤r<12、0≤h≤10，设 X 实趋无穷时，1≤n≤X 且 n≡r 模 12 的 x_X(n)x_X(n+h) 之和除以 X 趋于 bₕ，其中 b₀=s/12，其余为 s²/12。对每个固定正整数 a，令 Y=X/a。证明将区间改为 1≤n≤Y，移位改为 −h，仍除以 X 时极限为 bₕ/a。再证 1≤n≤Y 上 x_X(n)x_X(n−1)x_X(n−2) 的和除以 Y，与把三个阈值全换为 Y 后的比例之差趋零。",
+      "en": "[Difficulty: hard] Residue and triple limits. Let x_T(n) indicate n>0 with all prime factors squared ≤T. For integers 0≤r<12, 0≤h≤10 as X→∞ assume Σx_X(n)x_X(n+h)/X over 1≤n≤X, n≡r mod 12 tends to bₕ, with b₀=s/12, otherwise s²/12, s=1−log 2. For fixed integer a≥1 put Y=X/a. Prove the sum to Y with shift −h still divided by X tends to bₕ/a. Show Σx_X(n)x_X(n−1)x_X(n−2)/Y over 1≤n≤Y changes by o(1) at cutoff Y."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引材料说明同一实数截止下的三连计数。余类一、二点极限在本题中是前提，三连比例无需假设有极限。比较 1 至 ⌊Y⌋ 上两个阈值的异常数，用素数计数上界得到 o(X)。每次平移至多再付一次异常数。令 k=n−h，把余类改为 r−h 模 12，补齐前向和仅添至多 h 项。零移位用指示量的平方等于自身。三连前两项因非正位置为零而消失，令 m=n−1 后中心恰为 2 至 ⌊Y⌋−1。两种分母分别保留 X 和 Y。",
+      "en": "Formulated by lXiaoSel1. The reference fixes the common real cutoff for triples. Assume the stated residue limits. The prime counting bound makes the number of changed labels o(X) on the prefix. Shift to k=n−h in residue r−h modulo 12 and add at most h final terms. For h=0 the indicator squares to itself. In the triple sum the first two terms vanish. The center m=n−1 runs from 2 to ⌊Y⌋−1. The triple proportion itself need not converge."
+    },
+    "role": "conditional",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-closed-threshold-prefix-discrepancy"
+    ],
+    "tool": "A02",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-residue-prefix-and-triple-transfer"
+  },
+  "P04": {
+    "id": "L-erdos-smooth-triples-dilated-pattern-prefix-cancellation",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesDilatedPatternPrefixCancellation",
+    "statement": "by\n  classical\n  exact\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    (∀ X : ℝ, 9 ≤ X → ∀ d ∈ ({2, 3} : Finset ℕ), ∀ m : ℕ, x X (d * m) = x X m) ∧\n    (∀ (X : ℝ) (a d : ℕ), 0 ≤ X → 0 < a → d ∈ ({2, 3} : Finset ℕ) →\n      ∀ y : ℕ → ℤ, (∀ m : ℕ, y (d * m) = y m) →\n      ∀ T : ℕ → ℤ → ℤ,\n      let I : ℕ → Finset ℕ := fun b => Finset.Icc 1 ⌊X / (b : ℝ)⌋₊\n      let code : ℕ → ℕ → ℤ := fun f n =>\n        ∑ j ∈ Finset.range (10 / d + 1), (2 : ℤ)^j * y (n - f * j)\n      ((∑ n ∈ I a, if n % d = 0 then T ((n % 12) / d) (code d n) else 0) =\n        ∑ m ∈ I (a * d), T ((m % 12) % (12 / d)) (code 1 m)) ∧\n      ((∑ n ∈ I a, if n % d = 0 then y n * y (n - d) * y (n - 2 * d) else 0) =\n        ∑ m ∈ I (a * d), y m * y (m - 1) * y (m - 2)))",
+    "statement_sha256": "9c5ce42d52b580764c924bba27a5f7365afabade1e36fa39b10a4c550486c3ec",
+    "plain_statement": {
+      "zh": "【难度：中等】伸缩模式的精确前缀恒等式。取 d=2 或 3。先证当实数 X≥9 时，正整数的每个素因子平方≤X 的指示量在下标乘 d 后不变，零处取零。再设非负实数 X、正整数 a 和满足 y(dm)=y(m) 的整数序列。令 K_f(n)=Σⱼ2ʲy(max(0,n−fj))，0≤j≤⌊10/d⌋。证明对任意整数表 T，正整数 n≤X/a 中 d 的倍数上的 T((n mod 12)/d,K_d(n)) 之和等于正整数 m≤X/(ad) 上 T(m mod (12/d),K₁(m)) 之和。再证同一换元将间距 d 的向后三连乘积和化为间距一的和。",
+      "en": "[Difficulty: medium] Dilation of patterns. For d=2,3 prove invariance under n↦dn of the indicator of n>0 with prime factors squared ≤X for X≥9. Given X≥0, integer a≥1, y(dm)=y(m), put K_f(n)=Σ2ʲy(max(0,n−fj)) for j=0,…,⌊10/d⌋. Equate sums of any T((n mod 12)/d,K_d(n)) on d∣n, 1≤n≤X/a and T(m mod (12/d),K₁(m)) on 1≤m≤X/(ad). Also equate backward triple sums at steps d and one."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引三连光滑数文稿给出共同阈值的背景。乘以 d 只可能添入素因子 d，阈值包含等号，故 X=9 时也可使用。写 n=dm 后，因 d 整除 12，有 (dm mod 12)/d=m mod (12/d)。非负下标的截断满足 max(0,dm−dj)=d max(0,m−j)。所以模式的每个位权都保留，三连项也逐项对应。先比较实数端点再取整即可处理空前缀。即使 y(0) 非零，也不用丢弃最初十个位置。",
+      "en": "Formulated by lXiaoSel1. The cited note gives the common cutoff for smooth triples. Multiplication by d can only add the prime d, including at X=9. Substitute n=dm. Since d divides 12, (dm mod 12)/d=m mod (12/d). Truncation commutes with multiplication by d, even when y(0) is nonzero. Compare real endpoints before flooring. This bijection preserves each bit weight and each triple product, with no initial positions discarded."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A02",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-dilated-pattern-prefix-cancellation"
+  },
+  "P03": {
+    "id": "L-erdos-smooth-triples-periodic-binary-potential-bound",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPeriodicBinaryPotentialBound",
+    "statement": "by\n  classical\n  exact\n    ∀ (E V : ℕ → (ℕ → ℤ) → ℤ) (μ : ℕ → ℤ) (C : ℤ), 0 ≤ C →\n    (∀ (r : ℕ) (w : ℕ → ℤ), r < 12 → (∀ j, w j = 0 ∨ w j = 1) →\n      |V r w| ≤ C ∧\n      μ r ≤ E r w +\n        V ((r + 1) % 12) (fun j => if j < 10 then w j else 0) -\n        V r (fun j => if j < 10 then w (j + 1) else 0)) →\n    ∀ (x : ℕ → ℤ), (∀ j, x j = 0 ∨ x j = 1) →\n    ∀ (l u : ℕ), l ≤ u →\n    let T : ℤ := ∑ n ∈ Finset.Icc (l + 1) u, E (n % 12) (fun j => x (n - j))\n    let S : ℤ := ∑ r ∈ Finset.range 12, μ r\n    let B : ℤ := ∑ r ∈ Finset.range 12, max (S - 12 * μ r) 0\n    ((∑ n ∈ Finset.Icc (l + 1) u, μ (n % 12)) - 2 * C ≤ T) ∧\n      ((u - l : ℕ) : ℤ) * S - B - 24 * C ≤ 12 * T",
+    "statement_sha256": "1bf9fd73cb26121a51fb6bc032b8cce4e7f2cd42d3fc0accaac0004e0c0ff852",
+    "plain_statement": {
+      "zh": "【难度：中等】十二相位势函数的区间下界。下标从零起。给定整数值函数 E、V、μ 和非负整数 C。对任意零一序列 w，令 wᵢ 的前十项为 w(i) 至 w(i+9)，其余项全零。假设每个 w 和 0≤r<12 都有 |V(r,w)|≤C 且 E(r,w)+V((r+1) mod 12,w₀)−V(r,w₁)≥μ(r)。对任意零一序列 x 和自然数 l≤u，在 l<n≤u 上取 r=n mod 12，将 E(r,(x(max(0,n−j)))ⱼ) 和 μ(r) 分别求和得 T 和 P。记 S=Σᵣμ(r)，其中 r 遍历 0 至 11。证明 T≥P−2C 且 12T≥(u−l)S−Σᵣmax(S−12μ(r),0)−24C。",
+      "en": "[Difficulty: medium] Period 12 bound. Indices start at 0. Take integer-valued functions E,V,μ and integer C≥0. For a bit stream w put wᵢ=(w(i),…,w(i+9),0,…). Assume |V(r,w)|≤C and E(r,w)+V((r+1) mod 12,w₀)−V(r,w₁)≥μᵣ for all w and r<12. For any bit stream x and 0≤l≤u sum E(r,(x(max(0,n−j)))ⱼ),μᵣ over l<n≤u with r=n mod 12 to get T,P. Put S=Σᵣμᵣ over r<12. Prove T≥P−2C and 12T≥(u−l)S−Σᵣmax(S−12μᵣ,0)−24C."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引三连光滑数笔记只作背景。把当前位置起向前读出的十位作为离开状态，前一个位置起向前读出的十位作为进入状态，两者末尾补零。相邻位置使用同一状态和同一相位，求和后只剩首尾两个势值。历史下标小于零时重复 x(0)，无需固定它的值。每十二个连续相位的偏差和为零，末段余类不重复，故只须扣掉负偏差总量。取势值为首位决定的正负 C，令 x(l)=0 且 x(u)=1，并使局部不等式都取等，可以达到端点损失 2C。",
+      "en": "Formulated by lXiaoSel1. The cited note on smooth triples gives background. Read ten bits backwards from n for the outgoing state and from n−1 for the incoming state. Repeat x(0) before the start, then pad each ten-bit state with zeros. Adjacent potentials cancel at the same phase. Full periods have zero total deviation, and the tail visits distinct residues. Potentials of ±C set by the first bit attain the endpoint loss 2C when x(l)=0, x(u)=1 and all local inequalities are tight."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A03",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-periodic-binary-potential-bound"
+  },
+  "P05": {
+    "id": "L-erdos-smooth-triples-five-block-pattern-soundness",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesFiveBlockPatternSoundness",
+    "statement": "by\n  classical\n  exact\n    let J : Finset ℕ := {1, 2, 3, 4, 6}\n    let D : Finset ℕ := {2, 3}\n    ∀ (W B : ℤ) (C : ℕ → ℕ → ℤ) (A : ℕ → ℕ → ℕ → ℤ)\n      (T : ℕ → ℕ → ℕ → ℤ → ℤ) (U : ℕ → ℕ → ℤ) (V : ℕ → ℕ → ℕ → ℤ),\n    0 < W → 0 ≤ B →\n    let valid : Prop :=\n      (∀ a ∈ J, ∀ d ∈ D, 0 ≤ U a d) ∧\n      (∀ b ∈ J, ∀ r : ℕ, r < 12 → ∀ t : ℕ, t < 1024 → |V b r t| ≤ B) ∧\n      (∀ b ∈ J, ∀ r : ℕ, r < 12 → ∀ t : ℕ, t < 2048 →\n        let w : ℕ → ℤ := fun i => (((t / 2^i) % 2 : ℕ) : ℤ)\n        let tri : ℕ → ℤ := fun d => w 0 * w d * w (2 * d)\n        let key : ℕ → ℕ → ℤ := fun d f =>\n          ∑ j ∈ Finset.range (10 / d + 1), (2 : ℤ)^j * w (f * j)\n        let ca : ℤ := ∑ a ∈ J, if a ≤ b then\n          C a r + (∑ i ∈ Finset.range 11, A a r i * w 0 * w i) else 0\n        let flow : ℤ := ∑ a ∈ J, ∑ d ∈ D,\n          let z : ℤ := if a * d ∈ J then\n            (if a ≤ b ∧ r % d = 0 then T a d (r / d) (key d d) else 0) -\n            (if a * d ≤ b then T a d (r % (12 / d)) (key d 1) else 0)\n            else 0\n          z + U a d * ((if a ≤ b ∧ r % d = 0 then\n            ((a * d : ℕ) : ℤ) * tri d else 0) - tri 1)\n        0 ≤ ca + flow - W * tri 1 +\n          V b ((r + 1) % 12) (t % 1024) - V b r (t / 2))\n    valid →\n    ∀ X : ℝ, 0 ≤ X → ∀ y : ℕ → ℤ, (∀ j, y j = 0 ∨ y j = 1) →\n    (∀ d ∈ D, ∀ m : ℕ, y (d * m) = y m) →\n    let I : ℕ → Finset ℕ := fun a => Finset.Icc 1 ⌊X / (a : ℝ)⌋₊\n    let trip : ℕ → ℤ := fun a =>\n      ∑ n ∈ I a, y n * y (n - 1) * y (n - 2)\n    let main : ℤ := ∑ a ∈ J, ∑ n ∈ I a,\n      (C a (n % 12) + (∑ i ∈ Finset.range 11, A a (n % 12) i * y n * y (n - i)))\n    (W + (∑ a ∈ J, ∑ d ∈ D, U a d)) * trip 1 ≤\n      10 * B + main + (∑ a ∈ J, ∑ d ∈ D, U a d * ((a * d : ℕ) : ℤ) * trip (a * d))",
+    "statement_sha256": "86a211647982cbcbd6103f2a83dd77239433d4db895d95318053d1100d4d611f",
+    "plain_statement": {
+      "zh": "【难度：困难】五段模式的有限三连递推。取 J={1,2,3,4,6}，D={2,3}，整数 W>0，B≥0。假设整数表 C,A,T,U,V 满足题列全部局部条件，包括 U≥0、势绝对值≤B 和每段每余类的 2048 个十一位不等式。给定 X≥0 与满足 y(2n)=y(3n)=y(n) 的零一序列，将负下标截到零。记 F(a) 为 1≤n≤X/a 上 y(n)y(n−1)y(n−2) 之和，M 为各前缀上 C(a,r)+ΣᵢA(a,r,i)y(n)y(n−i) 的总和，其中 r=n mod 12，i 从 0 到 10。证明 (W+ΣU)F(1)≤10B+M+ΣU(a,d)ad F(ad)，两处按 J×D 求和。",
+      "en": "[Difficulty: hard] Five-block triple inequality. For J={1,2,3,4,6}, D={2,3} and integers W>0, B≥0 assume the displayed integer edge tests, U≥0 and |V|≤B. For X≥0 and bits y(2n)=y(3n)=y(n), let F(a) sum backward triples on 1≤n≤X/a, clipping indices at zero. Let M sum the C and A terms over a in J and 1≤n≤X/a. Prove (W+ΣU)F(1)≤10B+M+ΣU(a,d)ad F(ad) with sums over J×D."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引文稿提供三连问题背景。按满足 n≤X/b 的最大 b∈J 分段。令 t 的第 j 位为 y(max(0,n−j))。势函数的离开状态为 t mod 1024，进入状态为 ⌊t/2⌋。段内首尾各损失至多 B，五段共付 10B。按 a≤b 收回完整前缀。在 ad∈J 的项中，用 n=dm 将来源模式的 T 和目标模式的 T 逐项抵消。U 的正项也作此换元，负项覆盖整段，移到左侧即得结论。即便 ad 不在 J，U 项仍须保留。",
+      "en": "Formulated by lXiaoSel1. The cited note supplies the smooth triple context. Choose the largest b in J with n≤X/b. Bit j of t is y(max(0,n−j)). The outgoing and incoming codes are t mod 1024 and ⌊t/2⌋. Telescoping costs at most 2B per block. Sum over b≥a to recover each prefix. For ad in J, n=dm cancels the two T terms. Apply the same substitution to the positive U term even when ad lies outside J. Its negative part covers the entire interval."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-periodic-binary-potential-bound",
+      "L-erdos-smooth-triples-dilated-pattern-prefix-cancellation"
+    ],
+    "tool": "A03",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-five-block-pattern-soundness"
+  },
+  "P06": {
+    "id": "L-erdos-smooth-triples-integer-phase-table-feasibility",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesIntegerPhaseTableFeasibility",
+    "statement": "by\n  classical\n  exact\n    let J : Finset ℕ := {1, 2, 3, 4, 6}\n    let D : Finset ℕ := {2, 3}\n    let W : ℤ := 10000000000\n    let B : ℤ := 100000000000\n    ∃ (C : ℕ → ℕ → ℤ) (A : ℕ → ℕ → ℕ → ℤ)\n      (T : ℕ → ℕ → ℕ → ℤ → ℤ) (U : ℕ → ℕ → ℤ) (V : ℕ → ℕ → ℕ → ℤ),\n    let valid : Prop :=\n      (∀ a ∈ J, ∀ d ∈ D, 0 ≤ U a d) ∧\n      (∀ b ∈ J, ∀ r : ℕ, r < 12 → ∀ t : ℕ, t < 1024 → |V b r t| ≤ B) ∧\n      (∀ b ∈ J, ∀ r : ℕ, r < 12 → ∀ t : ℕ, t < 2048 →\n        let w : ℕ → ℤ := fun i => (((t / 2^i) % 2 : ℕ) : ℤ)\n        let tri : ℕ → ℤ := fun d => w 0 * w d * w (2 * d)\n        let key : ℕ → ℕ → ℤ := fun d f =>\n          ∑ j ∈ Finset.range (10 / d + 1), (2 : ℤ)^j * w (f * j)\n        let ca : ℤ := ∑ a ∈ J, if a ≤ b then\n          C a r + (∑ i ∈ Finset.range 11, A a r i * w 0 * w i) else 0\n        let flow : ℤ := ∑ a ∈ J, ∑ d ∈ D,\n          let z : ℤ := if a * d ∈ J then\n            (if a ≤ b ∧ r % d = 0 then T a d (r / d) (key d d) else 0) -\n            (if a * d ≤ b then T a d (r % (12 / d)) (key d 1) else 0)\n            else 0\n          z + U a d * ((if a ≤ b ∧ r % d = 0 then\n            ((a * d : ℕ) : ℤ) * tri d else 0) - tri 1)\n        0 ≤ ca + flow - W * tri 1 +\n          V b ((r + 1) % 12) (t % 1024) - V b r (t / 2))\n    let J₀ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) * (∑ r ∈ Finset.range 12, C a r)\n    let J₁ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) * (∑ r ∈ Finset.range 12, A a r 0)\n    let J₂ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) *\n      (∑ r ∈ Finset.range 12, ∑ i ∈ Finset.Icc 1 10, A a r i)\n    let m : ℤ := 1000000000\n    let l : ℤ := 306852819\n    let u : ℤ := 306852820\n    let R : ℤ := m^2 * J₀ + max (l * m * J₁) (u * m * J₁) +\n      max (l^2 * J₂) (u^2 * J₂)\n    valid ∧ 10000000 * R < 690171 * 144 * W * m^2",
+    "statement_sha256": "c5777b1509758f86181c8965b03c2c478365c90e582342a0308a40d7cab91fa1",
+    "plain_statement": {
+      "zh": "【难度：困难】模十二的整数势表可行性。取 W=10¹⁰、B=10¹¹，证明存在整数表 C,A,T,U,V，满足 U 非负、势 V 的绝对值不超过 B，以及五段、十二余类、每类 2048 个二进制模式的全部局部不等式。将 C、零移位 A、其余 A 各自按前缀权重 12/a 求和得 J₀,J₁,J₂。令 l=306852819/10⁹，u=306852820/10⁹。要求 J₀+max{J₁l,J₁u}+max{J₂l²,J₂u²}<144W·690171/10⁷。",
+      "en": "[Difficulty: hard] Feasible integer phase tables. At W=10¹⁰, B=10¹¹ find integer C,A,T,U,V with U≥0, |V|≤B satisfying all 5·12·2048 edge inequalities. Sum C, zero-lag A and positive-lag A separately with weights 12/a to get J₀,J₁,J₂. Put l=306852819/10⁹ and u=306852820/10⁹. Require J₀+max{J₁l,J₁u}+max{J₂l²,J₂u²}<144W·690171/10⁷."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引三连文稿仅供背景。以 W 为单位解稀疏线性规划，势限为 10，最小化题中两项分别取最大值的预算。可将 T 限为模式中包含当前位、次数至少三的无平方单项式之和。将解乘 10¹⁰ 取整后，用整数重算每段 b 和余类 r 的最小边值 λ(b,r)。从 C(b,r) 减去本段 λ 与前段 λ 的差，首段以前取零，再核完整预算。一组验算值为 (J₀,J₁,J₂)=(87038191228,−544190044584,1904579401656)。允许不同整数解，须逐边证明。",
+      "en": "Formulated by lXiaoSel1. The note gives background. In units of W minimize the budget by sparse linear programming with potential cap 10. One can restrict T to squarefree monomials containing bit zero of degree at least three. Scale by 10¹⁰ and round. Recompute the minimum edge λ in each block and phase. Subtract λ minus its previous block value from C there, starting at zero. Recheck the budget. One tested triple is (87038191228,−544190044584,1904579401656). Any verified solution works."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A03",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-integer-phase-table-feasibility"
+  },
+  "P07": {
+    "id": "L-erdos-smooth-triples-weighted-prefix-contraction",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesWeightedPrefixContraction",
+    "statement": "by\n  classical\n  exact\n    let s : ℝ := 1 - Real.log 2\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    let Q := fun X : ℝ =>\n      (((Finset.Icc 2 (⌊X⌋₊ - 1)).filter fun m : ℕ =>\n        S X (m-1) ∧ S X m ∧ S X (m+1)).card : ℝ) / X\n    let J : Finset ℕ := {1, 2, 3, 4, 6}\n    let D : Finset ℕ := {2, 3}\n    ∀ (W : ℤ) (U : ℕ → ℕ → ℤ), 0 < W → (∀ a ∈ J, ∀ d ∈ D, 0 ≤ U a d) →\n    let H : ℤ := ∑ a ∈ J, ∑ d ∈ D, U a d\n    (∀ (q : ℝ → ℝ) (z L X₀ : ℝ), 0 < X₀ → 0 ≤ L →\n      (∀ X : ℝ, X₀ ≤ X → q X ≤ z + L) →\n      (∀ X : ℝ, 18 * X₀ ≤ X →\n        ((W : ℝ) + (H : ℝ)) * q X ≤ (W : ℝ) * z +\n          (∑ a ∈ J, ∑ d ∈ D, (U a d : ℝ) * q (X / ((a * d : ℕ) : ℝ)))) →\n      ∀ n : ℕ, ∀ X : ℝ, 18^n * X₀ ≤ X →\n        q X ≤ z + ((H : ℝ) / ((W : ℝ) + (H : ℝ)))^n * L) ∧\n    (∀ (B : ℤ) (C : ℕ → ℕ → ℤ) (A : ℕ → ℕ → ℕ → ℤ), 0 ≤ B →\n      (∀ a : ℕ, 0 < a →\n        let Y := fun X : ℝ => X / (a : ℝ)\n        (∀ r h : ℕ, r < 12 → h ≤ 10 →\n          Filter.Tendsto (fun X : ℝ =>\n            ((∑ n ∈ Finset.Icc 1 ⌊Y X⌋₊,\n              if n % 12 = r then x X n * x X (n - h) else 0 : ℤ) : ℝ) / X)\n            Filter.atTop (nhds ((if h = 0 then s else s^2) / (12 * (a : ℝ))))) ∧\n        Filter.Tendsto (fun X : ℝ =>\n          ((∑ n ∈ Finset.Icc 1 ⌊Y X⌋₊,\n            x X n * x X (n - 1) * x X (n - 2) : ℤ) : ℝ) / Y X - Q (Y X))\n          Filter.atTop (nhds 0)) →\n      (∀ᶠ X : ℝ in Filter.atTop,\n        let y := x X\n        let I : ℕ → Finset ℕ := fun a => Finset.Icc 1 ⌊X / (a : ℝ)⌋₊\n        let trip : ℕ → ℤ := fun a =>\n          ∑ n ∈ I a, y n * y (n - 1) * y (n - 2)\n        let main : ℤ := ∑ a ∈ J, ∑ n ∈ I a,\n          (C a (n % 12) + (∑ i ∈ Finset.range 11, A a (n % 12) i * y n * y (n - i)))\n        (W + (∑ a ∈ J, ∑ d ∈ D, U a d)) * trip 1 ≤\n          10 * B + main + (∑ a ∈ J, ∑ d ∈ D, U a d * ((a * d : ℕ) : ℤ) * trip (a * d))) →\n      let J₀ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) * (∑ r ∈ Finset.range 12, C a r)\n      let J₁ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) * (∑ r ∈ Finset.range 12, A a r 0)\n      let J₂ : ℤ := ∑ a ∈ J, ((12 / a : ℕ) : ℤ) *\n        (∑ r ∈ Finset.range 12, ∑ i ∈ Finset.Icc 1 10, A a r i)\n      ∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℝ in Filter.atTop,\n        Q X ≤ ((J₀ : ℝ) + (J₁ : ℝ) * s + (J₂ : ℝ) * s^2) / (144 * (W : ℝ)) + ε)",
+    "statement_sha256": "05f5203af0bda33793a0b8b7c3923b70b052f96a6011dc6dbda662fc9bb08500",
+    "plain_statement": {
+      "zh": "【难度：困难】多尺度三连递推的定量闭合。取 J={1,2,3,4,6}、D={2,3}、整数 W>0 和 J×D 上的非负整数权 U，H=ΣU。若 X≥X₀>0 时 q(X)≤z+L，L≥0，X≥18X₀ 时 (W+H)q(X)≤Wz+ΣU(a,d)q(X/(ad))，证明 X≥18ⁿX₀ 时 q(X)≤z+(H/(W+H))ⁿL。再取 Q(X) 为正整数中所有素因子平方≤X 的三连在 1 到 X 内的个数除以 X，令 s=1−log 2。假设题列各固定前缀的余类矩极限、三连阈值替换和有限递推，证明 Q 的上极限至多为 (J₀+J₁s+J₂s²)/(144W)，三个系数按 12/a 汇总。",
+      "en": "[Difficulty: hard] Weighted contraction. With W>0, U≥0, H=ΣU, assume q≤z+L from X₀>0 and (W+H)q(X)≤Wz+ΣU(a,d)q(X/(ad)) from 18X₀, L≥0. Prove q≤z+(H/(W+H))ⁿL from 18ⁿX₀. Under the displayed prefix limits, cutoff replacement and recurrence, bound the limsup of the smooth triple proportion Q by (J₀+J₁s+J₂s²)/(144W), s=1−log 2, with coefficients weighted by 12/a."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引文稿说明三连比例的定义。先用 ad≤18 对迭代次数归纳，H=0 时第一次迭代即消去初始误差。再把有限递推除以 X。每个前缀的每个余类占 1/(12a)，零移位贡献 s，正移位贡献 s²。右侧 ad 倍的三连和除以 X，恰可用 Q(X/(ad)) 加趋零误差替换。有限个误差合并后，取 z 比目标上界大 ε/2，取 L 足以覆盖 Q≤1，再迭代到剩余误差≤ε/2。无需预设 Q 本身有极限。",
+      "en": "Formulated by lXiaoSel1. The note defines the triple statistic. Induct on n using ad≤18, including H=0. Divide the finite inequality by X. Each residue has mass 1/(12a), with moment s at lag zero and s² otherwise. Each weighted dilated triple becomes Q(X/(ad)) up to vanishing error. Absorb the finitely many errors by raising z above the target by ε/2. Start from Q≤1 and iterate until the remaining error is at most ε/2. No triple limit is assumed."
+    },
+    "role": "conditional",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A04",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-weighted-prefix-contraction"
+  },
+  "P08": {
+    "id": "L-erdos-smooth-triples-residue-pairs-strict-triple-bound",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesResiduePairsStrictTripleBound",
+    "statement": "by\n  classical\n  exact\n    let s : ℝ := 1 - Real.log 2\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    let Q := fun X : ℝ =>\n      (((Finset.Icc 2 (⌊X⌋₊ - 1)).filter fun m : ℕ =>\n        S X (m-1) ∧ S X m ∧ S X (m+1)).card : ℝ) / X\n    (∀ W J₀ J₁ J₂ : ℤ, 0 < W →\n      let m : ℤ := 1000000000\n      let l : ℤ := 306852819\n      let u : ℤ := 306852820\n      let R : ℤ := m^2 * J₀ + max (l * m * J₁) (u * m * J₁) +\n        max (l^2 * J₂) (u^2 * J₂)\n      10000000 * R < 690171 * 144 * W * m^2 →\n        ((J₀ : ℝ) + (J₁ : ℝ) * s + (J₂ : ℝ) * s^2) / (144 * (W : ℝ)) < 690171 / 10000000) ∧\n    ((∀ r h : ℕ, r < 12 → h ≤ 10 →\n      Filter.Tendsto (fun X : ℝ =>\n        ((∑ n ∈ Finset.Icc 1 ⌊X⌋₊,\n          if n % 12 = r then x X n * x X (n + h) else 0 : ℤ) : ℝ) / X)\n        Filter.atTop (nhds ((if h = 0 then s else s^2) / 12))) →\n      ∀ᶠ X : ℝ in Filter.atTop, Q X < 690171 / 10000000)",
+    "statement_sha256": "1a6899d72e7624dcef65f05b58e0dc26a593b4dabc81f93da0cf11a388046a04",
+    "plain_statement": {
+      "zh": "【难度：困难】模十二二点律下的三连严格上界。令 s=1−log 2。先证明对整数 W>0、J₀,J₁,J₂，题中把两个带符号项分别取端点最大值的预算条件推出 (J₀+J₁s+J₂s²)/(144W)<690171/10⁷。令 x_X(n) 指示 n>0 且每个素因子平方≤X。假设对每个 0≤r<12、0≤h≤10，1≤n≤X 且 n≡r 模 12 上 x_X(n)x_X(n+h) 的和除以 X 在 h=0 时趋于 s/12，否则趋于 s²/12。证明对所有充分大的实数 X，1 至 X 内连续三个标签均为一的起点数除以 X 严格小于 690171/10⁷。",
+      "en": "[Difficulty: hard] Strict triple bound. For s=1−log 2 show the endpoint budget implies (J₀+J₁s+J₂s²)/(144W)<690171/10⁷. Let x_X(n) indicate n>0 with prime factors squared ≤X. Assume Σx_X(n)x_X(n+h)/X on 1≤n≤X in each residue mod 12 tends to s/12 at h=0 and s²/12 for h=1,…,10. Prove that for all large real X the count of all-one triples within [1,X] divided by X is <690171/10⁷."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引文稿提供实数截止背景。本题假设余类极限，目标是普通三连比例的严格上界。用 Σₖ1/(k2ᵏ) 的前四十项和尾界 1/(41·2⁴⁰) 证明 306852819/10⁹<s<306852820/10⁹。两个带符号项须分别控制。构造满足局部整数约束的五段势表，用伸缩不变性化成有限递推，再由余类前缀极限与三连阈值替换闭合。取剩余预算的一半作误差即可得到严格不等式。无需假定三连密度存在，结论也未达到 3/50。",
+      "en": "Formulated by lXiaoSel1. The note gives the real cutoff. The residue laws are hypotheses. Bound log 2 by forty terms of Σ1/(k2ᵏ) and a tail of at most 1/(41·2⁴⁰). Bound the signed terms separately. Construct a feasible five-block integer table, use dilation invariance to obtain a recurrence and apply the prefix limits and triple cutoff replacement. Use half the budget margin as error. This gives neither the stronger bound 3/50 nor existence of the triple density."
+    },
+    "role": "conditional",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-residue-prefix-and-triple-transfer",
+      "L-erdos-smooth-triples-dilated-pattern-prefix-cancellation",
+      "L-erdos-smooth-triples-five-block-pattern-soundness",
+      "L-erdos-smooth-triples-integer-phase-table-feasibility",
+      "L-erdos-smooth-triples-weighted-prefix-contraction"
+    ],
+    "tool": "A04",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-residue-pairs-strict-triple-bound"
+  },
+  "G01": {
+    "id": "L-goldbach-granville-uniform-reciprocal-phase-window-bound",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleUniformReciprocalPhaseWindowBound",
+    "statement": "by\n  classical\n  exact ∀ (a b i j H : ℕ) (Y Q K : ℝ) (f : ℕ → ℂ),\n    a ≤ b → i < j → j ≤ H → 0 < Y → Y ≤ (a : ℝ) → 0 ≤ K →\n    let I := Finset.Icc a b\n    (∀ n ∈ I, ‖f n‖ ≤ 1) →\n    let e : ℝ → ℂ := fun x => Complex.exp (((2 * Real.pi * x : ℝ) : ℂ) * Complex.I)\n    let P : ℕ → ℝ := fun n => Q / ((j : ℝ) - (i : ℝ)) *\n      Real.log (((n + j : ℕ) : ℝ) / ((n + i : ℕ) : ℝ))\n    (∀ t ∈ I, ‖∑ n ∈ Finset.Icc a t, f n * e (P n)‖ ≤ K) →\n    ‖∑ n ∈ I, f n * e (Q / (n : ℝ))‖ ≤\n      (1 + 2 * Real.pi * |Q| * (H : ℝ) / Y ^ 2) * K +\n      2 * Real.pi * (I.card : ℝ) * |Q| * (H : ℝ) ^ 2 / Y ^ 3",
+    "statement_sha256": "0c983ce42927b64f78b42b6a5bed2f8a2d32f0552d35fcf9d4a69b26e87ddd91",
+    "plain_statement": {
+      "zh": "【难度：困难】倒数相位的定量有限转移。取自然数 a≤b、i<j≤H，实数 0<Y≤a、任意实数 Q 与 K≥0。令 I 为整数区间 [a,b]，f 在 I 上模至多一，e(x)=exp(2πix)。若在 I 的每个前缀上，乘相位 e(Q log((n+j)/(n+i))/(j−i)) 的 f 和模至多 K，则乘 e(Q/n) 的整段和模至多 (1+2π|Q|H/Y²)K+2π|I||Q|H²/Y³。",
+      "en": "[Difficulty: hard] Quantitative reciprocal phase transfer. For natural numbers a≤b and 0≤i<j≤H, take 0<Y≤a, Q real and K≥0. Let f be 1-bounded on I=[a,b] and e(x)=exp(2πix). If each prefix sum with phase e(Q log((n+j)/(n+i))/(j−i)) has norm ≤K, then the full sum with phase e(Q/n) has norm at most (1+2π|Q|H/Y²)K+2π|I||Q|H²/Y³."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引预印本的倒数相位方法使用固定频率的极限，本题给移动频率可消费的有限界。将对数差写成倒数的区间平均，用 1/(n+u) 的精确二阶余项控制逐项误差。补偿相位是常数乘 1/n²，在整个正整数区间单调。用复指数的 Lipschitz 界和离散分部求和，把相位总变差乘以前缀和界。两类损失分别计入，取 Q 为原频率乘 N² 时不再为每个频带单独选阈值。所有前缀在同一段上计数，首项和末项也含在预算中。",
+      "en": "Formulated by lXiaoSel1. The preprint uses a fixed-frequency reciprocal phase limit. For the finite bound, express the log difference as an average of reciprocals and bound the exact second-order remainder. The correction varies monotonically as a multiple of 1/n². Use the Lipschitz bound for the phase exponential and discrete summation by parts so the variation multiplies the same prefix budget."
+    },
+    "role": "lemma",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L125-L139",
+    "depends_on": [],
+    "tool": "A14",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-uniform-reciprocal-phase-window-bound"
+  },
+  "G02": {
+    "id": "L-goldbach-granville-fejer-strip-variance-budget",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleFejerStripVarianceBudget",
+    "statement": "by\n  classical\n  exact ∀ (I : Finset ℕ) (u a : ℕ → ℝ) (M : ℕ) (B : ℝ),\n    0 < M → 0 ≤ B → (∀ n ∈ I, 0 ≤ a n) →\n    let ρ : ℝ → ℝ := fun x => min (Int.fract x) (1 - Int.fract x)\n    let e : ℝ → ℂ := fun x => Complex.exp (((2 * Real.pi * x : ℝ) : ℂ) * Complex.I)\n    (∀ k : ℕ, 1 ≤ k → k < M →\n      ‖∑ n ∈ I, ((a n : ℝ) : ℂ) * e ((k : ℝ) * u n)‖ ≤ B) →\n    (∑ n ∈ I.filter (fun n => ρ (u n) ≤ 1 / (2 * (M : ℝ))), a n) ≤\n      (Real.pi ^ 2 / (4 * (M : ℝ))) * (∑ n ∈ I, a n) +\n      (Real.pi ^ 2 / 4) * (1 - 1 / (M : ℝ)) * B",
+    "statement_sha256": "bf685df995d528254b6cb1b6d90275f01db76172ac9c78c5b294b2c18a604220",
+    "plain_statement": {
+      "zh": "【难度：困难】闭薄弧的有限加权控制。给有限指标集、实相位 uₙ、非负实权 aₙ、正整数 M 和 B≥0。对每个 1≤k<M，设 Fourier 和 Σaₙ exp(2πikuₙ) 的模至多 B。证明满足 uₙ 到最近整数的距离不超过 1/(2M) 的全部权和，至多为 π²/(4M) 乘总权和，再加 (π²/4)(1−1/M)B。包含薄弧的两个端点和 M=1。",
+      "en": "[Difficulty: hard] Finite weighted thin-strip bound. Give a finite index set, real phases uₙ, nonnegative weights aₙ, an integer M≥1 and B≥0. Suppose each Fourier sum Σaₙ exp(2πikuₙ) for 1≤k<M has norm at most B. The weight of indices whose phases are at distance ≤1/(2M) from an integer is at most π²/(4M) times the total weight plus (π²/4)(1−1/M)B. Include the endpoints and M=1."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引预印本用固定帐篷控制方差，本题改用随条带宽度选择的有限频率核。将有限指数和的模平方展开，按频率差统计成对项。各重数非负，零频为总核权除以 M；其余重数与共轭频率配对后，整笔误差只付一次总系数。薄弧上用正弦凹性与有限几何和，整数相位及闭边界都单独保留。这给出可直接套到平方误差权的有限界，允许频率上限随原参数增长。频率截断 M 是题面输入，可实时对应薄弧宽度。将两个闭端点都纳入估计，有利于后续商区间恰好遇到格点时直接计数。",
+      "en": "Formulated by lXiaoSel1. The preprint uses a fixed tent, while this bound builds a finite Fejér majorant at the strip resolution. Expand the squared norm and count pairs by their frequency difference. Nonnegative coefficients have a fixed total, so conjugate frequencies cost the nonzero coefficient sum rather than the mode count. The sine quotient and sine concavity control the closed strip, including integer phases."
+    },
+    "role": "lemma",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L141-L160",
+    "depends_on": [],
+    "tool": "A14",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-fejer-strip-variance-budget"
+  },
+  "G03": {
+    "id": "L-goldbach-granville-finite-moving-window-thin-pair-selection",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleFiniteMovingWindowThinPairSelection",
+    "statement": "by\n  classical\n  exact ∀ (N c d : ℝ) (H : ℕ) (f : ℕ → Bool),\n    3 ≤ N → 0 < c → c ≤ 1 → 0 < d → 5 ≤ H →\n    let Y : ℝ := 2 * (H : ℝ) * N / c\n    let S := (Finset.Icc ⌈c * N / (3 * (H : ℝ))⌉₊\n      ⌊c * N / (2 * (H : ℝ))⌋₊).filter (fun m : ℕ => f m = true)\n    let ρ : ℝ → ℝ := fun x => min (Int.fract x) (1 - Int.fract x)\n    let R := (Finset.Icc ⌈Y⌉₊ ⌊2 * Y⌋₊).filter (fun n : ℕ =>\n      ρ (N ^ 2 / (n : ℝ)) ≤ c ^ 2 / (2 * (H : ℝ)))\n    let A : ℕ → ℝ := fun n =>\n      (∑ i ∈ Finset.Icc 1 H, if f (n+i) = true then (1 : ℝ) else 0) / (H : ℝ)\n    let E : ℝ := ∑ n ∈ R, (A n - d) ^ 2\n    ∃ P : Finset (ℕ × ℕ),\n      Set.InjOn Prod.fst (P : Set (ℕ × ℕ)) ∧\n      Set.InjOn Prod.snd (P : Set (ℕ × ℕ)) ∧\n      (∀ z ∈ P, z.1 ∈ S ∧ z.2 ∈ R ∧ f z.2 = true ∧\n        N ^ 2 < (z.1 : ℝ) * (z.2 : ℝ) ∧\n        (z.1 : ℝ) * (z.2 : ℝ) ≤ N ^ 2 + c * N) ∧\n      (S.card : ℝ) - E / ((H : ℝ) * d ^ 2) ≤ (P.card : ℝ)",
+    "statement_sha256": "537accaf81554d1c9c3a76e22b5874c4368c1f6e7afd5b2541e8903ed325b08c",
+    "plain_statement": {
+      "zh": "【难度：困难】移动乘积窗的薄集配对。取实数 N≥3、0<c≤1、d>0，整数 H≥5 和零一标签。小坐标 S 是闭窗 [cN/(3H),cN/(2H)] 的有标签整数。设 Y=2HN/c，R 是 [Y,2Y] 内 N²/n 至整数距离不超过 c²/(2H) 的整数。令 E 为 R 上长度 H 的后继标签均值对 d 的离差平方和。证明可选至少 |S|−E/(Hd²) 对有标签坐标，两投影都单射，第二坐标在 R，乘积严格大于 N² 且至多 N²+cN。",
+      "en": "[Difficulty: hard] Take real N≥3, 0<c≤1, d>0, integer H≥5 and a binary label f. Let S be labelled integers in [cN/(3H),cN/(2H)]. Set Y=2HN/c and R={n∈[Y,2Y]∩ℕ : dist(N²/n,ℤ)≤c²/(2H)}. With A(n) the mean of the next H labels, set E=Σ over R of (A−d)². Find ≥|S|−E/(Hd²) pairs with first in S and labelled second in R, each projection injective and product in (N²,N²+cN]."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引计数附稿的商区间配对取固定比例。本题只用有限集合，允许窗口系数任取，并把第二坐标保留于精确的闭倒数条带。对无好搭档的小坐标，选从左端上取整开始的 H 个整数起点，后继第 1 至第 H 个标签都为零。不同小坐标的商区间不交，坏块对薄集的能量各贡献 Hd²。余下小坐标各选一个好搭档，商区间的分离保证第二投影也单射。左开右闭区间与整数起点的舍入一起检验。起点本身允许碰到商区间左端，所选搭档始终严格越过该端点。",
+      "en": "Formulated by lXiaoSel1. The counting supplement motivates the quotient intervals. For a first coordinate without a partner, start H blocks at the ceiling of the left quotient endpoint. All forward labels vanish. Disjoint quotient intervals let each failure consume Hd² from the energy on the closed reciprocal strip. Choose a partner for each remaining first coordinate, and use the same disjointness for injectivity of the second coordinate."
+    },
+    "role": "lemma",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/counting.tex#L38-L45",
+    "depends_on": [
+      "L-goldbach-granville-quotient-interval-separation"
+    ],
+    "tool": "A15",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-finite-moving-window-thin-pair-selection"
+  },
+  "G04": {
+    "id": "L-goldbach-granville-thin-set-prime-divisibility-deviation",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleThinSetPrimeDivisibilityDeviation",
+    "statement": "by\n  classical\n  exact ∀ (S P : Finset ℕ) (B e₁ T : ℝ) (err : ℕ → ℝ),\n    0 ≤ B → 0 ≤ e₁ → 0 < T → (∀ p ∈ P, Nat.Prime p) →\n    let C : ℕ → ℝ := fun r => ((S.filter (fun n => r ∣ n)).card : ℝ)\n    let Z : ℕ → ℝ := fun n => ((P.filter (fun p => p ∣ n)).card : ℝ)\n    let a : ℝ := ∑ p ∈ P, 1 / (p : ℝ)\n    |C 1 - B| ≤ e₁ →\n    (∀ p ∈ P, |C p - B / (p : ℝ)| ≤ err p) →\n    (∀ p ∈ P, ∀ q ∈ P, p < q → |C (p*q) - B / ((p*q : ℕ) : ℝ)| ≤ err (p*q)) →\n    ((S.filter (fun n => T ≤ |Z n - a|)).card : ℝ) * T ^ 2 ≤\n      B * a + a ^ 2 * e₁ + |1 - 2*a| * (∑ p ∈ P, err p) +\n      2 * (∑ p ∈ P, ∑ q ∈ P.filter (fun q => p < q), err (p*q))",
+    "statement_sha256": "92ae52e03fe0aff11702252d57cde9279e51b2c0b0681a78c2d2cc05d057c60e",
+    "plain_statement": {
+      "zh": "【难度：中等】薄集整除矩及例外预算。给有限自然数样本及有限素数集，Z 计每个样本元素被其中多少个素数整除，a 为素数倒数和。以 C(r) 记样本中 r 的倍数数目。取 B≥0，设 C(1)、C(p)、C(pq) 与 B、B/p、B/(pq) 的差有给定的逐项误差。对任意 T>0，证明偏差 |Z−a|≥T 的样本数乘 T² 至多为 Ba、a² 乘总量误差、|1−2a| 乘素数误差和、两倍不同素数对误差和相加。每个不同素数对仅取 p<q。",
+      "en": "[Difficulty: medium] Let C(r) count multiples of r in a finite sample, Z count divisors from a finite prime set, and a be the reciprocal sum of those primes. Given errors e₁ and e(r) bounding the absolute differences of C(1), C(p), C(pq) from B, B/p, B/(pq), prove that the count with |Z−a|≥T times T² is at most Ba+a²e₁+|1−2a|Σe(p)+2Σ over p<q of e(pq). Take B≥0 and T>0."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引附稿对整体整数区间使用素因子正常阶，缩窗配对却只落在一个薄集。这里把分布假设直接放在样本内。展开二阶中心矩，对角保留一个素数整除项，非对角以互素性合成不同素数的乘积，从而显式保留总样本误差的 a² 系数和单素数误差的带符号系数。再用有限计数的 Chebyshev 界得到可移除的坐标数预算。此界适用于任意实际给出的整除误差，无需假定样本内整除事件独立。总体中心 B 是任意非负模型计数，模型与真实样本大小的误差同样需要入账。",
+      "en": "Formulated by lXiaoSel1. The supplement motivates normal order, but the moving-window pairs live on a thin set. Expand the squared deviation on that actual sample. Diagonal indicator terms stay single while distinct primes give a product divisibility test. Keep the coefficient of the sample-size error and the signed coefficient of each single-prime error, then apply finite Chebyshev. No independence of divisibility in the sample is assumed."
+    },
+    "role": "lemma",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/counting.tex#L46-L57",
+    "depends_on": [],
+    "tool": "A16",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-thin-set-prime-divisibility-deviation"
+  },
+  "G05": {
+    "id": "L-goldbach-granville-reciprocal-strip-multiple-discrepancy",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleReciprocalStripMultipleDiscrepancy",
+    "statement": "by\n  classical\n  exact ∀ (N Y w C : ℝ) (r R : ℕ),\n    0 < N → 0 < Y → 0 ≤ w → w ≤ 1 → 0 ≤ C → 0 < r → 0 < R →\n    let J := Finset.Icc ⌈Y / (r : ℝ)⌉₊ ⌊2 * Y / (r : ℝ)⌋₊\n    let ρ : ℝ → ℝ := fun x => min (Int.fract x) (1 - Int.fract x)\n    let e : ℝ → ℂ := fun x => Complex.exp (((2 * Real.pi * x : ℝ) : ℂ) * Complex.I)\n    let B : ℕ → ℂ := fun k => ∑ j ∈ J, e ((k : ℝ) * N ^ 2 / ((r : ℝ) * (j : ℝ)))\n    let h : ℝ := ((J.filter (fun j => ρ (N ^ 2 / ((r : ℝ) * (j : ℝ))) ≤ w/2)).card : ℝ)\n    |h - w * (J.card : ℝ)| ≤ C * ((J.card : ℝ) / ((R : ℝ) + 1) +\n      ∑ k ∈ Finset.Icc 1 R, ‖B k‖ / (k : ℝ)) →\n    (∀ k ∈ Finset.Icc 1 R, ‖B k‖ ≤ C *\n      (Real.sqrt (k : ℝ) * N / Real.sqrt Y +\n        Y * Real.sqrt Y / (Real.sqrt (k : ℝ) * N * (r : ℝ)))) →\n    |h - w * Y / (r : ℝ)| ≤ (1+C) * (1 + Y / ((r : ℝ)*((R : ℝ)+1))) +\n      C^2 * (2*N*Real.sqrt (R : ℝ) / Real.sqrt Y + 3*Y*Real.sqrt Y / (N*(r : ℝ)))",
+    "statement_sha256": "f5d815283ea77d0bcebc9a6585eb723eeba8a18904dc821d195b34df05487899",
+    "plain_statement": {
+      "zh": "【难度：中等】倒数薄集的倍数误差。给 N,Y>0、0≤w≤1、C≥0、正整数 r,R。令 J 为 [Y/r,2Y/r] 内整数，h 数其中 N²/(rj) 至整数距离至多 w/2 者。记 Bₖ=Σⱼ exp(2πikN²/(rj))，假设 |h−w|J||≤C(|J|/(R+1)+Σₖ‖Bₖ‖/k)，且对 1≤k≤R 有 ‖Bₖ‖ ≤C(√k N/√Y+Y√Y/(√k Nr))。证明 |h−wY/r|≤(1+C)(1+Y/(r(R+1)))+C²(2N√R/√Y+3Y√Y/(Nr))。",
+      "en": "[Difficulty: medium] Take N,Y>0, integers r,R≥1, 0≤w≤1 and C≥0. On J=[Y/r,2Y/r]∩ℕ let h count j with dist(N²/(rj),ℤ)≤w/2, and Sₖ=Σⱼ exp(2πikN²/(rj)). Assume |h−w·card(J)|≤C(card(J)/(R+1)+Σ‖Sₖ‖/k) and ‖Sₖ‖≤C(√kN/√Y+Y√Y/(√kNr)) for 1≤k≤R. Prove |h−wY/r|≤(1+C)(1+Y/(r(R+1)))+C²(2N√R/√Y+3Y√Y/(Nr))."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引预印本提供倒数相位的研究背景。这里把闭弧差异不等式和二阶指数和界都列为明确的有限输入。将样本表示为同一整除类 rj 后，对两项频率误差分别求和，用一重平方根和至多 2√R、另一重和至多 3。元素计数与实区间长度的误差至多一，主项替换仍保有显式界。所得结论能直接传给薄集上的素数及其乘积整除矩，不能省掉闭弧差异假设。两个前提须用同一非负常数，同时允许闭弧退化为单点与整圆。实际分析可以先放大常数再调用本题。",
+      "en": "Formulated by lXiaoSel1. The source provides background on reciprocal phases. Take the closed-arc discrepancy bound and the second-derivative exponential sum estimate as explicit finite premises. Sum the two contributions separately with the bounds 2√R for the negative half power and 3 for the negative three-halves power. The integer interval cardinality differs from its real length by at most one. Feed the resulting uniform error to the thin-set divisibility moments."
+    },
+    "role": "lemma",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L102-L115",
+    "depends_on": [],
+    "tool": "A16",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-reciprocal-strip-multiple-discrepancy"
+  },
+  "G07": {
+    "id": "L-goldbach-granville-uniform-high-twist-smooth-pair-prefix-decay",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleUniformHighTwistSmoothPairPrefixDecay",
+    "statement": "by\n  classical\n  exact ∃ A ζ : ℝ, 2 ≤ A ∧ 0 < ζ ∧\n    ∀ (θ : ℝ) (h : ℕ), 0 < θ → θ < 1 → 0 < h →\n      ∃ C N₀ : ℝ, 0 < C ∧ 2 ≤ N₀ ∧\n        ∀ (N Y T : ℝ) (u v : Bool), N₀ ≤ N → N ≤ Y →\n          Y ≤ N * (Real.log N) ^ (1 / A) →\n          N ^ (11 / 10 : ℝ) ≤ |T| → |T| ≤ N ^ (3 : ℕ) →\n            let s : Bool → ℕ → ℂ := fun b n =>\n              if b then\n                if n ∈ Nat.smoothNumbers (⌊N ^ θ⌋₊ + 1) then 1 else 0\n              else 1\n            ‖∑ n ∈ Finset.Icc 1 ⌊Y⌋₊,\n              s u n * s v (n + h) *\n                Complex.exp (((T * Real.log (((n+h : ℕ) : ℝ) / (n : ℝ)) : ℝ) : ℂ) * Complex.I)‖\n              ≤ C * Y / ((Real.log N) ^ (1 / A)) ^ ζ",
+    "statement_sha256": "2d617f4f2638576d34eb596415f1d3b7871c4ef86c4b37f5ea2b8b7e35172857",
+    "plain_statement": {
+      "zh": "【难度：研究级】待核高频二点研究目标。问是否有统一 A≥2、ζ>0，使每个固定 0<θ<1 与正整数 h 各有 C>0、N₀≥2。置 L=(log N)^(1/A)、f=1_{P⁺≤N^θ}。对所有实 N≥N₀、N≤Y≤NL、N^1.1≤|T|≤N³，并各自任选 f₋,f₊ 为 f 或 1，问从 n=1 到 ⌊Y⌋ 的 Σ f₋(n)f₊(n+h) exp(iT log((n+h)/n)) 的模是否 ≤CY L^(−ζ)。",
+      "en": "[Difficulty: research-level] Research target. Do absolute A≥2 and ζ>0 exist such that, for fixed 0<θ<1 and integer h>0, some C>0,N₀≥2 give the bound CY/L^ζ on |Σ f₋(n)f₊(n+h) exp(iT log((n+h)/n))|, summed over 1≤n≤Y? Here N≥N₀, L=(log N)^(1/A), N≤Y≤NL, N^1.1≤|T|≤N³, and each f± independently equals 1 or the indicator of N^θ-smooth integers."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。公开预印本附录控制固定频率和依序取极限的移动函数。本题跟踪尺度同时增长的扭曲前缀。纸面路线先验证完全乘性和小素数乘因子相消，将高频短段从 Dirichlet 级数距离与均匀指数和得到，再以约数图矩界转回全部前缀。必须核对增长的尺度、全部实数 T、两端掩码独立省略，以及取短段辅助区间时原来的 N^θ 阈值冻结。此输入供缩窗主问题直接调用，独立于最终平滑数计数。给出统一正节省和前缀界即可交验。",
+      "en": "Formulated by lXiaoSel1. The cited appendix has fixed frequency and ordered scale limits. Here every permitted prefix and twist height share one threshold and power saving. A paper route uses exact cancellation on small prime factors, high-frequency short sums, then a divisor-graph moment estimate. Check the growing auxiliary scale, both independently optional masks, and the frozen smooth cutoff on every auxiliary interval. This input is independent of the final counting argument."
+    },
+    "role": "target",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/granville.tex#L168-L191",
+    "depends_on": [],
+    "tool": "A17",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-uniform-high-twist-smooth-pair-prefix-decay"
+  },
+  "G06": {
+    "id": "L-goldbach-granville-uniform-logarithmically-shortened-smooth-interval-count",
+    "desk": "goldbach",
+    "route_id": "granville-smooth-intervals",
+    "module": "Conjectures.Goldbach.GranvilleUniformLogarithmicallyShortenedSmoothIntervalCount",
+    "statement": "by\n  classical\n  exact ∃ δ : ℝ, 0 < δ ∧\n    ∀ (α ε : ℝ), 0 < α → 0 < ε →\n      ∃ b x₀ : ℝ, 0 < b ∧ 2 ≤ x₀ ∧\n        ∀ (x c : ℝ), x₀ ≤ x → (Real.log x) ^ (-δ) ≤ c → c ≤ 1 →\n          b * c * Real.sqrt x / (Real.log x) ^ (Real.log 2 + ε) ≤\n            (((Finset.Icc (⌊x⌋₊ + 1) (⌊x + c * Real.sqrt x⌋₊)).filter\n              (fun n : ℕ => n ∈ Nat.smoothNumbers (⌊x ^ α⌋₊ + 1))).card : ℝ)",
+    "statement_sha256": "6c7545c9f77de23de60eefe46ee2445297d64e5a76621089245fe6a81587647b",
+    "plain_statement": {
+      "zh": "【难度：研究级】待核研究目标。是否存在统一实数 δ>0，使对任意固定 α,ε>0，都有 b>0、x₀≥2，对每个实数 x≥x₀ 及同时满足 (log x)^(−δ)≤c≤1 的每个实数 c，半开区间 (x,x+c√x] 中所有素因子 ≤x^α 的正整数个数至少为 b c√x/(log x)^(log 2+ε)？b、x₀ 可以依赖 α、ε 与所选 δ，均与 x、c 无关。",
+      "en": "[Difficulty: research-level] Research target. Is there an absolute δ>0 such that for every fixed α,ε>0 there are b>0 and x₀≥2 with at least bc√x/(log x)^(log 2+ε) positive integers whose prime factors are all ≤x^α in (x,x+c√x], for every real x≥x₀ and every real (log x)^(−δ)≤c≤1? The same b and x₀ must serve the entire moving c range."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。链接为固定窗口的公开基线。候选证明的对数缩窗依赖定量高扭曲前缀、零频短区间均方、窄条整除估计和原计数附稿的纤维方法。依次组合有限相位转移、闭窄条 Fourier 界和带能量损失的配对，再以倒数整除差异、薄样本方差剔除大素因子重数异常坐标。最终保留严格左端和全部实数 x、c，使用 c⁻² 乘高频节省仍趋零的预算。现征求可核的全链，公开基线的固定 c 论证不能直接取得这个统一量词。",
+      "en": "Formulated by lXiaoSel1. The cited preprint supplies the fixed-window baseline. The proposed paper route combines a uniform twisted prefix estimate, the zero-mode short-interval variance, thin-strip divisibility and product fibers. Use the finite phase, strip and matching bounds first, then remove atypical coordinates via the thin-sample moments. The frequency loss times c⁻² must tend to zero uniformly. A fully checked chain remains the research goal."
+    },
+    "role": "target",
+    "source": "https://github.com/Goldbach-Proofs/granville-smooth-intervals/blob/2ddb40ee5b7756eb9108bd92e940d1b3c9c5531a/paper/counting.tex#L26-L35",
+    "depends_on": [
+      "L-goldbach-granville-uniform-reciprocal-phase-window-bound",
+      "L-goldbach-granville-fejer-strip-variance-budget",
+      "L-goldbach-granville-finite-moving-window-thin-pair-selection",
+      "L-goldbach-granville-thin-set-prime-divisibility-deviation",
+      "L-goldbach-granville-reciprocal-strip-multiple-discrepancy",
+      "L-goldbach-granville-uniform-high-twist-smooth-pair-prefix-decay",
+      "L-goldbach-granville-pruned-smooth-product-fibers",
+      "L-goldbach-granville-short-divisor-product-band",
+      "L-goldbach-granville-short-divisor-exceptional-tail"
+    ],
+    "tool": "A18",
+    "series": "earlier",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-goldbach-granville-uniform-logarithmically-shortened-smooth-interval-count"
+  },
+  "C301": {
+    "id": "L-erdos-smooth-triples-binary-row-off-diagonal-energy",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesBinaryRowOffDiagonalEnergy",
+    "statement": "by\n  classical\n  exact ∀ (I : Finset ℕ) (f g : ℕ → ℝ) (s : ℝ), I.Nonempty →\n    (∀ i ∈ I, (f i = 0 ∨ f i = 1) ∧ (g i = 0 ∨ g i = 1)) →\n    let H := (I.card : ℝ)\n    let a := (∑ i ∈ I, (f i - s)) / H\n    let b := (∑ i ∈ I, (g i - s)) / H\n    let c := (∑ i ∈ I, (f i - s) * (g i - s)) / H\n    let U := fun x : ℝ => if x = 0 then s else if x = 2 then 1 - s else 0\n    let K := fun i j : ℕ => f i * f j * U (g i + g j)\n    ((∑ i ∈ I, ∑ j ∈ I.erase i, K i j) + ∑ i ∈ I, K i i) / H ^ 2 =\n      s * (1 - s) * (s + a) ^ 2 + (c + s * b) ^ 2",
+    "statement_sha256": "c7f22cb83094ab2410aac9fd8b499046071c1c99bda671188e1a2ccc7218fb04",
+    "plain_statement": {
+      "zh": "【难度：中等】双端二值同行计数。取非空有限自然数集 I，大小 H，其上有两个零一函数 f、g。对任意实数 s，令 a、b、c 分别为 f−s、g−s 及其乘积在 I 上的平均。取 U(0)=s，U(2)=1−s，其他值为零。记 Kᵢⱼ=fᵢfⱼU(gᵢ+gⱼ)。对所有有序异点对的 K 求和，加回对角和，再除以 H²，证明结果等于 s(1−s)(s+a)²+(c+sb)²。",
+      "en": "[Difficulty: medium] Binary row identity. On a nonempty finite set I of natural numbers of size H let f and g be binary. For real s let a,b,c be the means of f−s, g−s and their product. Set U(0)=s, U(2)=1−s and U=0 otherwise. With Kᵢⱼ=fᵢfⱼU(gᵢ+gⱼ), show that the ordered off-diagonal sum of K plus the diagonal sum, divided by H², is s(1−s)(s+a)²+(c+sb)²."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出三连光滑数的中心化背景。此式用于按中心大素因子和附加小除数固定一行，再取这一行的左右光滑指示。把缺失的同点项补齐，逐项验证 U(x+y)=s(1−s)+(x−s)(y−s)。两部分各自分离为一个单和的平方，第二个单和除以 H 等于 c+sb。只有先把异点对按有序方式计数，补回对角才得到完整平方。控制单端均值后，这给出研究同行能量的非负计数方法。它保留两个端点在同一位置的相关，不要求独立。",
+      "en": "Formulated by lXiaoSel1. The source gives the centered triple problem. Use the two endpoint flags on a row of multiples. Restore the diagonal, check U(x+y)=s(1−s)+(x−s)(y−s) on bits, and separate both terms as squares of single sums. The second normalized sum is c+sb. Once marginal means are controlled, this translates a nonnegative ordered count into row energy without assuming independence."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-binary-row-off-diagonal-energy"
+  },
+  "C302": {
+    "id": "L-erdos-smooth-triples-slow-divisor-endpoint-energy",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesSlowDivisorEndpointEnergy",
+    "statement": "by\n  classical\n  exact\n    let s : ℝ := 1 - Real.log 2\n    let B := fun (X : ℝ) (n : ℕ) =>\n      let S := fun m : ℕ =>\n        if 0 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → ((p ^ 2 : ℕ) : ℝ) ≤ X then (1 : ℝ) else 0\n      (S (n - 1) - s) * (S (n + 1) - s)\n    let N := fun X : ℝ => ⌊X⌋₊ - 1\n    let P := fun X : ℝ => (Finset.Icc 2 (N X)).filter\n      (fun p : ℕ => p.Prime ∧ X < ((p ^ 2 : ℕ) : ℝ))\n    let R := fun X : ℝ => Real.log (Real.log X)\n    let E := fun X : ℝ =>\n      (∑ p ∈ P X, ∑ d ∈ Finset.Icc 1 (min ⌊Real.log X⌋₊ (N X / p)),\n        let H := N X / (p * d)\n        (∑ q ∈ Finset.Icc 1 H, B X (p * d * q)) ^ 2 / (H : ℝ)) / X\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ X : ℝ in Filter.atTop,\n      E X ≤ C * (R X) ^ ((51 : ℝ) / 100)",
+    "statement_sha256": "f7fa652f5828d5ade53049d76e17ec1b99a41afb09e273084c5b4584e2619699",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。慢增长附加除数的双端能量。实数 X 趋于无穷，N=⌊X⌋−1，s=1−log 2。用 S(m) 指示正整数 m 的每个素因子平方都不超过 X，记 B(m)=(S(m−1)−s)(S(m+1)−s)。取全部素数 p>√X 和正整数 d≤log X，使 pd≤N，H=⌊N/(pd)⌋。证明对这些行求和的 X⁻¹Σₚ,𝑑(Σ₁≤q≤H B(pdq))²/H 为 O((log log X)^0.51)。",
+      "en": "[Difficulty: research-level] Open research target. Endpoint energy with slow divisors. As real X grows, set N=⌊X⌋−1, s=1−log 2. Let S flag positive integers whose prime factors have squares ≤X and B(m)=(S(m−1)−s)(S(m+1)−s). Sum over primes p>√X and positive d≤log X with pd≤N. For H=⌊N/(pd)⌋ prove X⁻¹Σₚ,𝑑(Σ₁≤q≤H B(pdq))²/H=O((log log X)^0.51)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出普通三连问题。此均方估计真值未知。去掉标记的行质量约为 (log 2)log log X。用非负两格计数展开，补回对角只花 O((1+log log X)/log X)，单端均值仍不足以决定两端的同行乘积。可尝试对不同短变量的四个仿射式同时筛选。达到此指数后，平方自由除数展开和调和测度估计可推出普通三连的预测密度。反驳须使用实际光滑标签。某些行的偏差大本身不违反总量界。",
+      "en": "Formulated by lXiaoSel1. The source gives the ordinary triple problem. This estimate is open. Row mass is asymptotic to (log 2)log log X. Try counting both matching endpoint cells with distinct short variables. The diagonal costs O((1+log log X)/log X). Marginals alone do not control joint fluctuations. A bound with this exponent would imply the predicted triple density via a divisor expansion and harmonic measure. A counterexample needs the actual flags."
+    },
+    "role": "target",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-slow-divisor-endpoint-energy"
+  },
+  "C303": {
+    "id": "L-erdos-smooth-triples-two-radius-binomial-tail",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesTwoRadiusBinomialTail",
+    "statement": "by\n  classical\n  exact ∀ (I : Finset ℕ) (b : ℕ → ℂ) (W A : ℝ), 0 ≤ W → 0 < A →\n    let J := I.filter (fun j : ℕ => W / 200 < (j : ℝ) ∧ (j : ℝ) < 2 * W / 125)\n    (∑ j ∈ I, ‖b j‖ * ((1 : ℝ) / 200) ^ j) ≤ A * Real.exp (W / 200) →\n    (∑ j ∈ I, ‖b j‖ * ((2 : ℝ) / 125) ^ j) ≤ A * Real.exp (2 * W / 125) →\n    (∑ j ∈ I \\ J, ‖b j‖ * ((1 : ℝ) / 100) ^ j) ≤ 2 * A * Real.exp (17 * W / 2000)",
+    "statement_sha256": "c6f82e1d823662afbe1722a55ceda4a9a7956d737ff00ac05878a3172734f2fe",
+    "plain_statement": {
+      "zh": "【难度：中等】二半径控制的薄层截断。设 I 为有限自然数集，bⱼ 为复系数，W≥0，A>0。若在两个半径 u=1/200、2/125 上都有 Σⱼ∈I |bⱼ|uʲ≤A exp(uW)，取 J 为 I 中满足 W/200<j<2W/125 的指标。证明在半径 1/100 上，舍去的全部系数满足 Σⱼ∈I∖J |bⱼ|(1/100)ʲ≤2A exp(17W/2000)。两处边界均计入舍去部分。",
+      "en": "[Difficulty: medium] Two-radius tail bound. Let I be a finite set of natural numbers with complex coefficients bⱼ, W≥0 and A>0. Suppose Σⱼ∈I |bⱼ|uʲ≤A exp(uW) for both u=1/200 and u=2/125. Write J={j∈I | W/200<j<2W/125}. Prove Σⱼ∈I∖J |bⱼ|(1/100)ʲ≤2A exp(17W/2000), including equality at either cutoff in the tail."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出中心大素数展开的背景。这里对余因子的不同小素因子数做二项式展开，两处半径的绝对和可由素数倒数和控制。下尾把权重比写成 2ʲ，上尾写成 (5/8)ʲ。用 log 2<7/10 及 log(8/5)>15/32 比较两个指数，两式均可从指数函数或对数的收敛级数取有理界。若 W 为零，两尾在零指标重合，仅须用不等式覆盖。保留下来的系数才需要在真实双端标记上获得抵消。",
+      "en": "Formulated by lXiaoSel1. The source gives the central prime expansion. A binomial expansion of small prime factors motivates the two radii. Compare the lower tail by 2ʲ and the upper by (5/8)ʲ. Rational bounds log 2<7/10 and log(8/5)>15/32 suffice. A union bound allows overlap at W=0. Cancellation of the retained coefficients is a separate arithmetic question."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-two-radius-binomial-tail"
+  },
+  "C305": {
+    "id": "L-erdos-smooth-triples-thin-binomial-endpoint-arc",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesThinBinomialEndpointArc",
+    "statement": "by\n  classical\n  exact\n    let s : ℝ := 1 - Real.log 2\n    let B := fun (X : ℝ) (n : ℕ) =>\n      let S := fun m : ℕ =>\n        if 0 < m ∧ ∀ p : ℕ, p.Prime → p ∣ m → ((p ^ 2 : ℕ) : ℝ) ≤ X then (1 : ℝ) else 0\n      (S (n - 1) - s) * (S (n + 1) - s)\n    let N := fun X : ℝ => ⌊X⌋₊ - 1\n    let P := fun X : ℝ => (Finset.Icc 2 (N X)).filter\n      (fun p : ℕ => p.Prime ∧ X < ((p ^ 2 : ℕ) : ℝ))\n    let R := fun X : ℝ => Real.log (Real.log X)\n    let T := fun X : ℝ => R X / (20 * Real.log (R X))\n    let W := fun X : ℝ => Real.log (T X)\n    let ω := fun (X : ℝ) (q : ℕ) =>\n      (q.primeFactors.filter (fun l : ℕ => (l : ℝ) ≤ Real.exp (T X))).card\n    let b := fun (X : ℝ) (j : ℕ) =>\n      (∑ p ∈ P X, ∑ q ∈ Finset.Icc 1 (N X / p),\n        ((Nat.choose (ω X q) j : ℕ) : ℝ) * B X (p * q)) / X\n    let J := fun X : ℝ => (Finset.range (N X + 1)).filter\n      (fun j : ℕ => W X / 200 < (j : ℝ) ∧ (j : ℝ) < 2 * W X / 125)\n    let F := fun (X t : ℝ) => ∑ j ∈ J X, ((b X j : ℝ) : ℂ) *\n      (Complex.exp ((t : ℂ) * Complex.I) / 100) ^ j\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ X : ℝ in Filter.atTop,\n      2 * (∫ t in (-(1 : ℝ) / 4)..((1 : ℝ) / 4), ‖F X t‖) ≤ C * Real.exp (7 * W X / 800)",
+    "statement_sha256": "6a6477016f35bdbb16d5a45fcd084fb1c7fe89828f014e523530eb7841c6dda0",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。真实薄层的短弧均值。实数 X→∞，N=⌊X⌋−1，R=log log X，T=R/(20 log R)，W=log T。S 指示正整数的所有素因子平方≤X，s=1−log 2。对素数 p>√X 和正整数 q 满足 pq≤N，取 bⱼ=X⁻¹Σ (S(pq−1)−s)(S(pq+1)−s) C(ω(q),j)，ω 只计不超过 exp(T) 的不同素因子，C 为二项式系数。取 W/200<j<2W/125。证明 |Σⱼ bⱼ(eⁱᵗ/100)ʲ| 在 [−1/4,1/4] 的均值为 O(exp(7W/800))。",
+      "en": "[Difficulty: research-level] Open research target. Real X→∞, N=⌊X⌋−1, R=log log X, T=R/(20 log R), W=log T. S flags positive integers with all prime factors ≤√X, s=1−log 2. Over primes p>√X and positive q with pq≤N put bⱼ=X⁻¹Σ (S(pq−1)−s)(S(pq+1)−s) binom(ω(q),j), where ω counts distinct prime factors ≤exp(T). For W/200<j<2W/125 prove the mean of |Σⱼ bⱼ(eⁱᵗ/100)ʲ| over [−1/4,1/4] is O(exp(7W/800))."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出普通三连的中心化归约。这一短弧界真值未知。将二项式系数写为平方自由约数计数，每个保留的约数至多是 (log X)^0.0008。绝对质量量级为 exp(W/100)，目标需要保留同层正负号并节省指数。可试按约数分离短变量，不能把邻点换成独立样本。若成功，二半径截尾和短弧提取给出中心有号偏差 O(exp(−W/50000))，结合低阶矩可推出普通三连预测比例。只验证有号偏差趋零并不提供这里的弧均值。",
+      "en": "Formulated by lXiaoSel1. The cited note gives the centered reduction. This arc estimate is open. Expand each binomial as a count of squarefree divisors, all at most (log X)^0.0008 in the retained band. Absolute mass grows like exp(W/100). Seek cancellation inside each layer with the true neighbors. Tail bounds and short arc extraction would give central defect O(exp(−W/50000)), which together with lower moments yields the ordinary triple density."
+    },
+    "role": "target",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-thin-binomial-endpoint-arc"
+  },
+  "C306": {
+    "id": "L-erdos-smooth-triples-prime-power-weighted-prefix-mean",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPrimePowerWeightedPrefixMean",
+    "statement": "by\n  classical\n  exact ∀ (H : ℕ) (Z u K : ℝ), 1 ≤ H → 0 < u → u ≤ 3 → 0 ≤ K →\n    let Λ := fun n : ℕ => ∑ p ∈ n.primeFactors,\n      if ∃ k : ℕ, 0 < k ∧ p ^ k = n then Real.log (p : ℝ) else 0\n    let f := fun n : ℕ => u ^ (n.primeFactors.filter (fun p : ℕ => (p : ℝ) ≤ Z)).card\n    (∀ h : ℕ, h ≤ H → (∑ n ∈ Finset.Icc 1 h, Λ n) ≤ K * (h : ℝ)) →\n    Real.log (H : ℝ) * (∑ n ∈ Finset.Icc 1 H, f n) ≤\n      (3 * K + 1) * (H : ℝ) * ∑ n ∈ Finset.Icc 1 H, f n / (n : ℝ)",
+    "statement_sha256": "962e525ca5400e720233c6bb26829aac57e6db375df1c05c2f0ff312af93eb08",
+    "plain_statement": {
+      "zh": "【难度：困难】截断素因子权的前缀估计。取整数 H≥1，实数 Z、0<u≤3、K≥0。令 f(n)=u^ω，其中 ω 是正整数 n 的不超过 Z 的不同素因子数。素数幂 pᵏ 在 k≥1 时赋权 Λ(pᵏ)=log p，其他正整数赋零。若对每个整数 0≤h≤H 有 Σ₁≤n≤h Λ(n)≤Kh，证明 log H Σ₁≤n≤H f(n)≤(3K+1)H Σ₁≤n≤H f(n)/n。",
+      "en": "[Difficulty: hard] Prefix bound for a truncated prime weight. Take an integer H≥1 and real Z, 0<u≤3, K≥0. Put f(n)=u^ω where ω counts distinct prime factors of n up to Z, and Λ(pᵏ)=log p on prime powers k≥1, zero elsewhere. If Σ₁≤n≤h Λ(n)≤Kh for each integer 0≤h≤H, show log H Σ₁≤n≤H f(n)≤(3K+1)H Σ₁≤n≤H f(n)/n."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出中心大素因子的应用背景。对每项将 log H 分成 log n 和 log(H/n)，后者以 H/n 控制。将 log n 展成所有素数幂约数上的 Λ 和。固定余因子 m，乘上一枚素数幂只可能新增一个被计数的素因子，因此 f(mpᵏ)≤3f(m)，包括 u 小于一的情形。最后对不超过 H/m 的全部素数幂用前缀假设。这个估计与倒数和的欧拉乘积配合，为薄层判据的整圆界控制很短的余因子行。",
+      "en": "Formulated by lXiaoSel1. The note gives the central prime setting. Split log H into log n and log(H/n), bounding the latter by H/n. Expand log n as the sum of Λ over divisors. For fixed cofactor m, multiplying by a prime power adds at most one counted prime, so f(mpᵏ)≤3f(m) even for u<1. Apply the prefix hypothesis up to H/m. The reciprocal sum then admits an Euler product, including for the short rows in the circle estimate."
+    },
+    "role": "conditional",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-prime-power-weighted-prefix-mean"
+  },
+  "C401": {
+    "id": "L-erdos-smooth-triples-centered-divisibility-quadratic-budget",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesCenteredDivisibilityQuadraticBudget",
+    "statement": "by\n  classical\n  exact ∀ (H : ℕ) (I : Finset ℕ) (w : ℕ → ℝ),\n    (∀ p ∈ I, p.Prime) →\n    let μ := ∑ p ∈ I, w p / (p : ℝ)\n    let G := fun n : ℕ => ∑ p ∈ I, if p ∣ n then w p else 0\n    |(∑ n ∈ Finset.Icc 1 H, (G n - μ) ^ 2) -\n      (H : ℝ) * (∑ p ∈ I, (w p) ^ 2 * (1 / (p : ℝ) - 1 / (p : ℝ) ^ 2))| ≤\n      2 * (∑ p ∈ I, |w p|) ^ 2",
+    "statement_sha256": "ed4f57ca30262e2254096e213ba2b5eaf9d6de000e5db7bcc360fac655ffca1e",
+    "plain_statement": {
+      "zh": "【难度：困难】素数整除权的二次误差。设 H 是自然数，I 是素数组成的有限集，wₚ 为任意实数，可有正负。令 μ=Σₚ∈I wₚ/p，G(n) 为 I 中所有整除 n 的素数的权重和，各素数只计一次。证明 Σ₁≤n≤H (G(n)−μ)² 与 H Σₚ∈I wₚ²(1/p−1/p²) 之差的绝对值至多 2(Σₚ∈I |wₚ|)²。允许权重支撑含大于 H 的素数。",
+      "en": "[Difficulty: hard] Quadratic error for prime divisors. Let H be natural, I a finite set of primes and wₚ arbitrary real weights. Put μ=Σₚ∈I wₚ/p. Let G(n) sum the weights in I dividing n, each counted once. Prove the absolute difference between Σ₁≤n≤H (G(n)−μ)² and H Σₚ∈I wₚ²(1/p−1/p²) is at most 2(Σₚ∈I |wₚ|)². Primes above H are allowed."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出中心素因子问题。此处允许有号的素数权，用于扣除较小素因子对中心平方对数矩的贡献。将每个整除指示减 1/p 后展开成有序双和。两素数相异时公倍数的步长为两者乘积，相同则仅为该素数。计数的三个取整误差之和按绝对值至多 1+1/p+1/q≤2。对角留下主方差项。中心值 μ 按素数倒数定义，不能直接换成样本均值。保留这个有限余项，才能统一处理随长度增长的素数集。权重不必非负。",
+      "en": "Formulated by lXiaoSel1. The note motivates central prime weights. Expand ordered pairs of indicators centered at 1/p. Their least common multiple is pq for distinct primes and p on the diagonal. Floors cost at most 1+1/p+1/q≤2 per pair. Sum absolute weights only on this error. The diagonal gives the variance term. The specified center need not equal the sample mean, and the bound permits growing prime sets."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-centered-divisibility-quadratic-budget"
+  },
+  "C403": {
+    "id": "L-erdos-smooth-triples-large-center-squared-log-test",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesLargeCenterSquaredLogTest",
+    "statement": "by\n  classical\n  exact\n    let N := fun X : ℝ => ⌊X⌋₊ - 1\n    let u := fun (X : ℝ) (p : ℕ) => Real.log (p : ℝ) / Real.log X\n    let Z := fun (X : ℝ) (n : ℕ) =>\n      (∑ p ∈ n.primeFactors, (n.factorization p : ℝ) * (u X p) ^ 2) - 1 / 2\n    let G := fun (X : ℝ) (n : ℕ) =>\n      ∑ p ∈ n.primeFactors, if X < ((p ^ 3 : ℕ) : ℝ) then u X p * (u X p - 2 / 9) else 0\n    let A := fun X : ℝ =>\n      (∑ n ∈ Finset.Icc 2 (N X), Z X (n - 1) * G X n * Z X (n + 1)) / X\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℝ in Filter.atTop, |A X| ≤ 1 / 4400 + ε",
+    "statement_sha256": "bbbd82a67a9d1c1e515a5fd5b98344f933322f4e249fe4b065f99eb665d80fb1",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。大素数中心的平方对数检验。实数 X 趋于无穷，令 uₚ=log p/log X，Z(m)=Σₚ∣ₘ vₚ(m)uₚ²−1/2，vₚ 是素因子重数。G(n) 只对 n 的不同素因子中满足 p³>X 的项求 uₚ(uₚ−2/9) 之和。证明 |X⁻¹Σ₂≤n≤⌊X⌋₋₁ Z(n−1)G(n)Z(n+1)| 的上极限至多 1/4400。两个外端保留全部素因子及其重数。",
+      "en": "[Difficulty: research-level] Open research target. Large prime center test. For real X→∞ put uₚ=log p/log X, Z(m)=Σₚ∣ₘ vₚ(m)uₚ²−1/2 with multiplicity vₚ. Let G(n) sum uₚ(uₚ−2/9) over distinct prime divisors of n with p³>X. Show the limsup of |X⁻¹Σ Z(n−1)G(n)Z(n+1)| over 2≤n≤⌊X⌋−1 is at most 1/4400. Both outer terms use every prime with multiplicity."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出普通三连问题。此定量检验真值未知。中心仅剩至多两个不同素因子，可按 n=pq 改写，q 无素性限制。用 2/9 扣去对数线性项，低素数中心的方差主项降到 1/2916。配合两端二点矩，舍去项的绝对代价上极限至多 1/1296。达到本题上界可将完整三处平方对数中心积的绝对上极限压至千分之一以下。仍不能推出该积趋零或三连光滑数精确比例。试从保留真实两端的有号素数和入手。",
+      "en": "Formulated by lXiaoSel1. The source gives the triple problem. This test is open. At most two central primes survive. Write n=pq with unrestricted q. Subtracting the linear log term with coefficient 2/9 leaves low-prime variance 1/2916. With the pair moments, the truncation costs at most 1/1296 in the limit. Success would push the full centered mixed moment below 0.001 in absolute limsup. It would not yet prove vanishing or the triple density."
+    },
+    "role": "target",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-large-center-squared-log-test"
+  },
+  "C404": {
+    "id": "L-erdos-smooth-triples-squared-log-centered-triple-moment",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesSquaredLogCenteredTripleMoment",
+    "statement": "by\n  classical\n  exact\n    let N := fun X : ℝ => ⌊X⌋₊ - 1\n    let u := fun (X : ℝ) (p : ℕ) => Real.log (p : ℝ) / Real.log X\n    let Z := fun (X : ℝ) (n : ℕ) =>\n      (∑ p ∈ n.primeFactors, (n.factorization p : ℝ) * (u X p) ^ 2) - 1 / 2\n    Filter.Tendsto (fun X : ℝ =>\n      (∑ n ∈ Finset.Icc 2 (N X), Z X (n - 1) * Z X n * Z X (n + 1)) / X)\n      Filter.atTop (nhds 0)",
+    "statement_sha256": "4c71b7def5c543bd89417bd6d2d30103e5133dfa7ea1bc118bc106f51ce5e886",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。三处平方对数中心矩。对每个实数 X>1，把每个素数 p 的权记为 uₚ=log p/log X。对正整数 m 令 Z(m)=Σₚ∣ₘ vₚ(m)uₚ²−1/2，vₚ(m) 表示 p 在 m 的素因子分解中的重数。证明当实数 X 趋于无穷时，X⁻¹Σ₂≤n≤⌊X⌋₋₁ Z(n−1)Z(n)Z(n+1) 趋于零。三个位置都使用相同的 X 计算对数权，按普通整数求和。",
+      "en": "[Difficulty: research-level] Open research target. Centered triple moment of squared prime logs. For real X>1 put uₚ=log p/log X for every prime p and Z(m)=Σₚ∣ₘ vₚ(m)uₚ²−1/2 for positive m, with vₚ(m) the multiplicity of p. Show that X⁻¹Σ Z(n−1)Z(n)Z(n+1) over 2≤n≤⌊X⌋−1 tends to zero as real X grows. All three positions use the same X and ordinary counting."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出三连光滑数背景。此矩消失仍属开放目标。一处的均值趋零，二阶矩趋于 1/24，二点独立与柯西不等式只能直接给出 24^(−3/2) 的常数界。可先展开成三枚素数的整除条件，模数乘积小于区间长度的部分有直接计数，剩余大模数仍需抵消。若本题成立，则正实完全乘性权在三处使用不同参数时，首个候选混合系数消失。更高阶项仍未处理，不能据此推断原三连精确比例。两点输入仍保持原始间距。",
+      "en": "Formulated by lXiaoSel1. The cited note gives the triple background. Vanishing is open. A single centered variance tends to 1/24, and pair moments give an absolute limsup bound of 24^(−3/2). Expand the three divisibility conditions and separate products of primes below the interval length from larger moduli. A proof removes the first candidate coefficient for positive completely multiplicative weights. Higher orders would remain."
+    },
+    "role": "target",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-squared-log-centered-triple-moment"
+  },
+  "C405": {
+    "id": "L-erdos-smooth-triples-sparse-triple-power-uniqueness",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesSparseTriplePowerUniqueness",
+    "statement": "by\n  classical\n  exact ∀ (a : ℕ × ℕ × ℕ → ℂ) (r : ℝ), 0 < r → r < 1 →\n    let w := fun k : ℕ × ℕ × ℕ =>\n      (k.1 : ℝ) + (k.2.1 : ℝ) * Real.sqrt 2 + (k.2.2 : ℝ) * Real.sqrt 3\n    let t := fun i : ℕ => (1 : ℝ) / ((i : ℝ) + 4)\n    Summable (fun k => ‖a k‖ * r ^ (w k)) →\n    (∀ D : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ i : ℕ in Filter.atTop,\n      ‖∑' k, a k * (((t i) ^ (w k) : ℝ) : ℂ)‖ ≤ C * (t i) ^ D) →\n    ∀ k, a k = 0",
+    "statement_sha256": "3ebbc3a933ea34faf67403409cd31d0425c507a56d53255ebd9ad0b08052bd86",
+    "plain_statement": {
+      "zh": "【难度：困难】三指数幂级数的唯一性。取自然数三元组 k=(a,b,c)，令 wₖ=a+b√2+c√3，tᵢ=1/(i+4)，i 为自然数。设复系数 Aₖ 在某个 0<r<1 满足 Σₖ|Aₖ|r^wₖ 收敛。若每个自然数 D 都有常数 C>0，使所有足够大的 i 都满足 |Σₖ Aₖ tᵢ^wₖ|≤C tᵢ^D，证明每个 Aₖ 为零。两个级数均遍历所有非负整数三元组。",
+      "en": "[Difficulty: hard] Uniqueness for three powers. For k=(a,b,c)∈ℕ³ set wₖ=a+b√2+c√3 and for i∈ℕ put tᵢ=1/(i+4). Assume complex coefficients Aₖ satisfy Σₖ|Aₖ|r^wₖ<∞ at some 0<r<1. For each natural D suppose |Σₖ Aₖ tᵢ^wₖ|≤C tᵢ^D for a positive C and all sufficiently large i, depending on D. Show that every coefficient vanishes."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供三连光滑数背景。这条唯一性用于将三个分开的复参数压到一串正实参数。先证 1、√2、√3 在有理数上独立，故不同三元组的指数不碰撞。每个有界范围内只有有限个指数，若存在非零系数，可以在其中选取最小指数。除以对应幂后，利用固定半径上的绝对收敛支配其余项，极限恰为这一非零系数。另一方面选取严格超过它的整数阶就迫使极限为零。绝对收敛只需在一处，有限多个较大的参数无需使用。",
+      "en": "Formulated by lXiaoSel1. The source supplies the triple setting. Rational independence of 1, √2 and √3 prevents collisions. Bounded intervals contain finitely many exponents, so a nonzero series has a least nonzero exponent. Divide by its power and dominate the remaining terms using absolute convergence at r. The limit is that coefficient, while a larger integer order forces zero. Only the eventual tail of the parameter sequence matters."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-sparse-triple-power-uniqueness"
+  },
+  "C406": {
+    "id": "L-erdos-smooth-triples-positive-multiplicative-triple-flatness",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPositiveMultiplicativeTripleFlatness",
+    "statement": "by\n  classical\n  exact\n    let H := fun (X t : ℝ) (m : ℕ) => ∏ p ∈ m.primeFactors,\n      ((1 - t * (Real.log (p : ℝ) / Real.log X)) ^ (2 - t)) ^ (m.factorization p)\n    let t := fun i : ℕ => (1 : ℝ) / ((i : ℝ) + 4)\n    let I := fun X : ℝ => Finset.Icc 2 (⌊X⌋₊ - 1)\n    let E := fun (X : ℝ) (f : ℕ → ℝ) => (∑ n ∈ I X, f n) / ((I X).card : ℝ)\n    let h := fun (X y : ℝ) (k n : ℕ) =>\n      H X y (n - 1 + k) - E X (fun m => H X y (m - 1 + k))\n    let F := fun (X y : ℝ) => E X (fun n =>\n      h X y 0 n * h X (y ^ Real.sqrt 2) 1 n * h X (y ^ Real.sqrt 3) 2 n)\n    ∀ D : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ᶠ i : ℕ in Filter.atTop,\n      ∀ᶠ X : ℝ in Filter.atTop, |F X (t i)| ≤ C * (t i) ^ D",
+    "statement_sha256": "7547e92b908d190ef24839258e72692b9eedeb843c85f1f9fcd6e9e80888bebd",
+    "plain_statement": {
+      "zh": "【难度：研究级】开放研究目标。正实乘性权的三处全阶检验。实数 X>3，对素数 p≤X 置 Hᵧ(p)=(1−y log p/log X)^(2−y)，按完全乘性延拓到 m≤X。在整数 2≤n≤⌊X⌋−1 上取均匀平均。对 tᵢ=1/(i+4)，给 n−1、n、n+1 依次使用参数 tᵢ、tᵢ^√2、tᵢ^√3。每个权减去自身平均，再取三者乘积的平均 F。证明对任意自然数 D，存在 C>0，使每个充分大的 i 都有 |F|≤C tᵢ^D 对充分大的 X 成立。X 的门槛可以依赖 i。",
+      "en": "[Difficulty: research-level] Open research target. Positive multiplicative weights. For real X>3 extend Hᵧ(p)=(1−y log p/log X)^(2−y) completely multiplicatively up to X. Average uniformly over 2≤n≤⌊X⌋−1. For tᵢ=1/(i+4) use tᵢ,tᵢ^√2,tᵢ^√3 at n−1,n,n+1. Center each weight by its own mean. For every natural D show the mean product has modulus ≤C tᵢ^D for some C>0, all large i and all sufficiently large X depending on i."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文说明三连光滑数的中心化问题。此全阶界真值未知。直接展开只能到 2(1+√2+√3) 次，下一步须消去三处平方对数矩。可尝试控制随参数变化的乘性权与粗部的相关。若每一整数阶都成立，在割平面上抽取全纯极限，利用三指数幂级数唯一性，逐变量延拓到 2 的上下两侧。用辐角恢复真实素数阈值，再结合低阶矩即可推出三连预测密度。单一有限阶的节省不够，不能提前让复参数随 X 逼近边界。",
+      "en": "Formulated by lXiaoSel1. The source gives the centered problem. This all-orders estimate is open. Expansion reaches order 2(1+√2+√3), leaving a mixed squared-log moment. Try exploiting the multiplicative weights. All orders would force analytic subsequential limits to vanish by uniqueness of the three powers. Continuation and boundary arguments near 2 then recover the prime cutoff, giving the predicted triple density with lower moments. A single finite order does not suffice."
+    },
+    "role": "target",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-positive-multiplicative-triple-flatness"
+  },
+  "C407": {
+    "id": "L-erdos-smooth-triples-prime-cutoff-argument-approximation",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPrimeCutoffArgumentApproximation",
+    "statement": "by\n  classical\n  exact ∀ (I : Finset ℕ) (u : ℕ → ℝ) (ε : ℝ), 0 < ε →\n    (∀ j ∈ I, 0 ≤ u j ∧ Real.sqrt ε < |u j - 1 / 2|) →\n    (∑ j ∈ I, u j) ≤ 1 →\n    let z := (2 : ℂ) + (ε : ℂ) * Complex.I\n    |(∑ j ∈ I, Complex.arg (1 - z * (u j : ℂ))) +\n      Real.pi * ((I.filter (fun j => 1 / 2 < u j)).card : ℝ)| ≤ Real.sqrt ε / 2",
+    "statement_sha256": "87e95728d5b4287c28de635a54a918b32576306e60b0638e6cea3f92a1351fea",
+    "plain_statement": {
+      "zh": "【难度：困难】素因子阈值的辐角逼近。设 I 为有限自然数集，ε>0，实权 uⱼ≥0 满足 Σⱼ∈I uⱼ≤1，且每个 |uⱼ−1/2| 都严格大于 √ε。取复数 z=2+iε，把所有 1−zuⱼ 的主辐角相加，再加上 π 乘以 I 中 uⱼ>1/2 的下标个数。证明所得实数的绝对值至多 √ε/2。主辐角取在 (−π,π]，各项分别取角后再相加。",
+      "en": "[Difficulty: hard] Prime cutoff by arguments. For a finite I⊂ℕ, ε>0 and real uⱼ≥0 suppose Σⱼ∈I uⱼ≤1 and |uⱼ−1/2|>√ε throughout I. Put z=2+iε. Show that the sum of the principal arguments of 1−zuⱼ plus π times the number of indices with uⱼ>1/2 has absolute value ≤√ε/2. Arguments are taken separately in (−π,π]."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文的光滑标签使用闭平方根阈值。把每个素因子按重数列出，u 取其对数除以 log X。固定 ε 后，阈值带外每个项的偏角至多 arctan(εu/|1−2u|)，再以 √ε 乘 u 的一半控制。左半平面的点从下侧逼近负实轴，因此要加上 π。对非负 u 求和只付一次总质量。例外带的整数密度还须由素数倒数和另计。本估计用于从正实权的复延拓中恢复实际的素因子截点，不能移动闭端点。",
+      "en": "Formulated by lXiaoSel1. The cited cutoff includes equality. List normalized prime logs with multiplicity. Outside the band each angular error is at most arctan(εu/|1−2u|), hence at most √ε times u/2. Points in the left half-plane approach the negative real axis from below, giving the plus π correction. Sum using total mass at most one. Prime reciprocal sums handle the omitted band separately when reading the cutoff from analytic continuation."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-prime-cutoff-argument-approximation"
+  },
+  "C304": {
+    "id": "L-erdos-smooth-triples-short-arc-polynomial-extraction",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesShortArcPolynomialExtraction",
+    "statement": "by\n  classical\n  exact ∀ (I : Finset ℕ) (b : ℕ → ℂ) (W A : ℝ), 0 ≤ W → 0 < A →\n    let J := I.filter (fun j : ℕ => W / 200 < (j : ℝ) ∧ (j : ℝ) < 2 * W / 125)\n    (∑ j ∈ I, ‖b j‖ * ((1 : ℝ) / 200) ^ j) ≤ A * Real.exp (W / 200) →\n    (∑ j ∈ I, ‖b j‖ * ((2 : ℝ) / 125) ^ j) ≤ A * Real.exp (2 * W / 125) →\n    let z := fun t : ℝ => Complex.exp ((t : ℂ) * Complex.I) / 100\n    let F := fun (K : Finset ℕ) (t : ℝ) => ∑ j ∈ K, b j * (z t) ^ j\n    (∀ t : ℝ, ‖F I t‖ ≤ A * Real.exp (W * (Real.cos t / 100 + 1 / 20000))) →\n    2 * (∫ t in (-(1 : ℝ) / 4)..((1 : ℝ) / 4), ‖F J t‖) ≤ A * Real.exp (7 * W / 800) →\n    ‖∑ j ∈ I, if j = 0 then b j else 0‖ ≤ 3 * A * Real.exp (-W / 50000)",
+    "statement_sha256": "7bceb9cbfb525b4c43a7f4f70e32813afbafb03e66767c79c49934d9b69a037c",
+    "plain_statement": {
+      "zh": "【难度：困难】短弧提取常数项。有限自然数集 I，复系数 bⱼ，W≥0，A>0。令 J={j∈I | W/200<j<2W/125}，Fₖ(t)=Σⱼ∈K bⱼ(eⁱᵗ/100)ʲ。设 u=1/200 和 2/125 时 Σⱼ∈I |bⱼ|uʲ≤A exp(uW)，对所有实 t 有 |Fᵢ(t)|≤A exp(W(cos t/100+1/20000))，且 |Fⱼ| 在 [−1/4,1/4] 上的均值≤A exp(7W/800)。证明完整多项式常数项的模≤3A exp(−W/50000)。",
+      "en": "[Difficulty: hard] Short arc extraction. For finite I⊂ℕ, complex bⱼ, W≥0, A>0, let J={j∈I | W/200<j<2W/125}, Fₖ(t)=Σⱼ∈K bⱼ(eⁱᵗ/100)ʲ. Assume Σⱼ∈I |bⱼ|uʲ≤A exp(uW) at u=1/200 and 2/125, |Fᵢ(t)|≤A exp(W(cos t/100+1/20000)) for all real t and the mean of |Fⱼ| on [−1/4,1/4] is ≤A exp(7W/800). Show that the constant coefficient has modulus ≤3A exp(−W/50000)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出提取中心偏差的动机。用二半径尾界将短弧均值补回完整多项式，常数放宽到 3A。若常数项非零，在整圆应用对数模的 Jensen 不等式。短弧内用对数凹性，余弧用题设全圆界。完整余弦的均值为零，短弧上余弦至少为 31/32，弧长占比为 1/(4π)，合并得到严格余量。圆上有限个零点的对数奇性可积。实数角度使用弧度。这条条件引理把数论问题集中在薄层的短弧均值。整圆信息仍是显式假设。",
+      "en": "Formulated by lXiaoSel1. The source motivates extracting a central defect. Restore the tails using the two radii. Apply the Jensen bound for the logarithmic mean on the circle, then concavity on the short arc and the given envelope elsewhere. The cosine averages to zero globally and is at least 31/32 on an arc of proportion 1/(4π). Circle zeros give integrable logarithms. A zero constant term is immediate."
+    },
+    "role": "conditional",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-two-radius-binomial-tail"
+    ],
+    "tool": "A10",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-short-arc-polynomial-extraction"
+  },
+  "C402": {
+    "id": "L-erdos-smooth-triples-prime-moment-truncation-transfer",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPrimeMomentTruncationTransfer",
+    "statement": "by\n  classical\n  exact ∀ (H : ℕ) (I : Finset ℕ) (u z : ℕ → ℝ) (c : ℝ),\n    (∀ p ∈ I, p.Prime) → 0 ≤ c → c ≤ 1 →\n    (∀ p : ℕ, p.Prime → 0 ≤ u p ∧ u p ≤ 1) →\n    (∀ n ∈ Finset.Icc 1 H, |z n| ≤ 1 ∧\n      (∑ p ∈ n.primeFactors, (n.factorization p : ℝ) * u p) ≤ 1) →\n    let w := fun p : ℕ => u p * (u p - c)\n    let μ := ∑ p ∈ I, w p / (p : ℝ)\n    let V := (H : ℝ) * (∑ p ∈ I, (w p) ^ 2 / (p : ℝ)) +\n      2 * (∑ p ∈ I, |w p|) ^ 2\n    let P := fun n : ℕ => ∑ p ∈ n.primeFactors, (n.factorization p : ℝ) * (u p) ^ 2\n    let G := fun n : ℕ => ∑ p ∈ n.primeFactors \\ I, w p\n    |∑ n ∈ Finset.Icc 1 H, z n * (P n - G n - c - μ)| ≤\n      Real.sqrt ((∑ n ∈ Finset.Icc 1 H, (z n) ^ 2) * V) +\n        ∑ n ∈ Finset.Icc 1 H, (1 - ∑ p ∈ n.primeFactors, u p)",
+    "statement_sha256": "1993c32ca6ede0120904d466114e4b3d3fa84bfc49941fc68f2904274a4df849",
+    "plain_statement": {
+      "zh": "【难度：困难】带重数的素因子矩截断。给定自然数 H、有限素数集 I 和 0≤uₚ,c≤1。对 1≤n≤H 设 |zₙ|≤1，Σₚ∣ₙ vₚ(n)uₚ≤1，vₚ 为重数。令 wₚ=uₚ(uₚ−c)，μ=Σₚ∈I wₚ/p，V=HΣₚ∈I wₚ²/p+2(Σᵢ|wₚ|)²，下标 I 表示在 I 内求和。记 Pₙ=Σₚ∣ₙ vₚ(n)uₚ²，Gₙ 对 I 外的不同素因子求 wₚ 和。证明 |Σₙ zₙ(Pₙ−Gₙ−c−μ)|≤√(VΣₙ zₙ²)+Σₙ(1−Σₚ∣ₙ uₚ)。末项不重复计数。",
+      "en": "[Difficulty: hard] Let I be a finite prime set and 0≤uₚ,c≤1. For 1≤n≤H assume |zₙ|≤1 and Σₚ∣ₙ vₚ(n)uₚ≤1 with multiplicity vₚ. Put wₚ=uₚ(uₚ−c), μ=Σₚ∈I wₚ/p, V=HΣₚ∈I wₚ²/p+2(Σᵢ|wₚ|)², summing over I. Set Pₙ=Σₚ∣ₙ vₚ(n)uₚ² and Gₙ=Σₚ∣ₙ,ₚ∉I wₚ. Show |Σₙ zₙ(Pₙ−Gₙ−c−μ)|≤√(VΣₙ zₙ²)+Σₙ(1−Σₚ∣ₙ uₚ), counting primes once unless marked by vₚ."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出三连光滑数背景。将平方权写成 wₚ+cuₚ。先只算每个素因子一次，I 内的中心化部分用整除权二次误差和柯西不等式。重数多出的平方和以及 c 乘以不同素因子总权的缺额都介于零与同一个缺额之间，故只付一次。应用时可取 uₚ 为截在一以内的归一化对数，I 为不超过 X 立方根的素数，c=2/9。只须另控两端平方乘积平均与剩余权重，便能检验中心素数较少的情形。边界按原集合处理。",
+      "en": "Formulated by lXiaoSel1. The note gives the triple setting. Split each square as wₚ+cuₚ. For the centered part on I apply the quadratic divisibility bound and Cauchy. Excess multiplicity and c times the deficit both lie between zero and that deficit, so pay once. In applications take capped normalized logs, primes up to the cube root as I, and c=2/9. The surviving center contains at most two different primes."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/9c4f1e249c4166af9ad739db46807ac317e93a2b/three-consecutive-smooth/exact-density/exact-square-root-triples-reduction.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-centered-divisibility-quadratic-budget"
+    ],
+    "tool": "A12",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-prime-moment-truncation-transfer"
+  },
+  "M01": {
+    "id": "L-erdos-smooth-triples-principal-smooth-short-mean-positive-part",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPrincipalSmoothShortMeanPositivePart",
+    "statement": "by\n  classical\n  exact ∃ C : ℝ, 0 < C ∧ ∀ᶠ X : ℝ in Filter.atTop,\n    ∀ Z H : ℝ, 0 < Z → |Real.log (Z/X)| ≤ (Real.log X) ^ (1/3 : ℝ) →\n    100 ≤ H → Real.log H ≤ (Real.log X) ^ (1/1000 : ℝ) →\n    ∀ q : ℕ, 0 < q → (q : ℝ) ≤ Real.log H →\n    let s : ℝ := 1 - Real.log 2\n    let f : ℕ → ℝ := fun n =>\n      if n ∈ Nat.smoothNumbers (⌊Real.sqrt X⌋₊ + 1) then 1 else 0\n    let a : ℕ → ℝ := fun n => if Nat.Coprime n q then f n - s else 0\n    (∫ t in Z..2*Z, |∑ n ∈ Finset.Ioc ⌊t⌋₊ ⌊t+H⌋₊, a n|) ≤\n      C * Z * H * (Real.log H) ^ (-4/5 : ℝ)",
+    "statement_sha256": "1c1356e342df0761b0cd48ef96dec27d20fb85f91acfd7e9c9837a33ea386501",
+    "plain_statement": {
+      "zh": "【难度：困难】主角色的平方根光滑短均值。证明存在绝对常数 C>0，对所有充分大的实数 X 同时处理 Z>0、|log(Z/X)|≤(log X)^(1/3)、H≥100、log H≤(log X)^(1/1000) 和正整数 q≤log H。对每个 t，在 (t,t+H] 内与 q 互素的整数上求 √X 光滑指示减去 1−log 2 的和。其绝对值在 [Z,2Z] 的积分至多 CZH(log H)^(−4/5)，光滑包括等号。",
+      "en": "[Difficulty: hard] Principal short means. For all large real X take Z>0 with |log(Z/X)|≤(log X)^(1/3), H≥100 with log H≤(log X)^(1/1000), and integers 1≤q≤log H. In (t,t+H] sum the indicator of prime factors ≤√X minus 1−log 2 over integers coprime to q. Bound the integral of its absolute value from Z to 2Z by CZH(log H)^(−4/5) for an absolute C>0."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引光滑数论文给出角色分段的背景。分别处理互素门及其与光滑指标的乘积。短均方定理的扭曲主项模长至多相应非负长均值，故短均值超出长均值的正部由近似误差控制。积分后由均值守恒补回负部。长区间按大素因子计数，再按互素余类求和。上端可能超过 X，须扣除同时含两个不同大素因子的重复贡献。这里不需要取未知扭曲参数为零。对数范围保证删去的少数端点及全部余类的累积误差仍在目标预算内。跨台证明可查 L-goldbach-mertens-1874-three-prime-theorems。",
+      "en": "Formulated by lXiaoSel1. The paper gives the character subdivision context. Apply short variance separately to the unit mask and to its product with the smooth indicator. Each approximant has modulus bounded by the nonnegative long mean. Control the positive excess, then recover the negative part by averaging. Count long means by large primes in coprime classes, retaining the overlap correction if the endpoint exceeds X. No vanishing twist is required. See L-goldbach-mertens-1874-three-prime-theorems on the other desk."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-eps-mrt-l2-short-variance"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-principal-smooth-short-mean-positive-part"
+  },
+  "M02": {
+    "id": "L-erdos-smooth-triples-nonprincipal-smooth-short-mean-prime-band",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesNonprincipalSmoothShortMeanPrimeBand",
+    "statement": "by\n  classical\n  exact ∃ C : ℝ, 0 < C ∧ ∀ᶠ X : ℝ in Filter.atTop,\n    ∀ Z H : ℝ, 0 < Z → |Real.log (Z/X)| ≤ (Real.log X) ^ (1/3 : ℝ) →\n    100 ≤ H → Real.log H ≤ (Real.log X) ^ (1/1000 : ℝ) →\n    ∀ q : ℕ, 0 < q → (q : ℝ) ≤ Real.log H →\n    ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 →\n    let s : ℝ := 1 - Real.log 2\n    let f : ℕ → ℝ := fun n =>\n      if n ∈ Nat.smoothNumbers (⌊Real.sqrt X⌋₊ + 1) then 1 else 0\n    let a : ℕ → ℂ := fun n => ((f n - s : ℝ) : ℂ) * χ (n : ZMod q)\n    (∫ t in Z..2*Z, ‖∑ n ∈ Finset.Ioc ⌊t⌋₊ ⌊t+H⌋₊, a n‖) ≤\n      C * Z * H * (Real.log H) ^ (-4/5 : ℝ)",
+    "statement_sha256": "4fed60db06d3128de83cf4facbd7f02fc8f3c152a325ddbf958c5f0870768061",
+    "plain_statement": {
+      "zh": "【难度：困难】非主特征的平方根光滑短均值。证明存在绝对 C>0，对所有充分大实数 X，若 Z>0、|log(Z/X)|≤(log X)^(1/3)、H≥100、log H≤(log X)^(1/1000)，则对任一正整数 q≤log H 的每个非主狄利克雷特征 χ，在 (t,t+H] 上用 χ 加权的 √X 光滑指示减去 1−log 2 的和，其模在 [Z,2Z] 的积分至多 CZH(log H)^(−4/5)。特征乘整个中心化标签，包括非本原情形。",
+      "en": "[Difficulty: hard] Nonprincipal short means. For all large real X take Z>0 with |log(Z/X)|≤(log X)^(1/3), H≥100 with log H≤(log X)^(1/1000), and integers 1≤q≤log H. For each nonprincipal character modulo q, weight the centered indicator of prime factors ≤√X by it, subtracting 1−log 2 before weighting. Integrate the norm of the sum on (t,t+H] over [Z,2Z]. Prove the bound CZH(log H)^(−4/5)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文给出角色处理的背景。分别对特征与其乘光滑指示应用短均方定理。将它给出的扭曲放进长和，再用 Halász 界。以 X² 为 Coleman 的尺度，非主特征允许全部所需高度。素数带上端改至 √X，付有界倒数质量即可，在 Halász 的每个检测扭曲下保住正比例的 log log X 距离。使用项目内的 Coleman 结论时沿用它的狄利克雷广义黎曼假设证明依赖。跨台证明可查 L-goldbach-mertens-1874-three-prime-theorems。",
+      "en": "Formulated by lXiaoSel1. The paper motivates the character estimates. Use short variance for the character alone and with the smooth indicator. Keep its twist in the long sums and apply the Halász bound. At scale X² the Coleman estimate allows all needed heights for nonprincipal characters. Truncating its band at √X costs bounded reciprocal mass. This route uses the project proof of Dirichlet GRH through Coleman. See L-goldbach-mertens-1874-three-prime-theorems on the other desk."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-eps-mrt-l2-short-variance",
+      "L-erdos-eps-mrt-halasz-bound",
+      "L-erdos-eps-coleman-vk-prime-sum"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-nonprincipal-smooth-short-mean-prime-band"
+  },
+  "M03": {
+    "id": "L-erdos-smooth-triples-short-minor-arcs-two-lengths",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesShortMinorArcsTwoLengths",
+    "statement": "by\n  classical\n  exact ∃ C : ℝ, 0 < C ∧ ∀ᶠ D : ℝ in Filter.atTop, ∀ X : ℝ, D ≤ X →\n    ∀ f : ℕ → ℂ, f 1 = 1 → (∀ n : ℕ, 0 < n → ‖f n‖ ≤ 1) →\n    (∀ a b : ℕ, 0 < a → 0 < b → Nat.Coprime a b → f (a * b) = f a * f b) →\n    ∀ α : ℝ, (∀ q : ℕ, 1 ≤ q → (q : ℝ) ≤ Real.sqrt (Real.log D) →\n      ∀ a : ℤ, (Real.log D)^5 / D < |α - (a : ℝ)/(q : ℝ)|) →\n    let e : ℝ → ℂ := fun t => Complex.exp (((2 * Real.pi * t : ℝ) : ℂ) * Complex.I)\n    (∫ t in (0 : ℝ)..X, ‖∑ n ∈ Finset.Ioc ⌊t⌋₊ ⌊t+D⌋₊,\n       f n * e (α * (n : ℝ))‖) ≤\n       C * X * D * (Real.log (Real.log D) / (Real.log D) ^ (1/10 : ℝ) +\n         1 / (Real.log X) ^ (1/700 : ℝ))",
+    "statement_sha256": "4fda70982e89ebe5ee69091a4584f52be0104f11f3de9222ba88865d2256ff0d",
+    "plain_statement": {
+      "zh": "【难度：困难】两个长度下的次弧估计。设 D 充分大、X≥D，f 为正整数上的复乘性函数，f(1)=1 且模至多 1。记 Λ=log D。若实频率 α 与每个分母至多 √Λ 的有理数相距严格超过 Λ⁵/D，证明在 (t,t+D] 上求 f(n)exp(2πiαn) 之和，其模在 [0,X] 的积分至多 CXD(log Λ/Λ^(1/10)+(log X)^(−1/700))。常数和起点均不依赖函数与频率。",
+      "en": "[Difficulty: hard] Two lengths on minor arcs. For all large real D, X≥D and one-bounded multiplicative f with f(1)=1 put Λ=log D. Assume α has distance greater than Λ⁵/D from each rational of denominator at most √Λ. For the sum of f(n)exp(2πiαn) over (t,t+D], bound the integral of its modulus on [0,X] by CXD(log Λ/Λ^(1/10)+(log X)^(−1/700)), with absolute C and threshold."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引光滑数论文给出需要的小分母范围。先在长度 D 调用现有 MRT 次弧界。若其频率条件不成立，取最简逼近，分母严格大于 √Λ 且至多 Λ⁵。它与任何分母不超过 √Λ 的有理数相距至少 Λ^(−11/2)。将长度 D 分成 exp(Λ^(1/10)) 的整段和一段余项。在较短长度重用次弧界，积分起点可并入 [0,2X]。此举避免对中心化标签直接使用乘性。短段数虽多，乘回各段长度后总成本仍只随 D 线性增长。",
+      "en": "Formulated by lXiaoSel1. The paper motivates the denominator cutoff. First use the MRT minor arc estimate at length D. If its frequency condition fails, a reduced approximant has denominator between √Λ and Λ⁵ and is separated from the smaller denominators by at least Λ^(−11/2). Split into lengths exp(Λ^(1/10)) and one remainder. Reuse the minor arc estimate on [0,2X] for shifted starts. Apply to multiplicative labels separately."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-eps-mrt-minor-arc"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-short-minor-arcs-two-lengths"
+  },
+  "M05": {
+    "id": "L-erdos-smooth-triples-progression-by-multiplicative-ratio-phases",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesProgressionByMultiplicativeRatioPhases",
+    "statement": "by\n  classical\n  exact let allowed : (ℕ → ℂ) → Prop := fun u =>\n      (∀ n : ℕ, 0 < n → ‖u n‖ = 1) ∧\n      (∀ a b : ℕ, 0 < a → 0 < b → u (a*b) = u a * u b) ∧\n      ∃ M : ℕ, 0 < M ∧ ∀ a b : ℕ, Nat.Coprime a 6 → Nat.Coprime b 6 →\n        a % M = b % M → u a = u b\n    ∀ h r : ℕ, 0 < h → r < 12 → ∀ ε : ℝ, 0 < ε →\n      ∃ (k : ℕ) (z : Fin k → ℂ) (u : Fin k → ℕ → ℂ),\n        (∀ i, allowed (u i)) ∧\n        ∀ᶠ X : ℝ in Filter.atTop,\n          (∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ‖(if n % 12 = r then (1 : ℂ) else 0) -\n            ∑ i, z i * u i n * star (u i (n+h))‖) ≤ ε * X",
+    "statement_sha256": "6362a716e3a4c32731ca3abc6bcc830a5490dfe6aeb0b266ee414f323b92b1e2",
+    "plain_statement": {
+      "zh": "【难度：困难】用两端乘性比值表示模十二余类。固定正步长 h、0≤r<12 和 ε>0。找有限个复系数 zᵢ 及在正整数上模一的完全乘性函数 uᵢ，各自在与 6 互素的整数上只依赖某个正模数的余类。要求对所有足够大的实数 X，将 n≡r 模 12 的指示与 Σ zᵢuᵢ(n)·conj(uᵢ(n+h)) 的差取模，在 1≤n≤X 上求和，结果不超过 εX。系数和函数均先于 X 固定。",
+      "en": "[Difficulty: hard] Residues via phase ratios. For integers h>0 and 0≤r<12 and any ε>0 choose finitely many complex coefficients and completely multiplicative phases uᵢ of modulus one on positive integers. Each depends only on a residue class on integers coprime to 6. For all large real X approximate the class indicator by Σ zᵢuᵢ(n) conjugate(uᵢ(n+h)) with total absolute error at most εX on 1≤n≤X."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文给出固定步长相关的背景。对 p=2,3 同时记录 p 进赋值模大整数 J，及去掉该素数幂后的单位部分模 p^(vₚ(h)+vₚ(12))。舍去任一端赋值达到 J/2 的少量整数。若两点的记录比相同，赋值差可无歧义还原。单位同余交叉相乘后出现 h(n−m)，从而 n≡m 模 12。把相应比值集合的指示在有限阿贝尔群上展开，保留全体非单位类。分解系数只依赖固定步长、余类与容忍误差，与截断点无关。",
+      "en": "Formulated by lXiaoSel1. The paper motivates shifted correlations. For p=2,3 record the valuation modulo a large J and the unit part modulo p^(vₚ(h)+vₚ(12)). Discard inputs with either valuation at least J/2. Equal ratios force equal valuation differences. Cross multiplication then gives a congruence on h(n−m) forcing n≡m modulo 12. Expand the indicator of the selected ratio set in finite abelian characters. Nonunit classes are included."
+    },
+    "role": "lemma",
+    "source": "https://raw.githubusercontent.com/openai/math/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf",
+    "depends_on": [],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-progression-by-multiplicative-ratio-phases"
+  },
+  "M07": {
+    "id": "L-erdos-smooth-triples-dilation-pair-decay-weak-short-window",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesDilationPairDecayWeakShortWindow",
+    "statement": "by\n  classical\n  exact ∃ (A : ℕ) (ζ : ℝ), 10000 ≤ A ∧ 0 < ζ ∧\n    ∀ h : ℕ, 0 < h → ∀ B : ℝ, 0 < B →\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℝ in Filter.atTop,\n    ∀ X : ℝ, Real.exp (L ^ A) ≤ X →\n    ∀ f g : ℕ → ℂ, (∀ n, ‖f n‖ ≤ 1) → (∀ n, ‖g n‖ ≤ 1) →\n    (∀ k : ℕ, 0 < k → (k : ℝ) ≤ Real.exp (102 * L) →\n      ∀ m n : ℕ, 0 < m → 0 < n → f (k*m) * g (k*n) = f m * g n) →\n    (∀ (Y : ℝ) (D : ℕ), X/2 ≤ Y → Y ≤ X * Real.exp (200*L) →\n      Real.exp (L ^ (199/200 : ℝ)) / 2 ≤ (D : ℝ) → (D : ℝ) ≤ Real.exp (2*L) →\n      ∀ α : ℝ, (∑ v ∈ Finset.Icc 1 ⌊Y⌋₊, ‖∑ m ∈ Finset.Icc 1 D,\n        f (v+m) * Complex.exp (((2*Real.pi*α*(m : ℝ) : ℝ) : ℂ)*Complex.I)‖) ≤\n        B * Y * (D : ℝ) * L ^ (-2/25 : ℝ)) →\n    ‖∑ n ∈ Finset.Icc 1 ⌊X⌋₊, f n * g (n+h)‖ ≤ C * X * L ^ (-ζ)",
+    "statement_sha256": "f8dca4703c0b4e40b04097b5e23c842c0a1c886872cc9dc8f0063ba1997436db",
+    "plain_statement": {
+      "zh": "【难度：困难】由较弱短和推出双端消去。求整数 A≥10000 和 ζ>0。给定正整数 h 和 B>0，对充分大的 L、X≥exp(Lᴬ) 以及模至多一的 f,g，若正整数两端同时乘 1≤k≤exp(102L) 保持乘积不变，且 X/2≤Y≤X exp(200L)、exp(L^.995)/2≤D≤exp(2L) 时，所有实频率的 f(v+m) 长 D 加性短和在 1≤v≤Y 上的绝对值和至多 BYD L^(−.08)，则 1≤n≤X 上 f(n)g(n+h) 的和的模至多 C(h,B)X L^(−ζ)。",
+      "en": "[Difficulty: hard] Find integer A≥10000 and ζ>0. For fixed integer h>0 and B>0 and large L let X≥exp(Lᴬ) and f,g be one-bounded. Assume common dilation of positive indices by k≤exp(102L) preserves their product. On X/2≤Y≤X exp(200L), exp(L^.995)/2≤D≤exp(2L), assume all additive length D sums of f(v+m) have total norm ≤BYD L^(−.08) over 1≤v≤Y. Bound the shifted product sum at gap h up to X by C(h,B)X L^(−ζ)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引用图估计为背景。复用高扭曲前缀证明中的保留边与删除费用。原定尺度接线用了 0.31 次幂短和，此处改为 0.08。粗数核的无穷范数和四矩仍分别节省 0.99 和 3.96 次幂。改在 L^(−1.005) 切分，较大核部分的指数为 4×1.005−3.96−0.99−0.08=−1.01。对各素数档中心化并合并费用，选定足够大的固定参数后仍有幂节省。必须保持两端的正向次序，不能先将乘积自由对称化。跨台证明可查 L-goldbach-granville-uniform-high-twist-smooth-pair-prefix-decay。",
+      "en": "Formulated by lXiaoSel1. The cited graph argument is background. Reuse the retained estimate and deletion cost from the high twist proof. Its window assumption saves exponent 0.31. Here split the rough kernel at L^(−1.005). The fourth moment and supremum give exponent 4×1.005−3.96−0.99−0.08=−1.01 on the larger part. Repeat centering and sum the bin costs with the fixed graph parameter chosen large enough. See L-goldbach-granville-uniform-high-twist-smooth-pair-prefix-decay on the other desk."
+    },
+    "role": "conditional",
+    "source": "https://raw.githubusercontent.com/openai/math/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf",
+    "depends_on": [],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-dilation-pair-decay-weak-short-window"
+  },
+  "M04": {
+    "id": "L-erdos-smooth-triples-centered-smooth-uniform-prefix-fourier",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesCenteredSmoothUniformPrefixFourier",
+    "statement": "by\n  classical\n  exact ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℝ in Filter.atTop,\n    ∀ X Y : ℝ, Real.exp (L ^ (10000 : ℕ)) ≤ X → X/2 ≤ Y → Y ≤ X * Real.exp (200*L) →\n    ∀ D : ℕ, Real.exp (L ^ (199/200 : ℝ)) / 2 ≤ (D : ℝ) →\n      (D : ℝ) ≤ Real.exp (2*L) → ∀ α : ℝ,\n    let s : ℝ := 1 - Real.log 2\n    let f : ℕ → ℝ := fun n =>\n      if n ∈ Nat.smoothNumbers (⌊Real.sqrt X⌋₊ + 1) then 1 else 0\n    let e : ℝ → ℂ := fun t => Complex.exp (((2*Real.pi*t : ℝ) : ℂ)*Complex.I)\n    (∑ v ∈ Finset.Icc 1 ⌊Y⌋₊, ‖∑ m ∈ Finset.Icc 1 D,\n       ((f (v+m) - s : ℝ) : ℂ) * e (α * (m : ℝ))‖) ≤\n       C * Y * (D : ℝ) * L ^ (-9/100 : ℝ)",
+    "statement_sha256": "1080df13f8e8a7ffdef9fe929733f8c9608c8745a32f9245c971a57f9cba10d0",
+    "plain_statement": {
+      "zh": "【难度：困难】中心化光滑标签的前缀短和。设 L 为充分大实数，X≥exp(L^10000)，X/2≤Y≤X exp(200L)，正整数 D 在 exp(L^(199/200))/2 到 exp(2L) 之间。f 为正整数的 √X 光滑指示，s=1−log 2。对每个实 α，在 m=1 至 D 上求 (f(v+m)−s)exp(2πiαm) 之和，再对 v=1 至 ⌊Y⌋ 取模求和。证明总量至多 CYD L^(−9/100)，C 和 L 的起点均为绝对常数。",
+      "en": "[Difficulty: hard] Centered prefix Fourier bound. For large real L take X≥exp(L^10000), X/2≤Y≤X exp(200L), and integers exp(L^(199/200))/2≤D≤exp(2L). Let f indicate √X-smooth integers and s=1−log 2. At each real α sum (f(v+m)−s)exp(2πiαm) for 1≤m≤D. The sum of the moduli over integers 1≤v≤Y is at most CYD L^(−9/100), with C and the threshold absolute."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。所引论文给出中心化短和的背景。次弧分别对 f 和常数用双长度定理。主弧按分母的公因子拆成单位类，以主角色和非主角色的短和界相加。取段长 D/(log D)^10，补偿频率在每段变化至多常数倍 (log D)^(−5)。按起点二分至 Y/L²，早段直接估计。冻结阈值始终为 √X。旧相邻光滑主弧模块可参考其分段证明，不能跳过新前缀范围和只取平方根门槛的核查。整数起点用长度一的积分段恢复，频率对每个短和都相同。",
+      "en": "Formulated by lXiaoSel1. The paper gives the centered short sum context. Use the two-length estimate on f and the constant separately. For major arcs separate gcd classes, pass to unit characters and apply both character estimates on pieces of length D/(log D)^10. The residual phase varies by O((log D)^(−5)). Split starts dyadically down to Y/L² and bound earlier starts trivially. Keep the √X cutoff fixed."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-principal-smooth-short-mean-positive-part",
+      "L-erdos-smooth-triples-nonprincipal-smooth-short-mean-prime-band",
+      "L-erdos-smooth-triples-short-minor-arcs-two-lengths"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-centered-smooth-uniform-prefix-fourier"
+  },
+  "M06": {
+    "id": "L-erdos-smooth-triples-phase-masked-centered-smooth-short-sums",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesPhaseMaskedCenteredSmoothShortSums",
+    "statement": "by\n  classical\n  exact let allowed : (ℕ → ℂ) → Prop := fun u =>\n      (∀ n : ℕ, 0 < n → ‖u n‖ = 1) ∧\n      (∀ a b : ℕ, 0 < a → 0 < b → u (a*b) = u a * u b) ∧\n      ∃ M : ℕ, 0 < M ∧ ∀ a b : ℕ, Nat.Coprime a 6 → Nat.Coprime b 6 →\n        a % M = b % M → u a = u b\n    ∀ u : ℕ → ℂ, allowed u →\n    ∃ C : ℝ, 0 < C ∧ ∀ᶠ L : ℝ in Filter.atTop,\n    ∀ X Y : ℝ, Real.exp (L ^ (10000 : ℕ)) ≤ X → X/2 ≤ Y → Y ≤ X * Real.exp (200*L) →\n    ∀ D : ℕ, Real.exp (L ^ (199/200 : ℝ)) / 2 ≤ (D : ℝ) →\n      (D : ℝ) ≤ Real.exp (2*L) → ∀ α : ℝ,\n    let s : ℝ := 1 - Real.log 2\n    let f : ℕ → ℝ := fun n =>\n      if n ∈ Nat.smoothNumbers (⌊Real.sqrt X⌋₊ + 1) then 1 else 0\n    let e : ℝ → ℂ := fun t => Complex.exp (((2*Real.pi*t : ℝ) : ℂ)*Complex.I)\n    (∑ v ∈ Finset.Icc 1 ⌊Y⌋₊, ‖∑ m ∈ Finset.Icc 1 D,\n      ((f (v+m) - s : ℝ) : ℂ) * u (v+m) * e (α * (m : ℝ))‖) ≤\n       C * Y * (D : ℝ) * L ^ (-2/25 : ℝ)",
+    "statement_sha256": "0595205f20b7e766f0a187a1b5ed152ede8c1d62b8242f796413f4283d8f5b7f",
+    "plain_statement": {
+      "zh": "【难度：困难】乘性相位下的中心化短和。固定完全乘性模一函数 u，在与 6 互素的正整数上有固定周期。设 L 充分大，X≥exp(L^10000)，X/2≤Y≤X exp(200L)，整数 D 在 exp(L^.995)/2 与 exp(2L) 之间。令 g 为 √X 光滑指示减去 1−log 2。对任意实 α，在 1≤m≤D 上求 g(v+m)u(v+m)exp(2πiαm) 的和，再对 1≤v≤Y 取模求和，证明结果至多 C(u)YD L^(−2/25)。",
+      "en": "[Difficulty: hard] Masked centered short sums. Fix a completely multiplicative unit phase u periodic on integers coprime to 6. For large L, X≥exp(L^10000), X/2≤Y≤X exp(200L) and integers exp(L^.995)/2≤D≤exp(2L), let g be the √X-smooth indicator minus 1−log 2. At real α sum g(v+m)u(v+m)exp(2πiαm) for 1≤m≤D. Bound the sum of moduli over 1≤v≤Y by C(u)YD L^(−2/25)."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。引文提供无额外相位的短和背景。对 2 与 3 的赋值各截到 log L 的常数倍，更高赋值用倍数计数付费。每对赋值对应写法 n=2ᵃ3ᵇw，w 与 6 互素。按 w 模 6M 分组，每一组在原变量只是一个余类。有限 Fourier 展开中各系数绝对值之和为一，故模数增长不增加该项费用。所有赋值层只多付对数平方，保留所需指数余量。每个展开项的起点相位模长为一，此处只需固定频率的平均估计。",
+      "en": "Formulated by lXiaoSel1. The source motivates centered sums. Cut both valuations at a multiple of log L, charging the tail by counting multiples. Write n=2ᵃ3ᵇw with w coprime to 6 and split w modulo 6M for a period M. Each part is one progression in n. Its Fourier coefficients have absolute sum one, independent of the growing modulus. Apply the unmasked estimate at shifted frequencies. Squared logarithmic losses fit the stated exponent."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-centered-smooth-uniform-prefix-fourier"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-phase-masked-centered-smooth-short-sums"
+  },
+  "M08": {
+    "id": "L-erdos-smooth-triples-all-twelve-residue-smooth-pair-limits",
+    "desk": "erdos",
+    "route_id": "square-root-smooth-triples-exact-density",
+    "module": "Conjectures.Erdos.SmoothTriplesAllTwelveResidueSmoothPairLimits",
+    "statement": "by\n  classical\n  exact let s : ℝ := 1 - Real.log 2\n    let S := fun (X : ℝ) (n : ℕ) =>\n      ∀ p : ℕ, p.Prime → p ∣ n → ((p ^ 2 : ℕ) : ℝ) ≤ X\n    let x : ℝ → ℕ → ℤ := fun X n => if 0 < n ∧ S X n then 1 else 0\n    ∀ r h : ℕ, r < 12 →\n      Filter.Tendsto (fun X : ℝ =>\n        ((∑ n ∈ Finset.Icc 1 ⌊X⌋₊,\n          if n % 12 = r then x X n * x X (n + h) else 0 : ℤ) : ℝ) / X)\n        Filter.atTop (nhds ((if h = 0 then s else s^2) / 12))",
+    "statement_sha256": "24669e9c30d667aec25e2b613872db45cccabea125cf28f3249e0d73abf1fcf1",
+    "plain_statement": {
+      "zh": "【难度：困难】模十二的全部平方根光滑二点极限。取任意固定整数 0≤r<12 与 h≥0。对实数 X，把 1≤n≤X 中 n≡r 模 12 且 n 和 n+h 的每个素因子 p 都满足 p²≤X 的整数个数除以 X。证明此值随实数 X 趋于正无穷收敛。h=0 时极限为 (1−log 2)/12，h>0 时为 (1−log 2)²/12。余类无需互素，移位后无需把 n+h 再截在 X 内。",
+      "en": "[Difficulty: hard] All residue classes modulo twelve. Fix integers 0≤r<12 and h≥0. Count 1≤n≤X congruent to r modulo 12 for which all prime factors of n and n+h satisfy p²≤X. Divide by X. Prove convergence along real X to (1−log 2)/12 for h=0 and (1−log 2)²/12 otherwise. Nonunit classes are included. The shifted integer may exceed X."
+    },
+    "brief": {
+      "zh": "题目整理 lXiaoSel1。原文为相邻光滑数背景。对正间距用有限乘性比值逼近余类指示。左端放中心化光滑标签乘相位，右端放共轭相位乘光滑指示，或只保留共轭相位以取得单点极限。共同伸缩不改乘积，左端用带相位短和。先固定逼近再取 X 极限，最后令误差趋零。移位后的单点用相应余类并支付 h 个量级的端点。取 h≤10 便给三连上界所需的完整前提。此输入只解决固定余类的二点相关，单凭这些极限还不能确定三个位置的联合分布。",
+      "en": "Formulated by lXiaoSel1. The source concerns adjacent smooth numbers. For positive gaps approximate a residue class by finitely many multiplicative phase ratios. Multiply the centered left label by each phase and the right label by its conjugate. Omit the right indicator to get single-site limits. Apply the dilation estimate with masked short sums. Take X to infinity before removing the approximation error. Shift the single-site residue at cost O(h). Gaps up to ten supply the triple bound."
+    },
+    "role": "lemma",
+    "source": "https://github.com/lXiaoSel1/two-point-local-limit-notes/blob/837e5e83df945c3482b7fef15a958e745d8a3cef/adjacent-smooth/log-power/adjacent-smooth-log-power.zh.md",
+    "depends_on": [
+      "L-erdos-smooth-triples-progression-by-multiplicative-ratio-phases",
+      "L-erdos-smooth-triples-phase-masked-centered-smooth-short-sums",
+      "L-erdos-smooth-triples-dilation-pair-decay-weak-short-window"
+    ],
+    "tool": "A01",
+    "series": "release-04",
+    "url": "https://www.goldbach.tech/api/v1/tasks/L-erdos-smooth-triples-all-twelve-residue-smooth-pair-limits"
+  }
+}

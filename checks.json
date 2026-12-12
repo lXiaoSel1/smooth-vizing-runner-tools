@@ -1,0 +1,102 @@
+{
+  "python": "3.12.10",
+  "time_utc": "2026-12-12T16:37:14.668914+00:00",
+  "runs": [
+    {
+      "script": "runner/grid_check.py",
+      "exit_code": 0,
+      "sha256": "40c7a04b4d8c5448e409b9050a7cb891bab4e700af5bfbf2079e17a2a3387e8c",
+      "stdout_sha256": "9e58257bd51faa74b2d14fa5144debe32b7fc8b0b6f321e72418e33465a49b75"
+    },
+    {
+      "script": "runner/grid_finite_check.py",
+      "exit_code": 0,
+      "sha256": "69e111aafd18da13a3696b03bf2aa37ab1cd87dc09d7bb09642db05d1a95c2a4",
+      "stdout_sha256": "0c6b8bb1f7fcdcbdd61a30f984cc937249880535cc311b09992238bf33fedcad"
+    },
+    {
+      "script": "runner/grid_large_check.py",
+      "exit_code": 0,
+      "sha256": "8da79730e3b943ff8ced36e0c9c4b91f42ab23e410b5b95f0e758ec5174752c5",
+      "stdout_sha256": "3b7544d5173afd4836ad730e7711afccddbaaac85ddea45b8302eeb7cac4a332"
+    },
+    {
+      "script": "runner/independent.py",
+      "exit_code": 0,
+      "sha256": "0f9cd2714dca1f1970767f08ecf93ba7561ec85a893c9771dfd39f8f7c6778f1",
+      "stdout_sha256": "c3d4a5379ca4a2cd14a45ac5e2dcbdb9064c4becaf8619ebdceeeb381ab9ab50"
+    },
+    {
+      "script": "runner/overlap/replay.py",
+      "exit_code": 0,
+      "sha256": "c375d3617f9644ec7a39290ebdecde0983e515e73f06ea0d64f3207b552a0967",
+      "stdout_sha256": "fbe18013371fe35cb49c09ebad89e0d4d73f6669575ca37d3a7e92e90928e804"
+    },
+    {
+      "script": "runner/transfer443/replay.py",
+      "exit_code": 0,
+      "sha256": "4a5e915f7020dedbc3b9e765437e94eff801566dbb678b1aa931998ca4b82606",
+      "stdout_sha256": "41a8c6d59658a5106871369600452eb1aec31a08d8cf57d95af71e62d332b427"
+    },
+    {
+      "script": "runner/triple_check.py",
+      "exit_code": 0,
+      "sha256": "edba0ac41238a10c4f43bfce4470f574f992b9adf764ca156948c64a839c5825",
+      "stdout_sha256": "b0cf07a5906a009ad50a8761f968adb77b899d52f4814765b102196b3ed6a456"
+    },
+    {
+      "script": "smooth/moment_samples.py",
+      "exit_code": 0,
+      "sha256": "b73d63d7ea03dc01e2d1bdeea3911272e6bfeaf78d6cc6f6fcbea6d24acd189e",
+      "stdout_sha256": "1ddc3d6a2aefaf05c7d4acdf298d4904535da6c4550b15205582cc698214c549"
+    },
+    {
+      "script": "smooth/phase/independent.py",
+      "exit_code": 0,
+      "sha256": "018c89e8e2f3263d0ca4e67c5feb72237e993e4e589659c18ca683a31a16a84e",
+      "stdout_sha256": "5fa2b0a8ae9bb95caaba8808bc0fac3e2d721c071e48eaf6623d0d9bd1affe56"
+    },
+    {
+      "script": "smooth/phase/replay.py",
+      "exit_code": 0,
+      "sha256": "1c89472dc294755ee81356a661d02c8c52f5822b86eb6bad44ecc5e410de917d",
+      "stdout_sha256": "21cc21ea3a80fc8f74d84b642fb109713e92860be7b8d2a6923ff6d71cebcdb4"
+    },
+    {
+      "script": "vizing/factor_samples.py",
+      "exit_code": 0,
+      "sha256": "651bf4af94023485c50b25f66cda6470915cf0c276064e4961c042e9753d8428",
+      "stdout_sha256": "60ed8fde280ef4df8b2511410f621277f2d16ff61cce4f4fe717842aedffe023"
+    },
+    {
+      "script": "vizing/label_samples.py",
+      "exit_code": 0,
+      "sha256": "184ec1e23347b011e4d450698335a6684090508afb5fb8bbeda012cb6aedd371",
+      "stdout_sha256": "2690301e110b29db5bf910ced6af58ddd3fc4b095ed281a4e9cb711888a57e0a"
+    },
+    {
+      "script": "vizing/replay.py",
+      "exit_code": 0,
+      "sha256": "eb3171400617741231fe54698d2d951e61a4307296e5a957e76d41cb888c9b2b",
+      "stdout_sha256": "a39d11969668f3ff6f2b61c3d0ffde183153d493eca258fb40b5b6d12c4f37c6"
+    },
+    {
+      "script": "vizing/vbase_samples.py",
+      "exit_code": 0,
+      "sha256": "8ee1b9a8843ef4a0e3c36650e92614f358c8b81e381e37b02a3cb9747eb8ef6f",
+      "stdout_sha256": "de069da19bd1efbd24d199e311b35d5811008d7364fbbd908d093c7b551cfa72"
+    },
+    {
+      "script": "vizing/vopen_samples.py",
+      "exit_code": 0,
+      "sha256": "ff9230a855e4e3f97a6709f8841cef6ce103560bcbfbc4236d290c8e539ffd32",
+      "stdout_sha256": "94a90b556a630df975693a68601a6f16bab6c9ef5959fa28e0f0cd9144a017f5"
+    },
+    {
+      "script": "vizing/vweight_samples.py",
+      "exit_code": 0,
+      "sha256": "cf681d28dad949d5ca7677ac7ecff4f6a86818ee22bfcc55db43c385ece4f27e",
+      "stdout_sha256": "0f345b5f928f99a8816aa817d8a43a9483ebe81b8f1a2ef4d56f4fa80b4eebe3"
+    }
+  ]
+}

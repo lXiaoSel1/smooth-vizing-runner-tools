@@ -1,0 +1,154 @@
+{
+  "smooth/notes/bound.zh.md": {
+    "source_sha256": "c8edba23f6dbdfb8bff734e56adc09129b6da2524c91466328fdb2bd8ea81051",
+    "included_sha256": "e42c0adc63cdfbf418904c86c26a3e10973b8663252bdf0a27e02debd5780247"
+  },
+  "smooth/notes/crt.zh.md": {
+    "source_sha256": "8a333601f58cebde0022cf4ebd3050635106843ce908ba9d597b26e063eadf7a",
+    "included_sha256": "674f3bb1cd51fbf079e3f664dd7d34f6fc0bb8fd5cb13da845c34e47e9f5c473"
+  },
+  "smooth/notes/growing.zh.md": {
+    "source_sha256": "0f805c536e4d6d49216f414a1d572e71bb24e92fd8232072ee35371639da6fa1",
+    "included_sha256": "57646c054c86cecf28812be3c683d7be6b71cb7803ba2b8b2c81a53b08c6d2c5"
+  },
+  "smooth/notes/lift-positive.zh.md": {
+    "source_sha256": "c8e4708e6809aa632171db89f07e406233b1421627e1b37d0659d31e941fefb3",
+    "included_sha256": "071b7602c650e5458274ba45a211e62f597bf4dc69bdaf8e1a56d3aaf8f0433f"
+  },
+  "smooth/notes/lift-vector.zh.md": {
+    "source_sha256": "a528ab5542e4374798a5e925fc1277a7f2f749feb9a615356acbb89627f774bd",
+    "included_sha256": "26a54e174e694692d6c8f05077f90ae347feeef576b6584e97d812e946b25145"
+  },
+  "smooth/notes/lift-slow.zh.md": {
+    "source_sha256": "9860cb328b00740dedb4f63613a84544d5fef3048a58824cd7f50b9295a93d70",
+    "included_sha256": "192ccf50be06e8b8d0b050056b083707078150b56bd2b93f667ea6ab735a552d"
+  },
+  "smooth/notes/lift-square.zh.md": {
+    "source_sha256": "2bfbc5e8cdfe1db2bf70fbcf499d7f1c0df42fec687324f673e8922e4ac05622",
+    "included_sha256": "24f5077fd45e277ce347abe76144d9bd3b7cf1590c9e288310c4db657d64b032"
+  },
+  "smooth/notes/lift-local.zh.md": {
+    "source_sha256": "70c0b88fe4c29c23fcc7796edec3811d6fe31cbc6a716e2950be2da09a757a4b",
+    "included_sha256": "53f19cc94f9ed2bb19600839413fc1751d2363a5ac22903b8aec3104fd03708f"
+  },
+  "smooth/notes/lift-remainder.zh.md": {
+    "source_sha256": "27cd3089fcebd0cd6ec4ae8cb02bffb105c177ec9f0a6267d274da284b9b1a1c",
+    "included_sha256": "c4279a5bbb757c0432ba615427447e4bcae54fe7c13ad0a82ebaba95697c661e"
+  },
+  "smooth/notes/four-minor.zh.md": {
+    "source_sha256": "bce29c095d34a749fc0a51f256904fb318cfef1f10af8a78fa3214ac787b2757",
+    "included_sha256": "ebe462a4dc6c27d9ce2b5ed8fcf26f47f555ffb7259b1943c9350ee1a9b5570c"
+  },
+  "smooth/notes/four-corr.zh.md": {
+    "source_sha256": "f0493aa4d810078ff44129cde7d479a306446fcb63b0d399e5c203de20f5a5b2",
+    "included_sha256": "ab3a8b5d98eac0d797290816e91fb70287ccffccc597554c5554b73d8482cfa4"
+  },
+  "smooth/notes/band.zh.md": {
+    "source_sha256": "c55ad9c7b1298d256c02619d3ac08ee76b450dea77b1e8945bc8f35c778d9ebf",
+    "included_sha256": "a0ae54604489b73fa68d2ef84033e25f9585be24dacbd09f095e06b52c7a49bc"
+  },
+  "smooth/notes/transfer.zh.md": {
+    "source_sha256": "e41f488d57531d9668371d4d23a973b11a555960dbe9c9e97c91eeef9e042daa",
+    "included_sha256": "e7e045a592151b971ea48e67bed010eb8b953198e648e74e93c13565fbca59ee"
+  },
+  "smooth/notes/lift-density.zh.md": {
+    "source_sha256": "20571feb70b2ec3fb984218ee7556c386bcb2a4b1fd2bea519f66fce0e8c0827",
+    "included_sha256": "af5e94eb86c4f68d6e9451696db8c3c9122480e74a4a4c29ebda22d7a85e8462"
+  },
+  "smooth/notes/lift-crossing.zh.md": {
+    "source_sha256": "3ac0ca79a90ea8a251c87117cf32cf8ebb0d7e32df620215297d28eec6da2d81",
+    "included_sha256": "fe1d9e63468dd010661d39708e99985352d8cdfc76ef30c1e54f3acc3100c7c8"
+  },
+  "smooth/notes/lift-reciprocity.zh.md": {
+    "source_sha256": "f8f76d2aec87d40c62fb9365f29138af0de135ddc1a3bc0e410f596ab4a4c066",
+    "included_sha256": "04f19e75c6917e689d941a7cb9109c73fed9fc49703c59b054ea9e35c58b5af4"
+  },
+  "smooth/notes/lift-factorable.zh.md": {
+    "source_sha256": "82b484ba0e606fea83ee151505dbb3c926692723ecd4f17b67aa5cbebb2dd3d7",
+    "included_sha256": "7fdd4d205ac263dcd5b9a930c4e0599b38860b7d6cf1a4c3887ce408a3d2e40e"
+  },
+  "smooth/notes/lift-selberg.zh.md": {
+    "source_sha256": "e568861bde94839e6117f7291d5d67a05fff27bd0693598da5dfad2e5493ac89",
+    "included_sha256": "c2b79b191785c1ef662af1bf4dc2a41c145f5bc1017ea7ad22aaf1cac8815d9b"
+  },
+  "smooth/notes/lift-boundary.zh.md": {
+    "source_sha256": "75afe8387d347fe8743803188c83b1b7c9d488c656e2f15dc9072e3e2c56bc0f",
+    "included_sha256": "7d26df9f5b4b47a9b0757b6cb78e10ac44e3b228fe536696035f6eec0c19cb97"
+  },
+  "smooth/notes/lift-balanced.zh.md": {
+    "source_sha256": "e6386079bafda411073b96e54f30961e94fceb6947f5b4f432a6facbdcb892ab",
+    "included_sha256": "b4abd1392c1e225b4bc2a2eda70097ae1f32528656884099a4ae5ab215a43929"
+  },
+  "smooth/notes/lift-partition.zh.md": {
+    "source_sha256": "9112445812dcc29148478eb47fd364f2e5bd1733b1b3e8f36ef6635fb7cbfed3",
+    "included_sha256": "014de38d5301281bf56b53d1a228d64ccfe1289f55cd014628b38928fc4be7e0"
+  },
+  "smooth/notes/lift-parity.zh.md": {
+    "source_sha256": "681ab3a4f74a0a0ce5f7130c0c0c27ccc49710f08c44002040cd6f59a2640361",
+    "included_sha256": "ff88783d90d4c2b5cdec4c7daa21f8cd5f347188c8a9e98b96ca229a228e51f6"
+  },
+  "smooth/notes/lift-irving.zh.md": {
+    "source_sha256": "444f2e2ac247fed53ba8d6751d51364cc22dcbb9d2c54034741c6f4eb4f3d4dc",
+    "included_sha256": "a8e8e48ce545435797ec3cc4d3913b79827befdbece40236f458d756fa24fc5f"
+  },
+  "vizing/notes/basis.zh.md": {
+    "source_sha256": "90e83b077b1bae03abdc3bc2118c0ddfea21511129a9cb4bfdfe3d0e8ca56877",
+    "included_sha256": "3ec8ed3b0f7140c4f2e6e53afcc85ad462793ecf50d793b9eefa31eae3298abe"
+  },
+  "vizing/notes/finite.zh.md": {
+    "source_sha256": "1d4760b14f3fd88b319c1b0ae196887d78fcb46bf6cf196a9c661e606a67c2a1",
+    "included_sha256": "49b38fe57ddb323628a20ef1c9daa30e8fbf1eed79d9125deccfe2c942cb89d8"
+  },
+  "vizing/notes/planes-final-proofs.zh.md": {
+    "source_sha256": "0f96a7628826a1f28865dc74adc8cf36a7d843ae27dbddd2a50d0380f587d17b",
+    "included_sha256": "de4d15df472440d5e1e87c30cab767f78aa0b6e8177c261de0f6491b7abf31b6"
+  },
+  "vizing/notes/expanded-proofs.zh.md": {
+    "source_sha256": "48bc0840d32b0b8cefc9d56b35544ccc9f8c31a4b80db49cbf12913d9cf52de6",
+    "included_sha256": "0ef36b7b904d6bb6f1566acf2a19b51b5502c936ad0756d75807978fafc164f7"
+  },
+  "vizing/notes/independent-final.zh.md": {
+    "source_sha256": "7b861a69c6d110eef6252973d9b02389c675e64ff3d8cdb96bc99e62e025ccdc",
+    "included_sha256": "55271f3d69e3e91507aedaeecf82a40785e6876391ac40b296c6559ed91359e6"
+  },
+  "vizing/notes/plan.zh.md": {
+    "source_sha256": "2f4c1669921f217c35d9681082a8dc0e920ac3a133aa715e3b6971a0a9534440",
+    "included_sha256": "309ef8024617b0b3c302b18e67571294ecdd48276643f0f3c5ad668fb60d77a7"
+  },
+  "runner/notes/paper.zh.md": {
+    "source_sha256": "fabe3400cd24df2ec06c64c0d2b37df38e97644362268fe8cc57b755589287ef",
+    "included_sha256": "9da672725fb34bd120d5ece3bb13e8179774fc79ebb553a48e2c1de831b1cb04"
+  },
+  "runner/notes/offsets.zh.md": {
+    "source_sha256": "1da79446f5689e723e4832e0fdd5e0ffd8c6ebe955c394f3b42174f09ddf0ab5",
+    "included_sha256": "34d04d24408eefd29013d9b131ac7c761292962c72008af840859abc2533b54d"
+  },
+  "runner/notes/proof.zh.md": {
+    "source_sha256": "8b01127daa9e0ac57fb4ebbc9a52f0e027edeb5bc623445f4bb81f0a98b510eb",
+    "included_sha256": "fc9d6effa88db5d7a1ce99de024471b8bbe70530f5a6dbc64cd1a37aa58e223e"
+  },
+  "runner/notes/grid-proof.zh.md": {
+    "source_sha256": "9458fa224a1f989549150e2c826bbccea5faa6660b3fd747b9ed87da838b1d14",
+    "included_sha256": "5df049a494a761b6abe02dbc598d02d511f3ed0e6bbc2c406b94698398be3e34"
+  },
+  "runner/notes/grid-large.zh.md": {
+    "source_sha256": "88bdb9bcdd666bad6f9e5111b12bb7fb00005eaef1efff2b47e35df4ba0dbca8",
+    "included_sha256": "c37fb852ae50611928c68a0c6e4b05d4f90ad79e541e79efe7d0b452a4da0a20"
+  },
+  "runner/notes/grid-finite.zh.md": {
+    "source_sha256": "e7bb3ebb6981710f473f651a7b1751c228d2402dc411d6b3239aba6240268974",
+    "included_sha256": "d6532e1156ae52cb8ae9bfdf73029df25dc82fd7839ea1ecec3107943fb71b59"
+  },
+  "runner/notes/triple-proof.zh.md": {
+    "source_sha256": "73873d17b2fcf80b858a9d0e65364ad5ca7c887c7f201015c65b6a53ab42dfbe",
+    "included_sha256": "04fc5d772d8a5585fd7d4342ae56615ee7fc7d69e0391a6eb6ef8ec07704e5b7"
+  },
+  "runner/notes/equal-residue.zh.md": {
+    "source_sha256": "7eb9ab3ce0b8692dd38b2f4f2a9d6144a49468bcc7a39d8bbf82e2cfde8e37b3",
+    "included_sha256": "6227d10bd1b6b6f05a3aec476583ceaeb20a76d0272d9ea8270d689fa80207a1"
+  },
+  "runner/notes/transfer443-independent.zh.md": {
+    "source_sha256": "024ba0ec674e54fd95a46feeaf46a156094606bfb282c285e0f316ffd51db594",
+    "included_sha256": "2697e40da991f9ea28ffe7c1cc14ca316d2cc070b9fa4ef9cbbf1e72f21cd9b1"
+  }
+}
